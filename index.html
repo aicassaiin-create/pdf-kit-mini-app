@@ -7,21 +7,22 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src blob: data:; connect-src 'self' https: blob: data:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="data:,">
-<title>ToolKit — Everything You Need to Work With PDF Files</title>
-<meta name="description" content="105 free on-device tools: PDF, image, video, audio, text and QR. Merge, split, compress and convert files privately — nothing is uploaded.">
+<title>Digital Tool Kit — Everything You Need to Work With PDF Files</title>
+<meta name="description" content="Digital Tool Kit — 105 free on-device tools: PDF, image, video, audio, text and QR. Merge, split, compress and convert files privately — nothing is uploaded.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ToolKit — 105 Free PDF, Image, Video, Audio, Text & QR Tools">
-<meta property="og:description" content="Everything you need to work with PDF files, plus image, video, audio, text and QR tools. 100% on-device, free, no sign-up.">
+<meta property="og:title" content="Digital Tool Kit — 105 Free PDF, Image, Video, Audio, Text & QR Tools">
+<meta property="og:description" content="Digital Tool Kit: everything you need to work with PDF files, plus image, video, audio, text and QR tools. 100% on-device, free, no sign-up.">
 <meta property="og:url" content="https://aicassaiin-create.github.io/pdf-kit-mini-app/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ToolKit — 105 Free On-Device Tools">
-<meta name="twitter:description" content="PDF, image, video, audio, text & QR tools that run privately on your device.">
+<meta name="twitter:title" content="Digital Tool Kit — 105 Free On-Device Tools">
+<meta name="twitter:description" content="Digital Tool Kit — PDF, image, video, audio, text & QR tools that run privately on your device.">
 <link rel="canonical" href="https://aicassaiin-create.github.io/pdf-kit-mini-app/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ToolKit","url":"https://aicassaiin-create.github.io/pdf-kit-mini-app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Telegram","description":"105 free on-device tools for PDF, image, video, audio, text and QR tasks. Files are processed locally and never uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Siddarth Anand Benagi"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Digital Tool Kit","url":"https://aicassaiin-create.github.io/pdf-kit-mini-app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Telegram","description":"105 free on-device tools for PDF, image, video, audio, text and QR tasks. Files are processed locally and never uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Siddarth Anand Benagi"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.0/dist/pdf-lib.min.js" integrity="sha384-cF5yh/m+HBug+q5MOExTi+kLMTWTiVN4BGWsoHlEnUFU4CFjnXg75h6rNlL6CbNj" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
@@ -34,13 +35,13 @@
 <style>
 :root{--bg:#fff;--bg2:#F8F7FC;--purple:#7047EB;--purple-d:#5B35CF;--purple2:#A78BFA;--txt:#191827;--mut:#747386;--line:#EAE8F1;--hover:#F2EEFF;--ok:#16A36A;--err:#E5484D;--rad:16px;--shadow:0 2px 10px rgba(23,23,37,.05),0 10px 30px rgba(112,71,235,.06)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:40px}
 :focus-visible{outline:3px solid rgba(112,71,235,.45);outline-offset:2px;border-radius:8px}
 header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topin{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:22px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--txt)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;flex:none;text-decoration:none;color:var(--txt)}
 .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px rgba(112,71,235,.35)}
 .logo span{color:var(--purple)}
 nav.main{display:flex;gap:4px;margin-left:auto;align-items:center}
@@ -54,7 +55,7 @@ nav.main.open{display:flex}nav.main button{text-align:left;padding:12px}.burger{
 .hero{text-align:center;padding:58px 8px 30px;background:radial-gradient(640px 300px at 50% -60px,#EFE9FF,transparent 70%)}
 .pill{display:inline-flex;gap:8px;align-items:center;background:var(--hover);color:var(--purple-d);border:1px solid #DED2FF;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600}
 .pill i{width:7px;height:7px;border-radius:50%;background:#12b76a}
-.hero h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:20px auto 14px;max-width:760px}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:20px auto 14px;max-width:760px}
 .hero h1 em{font-style:normal;color:var(--purple)}
 .hero p{color:var(--mut);font-size:clamp(15px,2.4vw,17.5px);max-width:620px;margin:0 auto;line-height:1.65}
 .searchbar{max-width:680px;margin:30px auto 0;display:flex;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:7px;box-shadow:var(--shadow)}
@@ -67,7 +68,7 @@ nav.main.open{display:flex}nav.main button{text-align:left;padding:12px}.burger{
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:500;min-height:36px}
 .chip:hover{background:var(--hover);color:var(--purple-d);border-color:#DED2FF}
 .trust{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:13.5px;font-weight:500}
-.trust b{color:var(--txt);font-family:"JetBrains Mono",monospace}
+.trust b{color:var(--txt);font-family:Inter,system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:26px 2px 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 19px;font-weight:600;font-size:14px;color:#3d3d52;transition:.18s}
@@ -172,7 +173,7 @@ a.dl:hover{background:var(--purple-d)}
 .spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-h1,h2,h3,.logo{font-family:Manrope,Inter,system-ui,sans-serif}
+h1,h2,h3,h4,.logo{font-family:Sora,Inter,system-ui,-apple-system,sans-serif}
 body{color:#3d3c4e} .hero h1{font-size:clamp(34px,5.4vw,48px)} .secHead h2{font-size:clamp(26px,4vw,34px)}
 .phead h3{font-size:22px} .card h3{font-size:17px} .btn,.searchbar button{font-size:14px;border-radius:11px}
 .hero{background:linear-gradient(180deg,#F1EBFF 0%,#F8F7FC 62%,#fff 100%);border-radius:0 0 28px 28px;margin:0 -18px;padding-left:18px;padding-right:18px}
@@ -204,11 +205,11 @@ body.tg .signin{display:none}
 .dashside{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;position:sticky;top:82px}
 .dashside button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 13px;font-weight:600;font-size:14px;color:#3d3c4e}
 .dashside button:hover{background:var(--hover)} .dashside button.on{background:var(--purple);color:#fff}
-.dashmain{min-width:0}.dashmain h2{font-size:clamp(24px,4vw,32px);margin:2px 0 6px;letter-spacing:-.02em}
+.dashmain{min-width:0}.dashmain h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin:2px 0 6px;letter-spacing:-.02em}
 .dashmain .sub{color:var(--mut);margin:0 0 18px}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
 .stat{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(160deg,#fff,#F8F7FC)}
-.stat b{font-family:Manrope,sans-serif;font-size:30px;display:block}.stat span{color:var(--mut);font-size:13px}
+.stat b{font-family:Sora,Inter,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:30px;display:block}.stat span{color:var(--mut);font-size:13px}
 .docrow{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:9px;background:#fff;font-size:14px;flex-wrap:wrap}
 .docrow span{color:var(--mut);font-size:13px}
 .accentrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -236,7 +237,7 @@ button:active{transform:scale(.97)}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
 @media(max-width:760px){.float-chip{width:42px;height:42px;font-size:18px;opacity:.75}
 .float-chip:nth-child(3),.float-chip:nth-child(4){display:none}}
-@media(max-width:560px){.topin{padding:10px 12px;gap:8px}.logo{font-size:18px}.logo .mark{width:32px;height:32px}
+@media(max-width:560px){.topin{padding:10px 12px;gap:6px}.logo{font-size:15px;gap:7px}.logo .mark{width:29px;height:29px;font-size:15px}
 #headSearch{display:none}.iconbtn,.burger{width:38px;height:38px;flex:none}.headright{gap:6px}
 .getstarted{padding:9px 11px;font-size:12.5px}}
 .searchbar{position:relative;z-index:5;box-shadow:0 24px 48px -20px rgba(84,38,200,.35),0 2px 8px rgba(25,24,39,.05)}
@@ -312,7 +313,7 @@ body.dark .drop{background:var(--bg2)}
 .sponsor-side p{font-size:12.5px}
 @media(max-width:760px){.sponsor-side{margin-top:0;flex:1 1 100%}}
 .monetize{margin-top:54px}
-.monetize h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px;letter-spacing:-.02em}
+.monetize h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin:0 0 8px;letter-spacing:-.02em}
 .monetize .lead{color:var(--mut);max-width:760px;line-height:1.7;margin:0}
 .pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:1020px){.pricegrid{grid-template-columns:repeat(2,1fr)}}
@@ -321,7 +322,7 @@ body.dark .drop{background:var(--bg2)}
 .pricecard.featured{border-color:var(--purple2);background:linear-gradient(165deg,#F6F1FF,#fff 62%)}
 .pricecard .tag{display:inline-block;background:var(--hover);color:var(--purple-d);font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .pricecard h3{margin:13px 0 6px;font-size:18px}
-.pricecard .price{font-family:Manrope,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pricecard .price{font-family:Inter,system-ui,sans-serif;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .pricecard .price small{font-size:13px;color:var(--mut);font-weight:600}
 .pricecard p,.pricecard li{color:var(--mut);font-size:14px;line-height:1.65}
 .pricecard ul{margin:10px 0 18px;padding-left:19px}
@@ -336,7 +337,7 @@ body.dark .drop{background:var(--bg2)}
 .procard{border-radius:20px;padding:26px;background:linear-gradient(145deg,#2A1654,#5426C8 62%,#7047EB);color:#fff;box-shadow:0 28px 52px -28px rgba(84,38,200,.8)}
 .procard h3{margin:0 0 8px;font-size:24px}.procard p{color:#DCD0FF;line-height:1.65;margin:0}
 .procard ul{line-height:1.9;margin:16px 0;padding-left:20px}
-.procard .stars{font-family:Manrope,sans-serif;font-size:21px;font-weight:800}
+.procard .stars{font-family:Inter,system-ui,sans-serif;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
 .procard .btn{background:#fff;color:var(--purple-d);border-color:#fff}
 .procard .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .procard .fine{font-size:12px;color:#C9B8FF;margin-top:14px;line-height:1.6}
@@ -379,7 +380,7 @@ body.dark .slotpreview .pvbar,body.dark .slotpreview .pvcell{background:#211938}
 body.dark .daypick button{background:#211938}
 body.dark .daypick button.on{background:var(--purple)}
 .booktotal{margin-top:18px;border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 60%);border-radius:14px;padding:15px 17px;font-size:16px}
-.booktotal b{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.02em}
+.booktotal b{font-family:Inter,system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:25px;letter-spacing:-.01em}
 .booktotal span{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.55}
 body.dark .booktotal{background:#211938;border-color:var(--line)}
 .checkcard{border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 62%);border-radius:16px;padding:17px 19px;margin:16px 0 4px}
@@ -446,7 +447,7 @@ a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;colo
 .mgrsummary{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 60%);border-radius:15px;padding:13px 16px;margin:14px 0 16px;scroll-margin-top:86px}
 body.dark .mgrsummary{background:#211938;border-color:var(--line)}
 .mgrsumstats{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
-.mgrsumstats b{color:var(--purple-d);font-family:Manrope,sans-serif;font-size:16px}
+.mgrsumstats b{color:var(--purple-d);font-family:Inter,system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
 .mgrsummary .btn.primary{flex:none;min-width:0}
 .mgrwarn{border:1.5px solid #F2C94C;background:#FFF8E1;color:#7A5A00;border-radius:13px;padding:12px 15px;font-size:13.5px;line-height:1.6;margin:0 0 16px}
 body.dark .mgrwarn{background:#3A2E12;color:#F2C94C}
@@ -555,7 +556,7 @@ body.dark .secrow .ok{color:#5FD69E}
 <body>
 <header class="top">
  <div class="topin">
-  <a class="logo" href="#" id="logoBtn"><span class="mark">▦</span>Tool<span>Kit</span></a>
+  <a class="logo" href="#" id="logoBtn"><span class="mark">▦</span>Digital Tool <span>Kit</span></a>
   <nav class="main" id="mainNav">
    <button data-nav="home">Home</button>
    <button data-nav="all">All Tools</button>
@@ -568,7 +569,7 @@ body.dark .secrow .ok{color:#5FD69E}
   <div class="headright">
    <button class="iconbtn" id="darkBtn" aria-label="Toggle dark mode" title="Dark mode">☾</button>
    <button class="iconbtn" id="headSearch" aria-label="Search tools">⌕</button>
-   <button class="signin" id="proBtn" type="button" title="ToolKit Pro">★ Pro</button>
+   <button class="signin" id="proBtn" type="button" title="Digital Tool Kit Pro">★ Pro</button>
    <button class="signin" id="signInBtn" type="button">Sign In</button>
    <button class="getstarted" id="getStartedBtn" type="button">Get Started</button>
    <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -608,7 +609,7 @@ body.dark .secrow .ok{color:#5FD69E}
 
  <section class="monetize" id="advertise" aria-labelledby="advertiseH">
   <span class="pill"><i></i>Daily sponsor slots open — from $1/day</span>
-  <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit — by the day</h2>
+  <h2 id="advertiseH" style="margin-top:14px">Advertise on Digital Tool Kit — by the day</h2>
   <p class="lead"><b>Sponsor by the day — all prices in US dollars ($).</b> Reach people while they merge PDFs, make QR codes, compress photos and edit documents: high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. No long contract — 1 day to test, a week to grow, or a month for the best rate. <b>Founding sponsors get their first 3 days free.</b></p>
   <div class="checkcard"><h3>How to book — message me directly</h3>
   <p style="margin:0 0 8px;color:var(--mut);line-height:1.7;font-size:14.5px"><b style="color:var(--txt)">There is no online booking and no auto-approval.</b> Message me on Telegram at <a href="https://t.me/siddharth_benagi" target="_blank" rel="noopener"><b>@siddharth_benagi</b></a> with: <b style="color:var(--txt)">slot name, your business name, days, and your website link</b> (the page your ad button should redirect visitors to).</p>
@@ -625,13 +626,13 @@ body.dark .secrow .ok{color:#5FD69E}
    <button class="btn primary" id="advertiseContact" type="button" style="flex:none">✈️ Message me on Telegram to book</button>
    <button class="btn" id="advertiseCopy" type="button">Copy enquiry template</button>
   </div>
-  <p class="lead" style="font-size:13px;margin-top:14px">Unsold or expired days show ToolKit house cards. The same 6 slots render on the web and inside the Telegram Mini App, and every sponsor button redirects to the sponsor’s own website.</p>
-  <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: ToolKit is growing, so daily pricing is deliberately low. You get a daily per-slot impression, click and CTR report while your card runs — no inflated audience claims.</p>
+  <p class="lead" style="font-size:13px;margin-top:14px">Unsold or expired days show Digital Tool Kit house cards. The same 6 slots render on the web and inside the Telegram Mini App, and every sponsor button redirects to the sponsor’s own website.</p>
+  <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: Digital Tool Kit is growing, so daily pricing is deliberately low. You get a daily per-slot impression, click and CTR report while your card runs — no inflated audience claims.</p>
  </section>
 
  <section class="monetize" id="pro" aria-labelledby="proH">
-  <h2 id="proH">ToolKit Pro &amp; invite friends</h2>
-  <p class="lead">ToolKit stays free. Pro removes sponsor cards and unlocks batch-friendly shortcuts for people who process files every day.</p>
+  <h2 id="proH">Digital Tool Kit Pro &amp; invite friends</h2>
+  <p class="lead">Digital Tool Kit stays free. Pro removes sponsor cards and unlocks batch-friendly shortcuts for people who process files every day.</p>
   <div class="prowrap">
    <div class="procard">
     <h3>★ Go Pro</h3>
@@ -652,7 +653,7 @@ body.dark .secrow .ok{color:#5FD69E}
    </div>
    <div class="sharecard">
     <h3>Invite friends, earn rewards</h3>
-    <p>Share ToolKit with anyone who wrestles with PDFs, photos or QR codes. Referral rewards (free Pro days for invites) launch with the Telegram bot — share now so your friends are ready on day one.</p>
+    <p>Share Digital Tool Kit with anyone who wrestles with PDFs, photos or QR codes. Referral rewards (free Pro days for invites) launch with the Telegram bot — share now so your friends are ready on day one.</p>
     <div class="btnrow">
      <button class="btn primary" id="shareTgBtn" type="button" style="flex:none">Share on Telegram</button>
     </div>
@@ -662,7 +663,7 @@ body.dark .secrow .ok{color:#5FD69E}
  </section>
  <section class="about" id="about">
   <h2>Private by design</h2>
-  <p>ToolKit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Only document names/sizes can be kept on this device, encrypted behind your owner key.</p>
+  <p>Digital Tool Kit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Only document names/sizes can be kept on this device, encrypted behind your owner key.</p>
   <div class="cols">
    <div class="col"><b>🔒 On-device processing</b><span>PDF, image, video, audio, text and QR engines all run locally with WebAssembly-grade browser APIs.</span></div>
    <div class="col"><b>⚡ No queues, no limits</b><span>No upload wait, no file-size paywall, no account. Pick a tool, drop a file, download the result.</span></div>
@@ -671,7 +672,7 @@ body.dark .secrow .ok{color:#5FD69E}
  </section>
  <footer>
   <div class="cols">
-   <div class="footbrand"><a class="logo" href="#" id="footLogo"><span class="mark">▦</span>Tool<span>Kit</span></a>
+   <div class="footbrand"><a class="logo" href="#" id="footLogo"><span class="mark">▦</span>Digital Tool <span>Kit</span></a>
    <p>Everything you need to work with PDF files — and images, video, audio, text &amp; QR — privately, on your own device.</p></div>
    <div id="footCols" style="display:contents"></div>
    <div><b>Company</b>
@@ -683,10 +684,10 @@ body.dark .secrow .ok{color:#5FD69E}
     <button data-footnav="privacy">Privacy Policy</button>
     <button data-footnav="terms">Terms</button>
     <button data-footnav="admin">Owner Admin</button>
-    <a href="mailto:hello@example.com?subject=ToolKit%20feedback" style="display:block;padding:4px 0;font-size:13.5px;text-decoration:none">Contact</a>
+    <a href="mailto:hello@example.com?subject=Digital%20Tool%20Kit%20feedback" style="display:block;padding:4px 0;font-size:13.5px;text-decoration:none">Contact</a>
    </div>
   </div>
-  <p style="margin-top:30px">© 2026 ToolKit by Siddarth Anand Benagi</p>
+  <p style="margin-top:30px">© 2026 Digital Tool Kit by Siddarth Anand Benagi</p>
  </footer>
 </div>
 
@@ -718,7 +719,7 @@ body.dark .secrow .ok{color:#5FD69E}
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="infoSheet" role="dialog" aria-modal="true">
  <div class="panel" style="max-width:620px">
-  <div class="phead"><div class="ic">▦</div><div><h3 id="infoTitle">ToolKit</h3><p id="infoSub"></p></div>
+  <div class="phead"><div class="ic">▦</div><div><h3 id="infoTitle">Digital Tool Kit</h3><p id="infoSub"></p></div>
   <button class="x" id="infoClose" aria-label="Close">✕</button></div>
   <div class="infoBody" id="infoBody"></div>
  </div>
@@ -761,7 +762,7 @@ const SPONSOR_CONFIG={
  houseAds:[
   {title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers your customers, scores leads and books visits — message us to see it live.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
   {title:"Advertise your business here",text:"Sponsor by the day from $1/day — founding sponsors get their first 3 days free. Message the owner to book.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
-  {title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools with no sponsor cards. Message us on Telegram to go Pro.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"}
+  {title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools with no sponsor cards. Message us on Telegram to go Pro.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"}
  ],
  bookings:[
   /* Owner test banners (20–26 Dec 2026) — the SAME Smart City Mall
@@ -803,9 +804,9 @@ const SPONSOR_CONFIG={
  slots:[
   {id:"home-hero",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
   {id:"tool-workspace",enabled:true,type:"house",title:"Advertise your business here",text:"Sponsor by the day from $1/day — first 3 days free for founding sponsors.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
-  {id:"processing",enabled:true,type:"house",title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"processing",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
   {id:"post-download",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
-  {id:"section-divider",enabled:true,type:"house",title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"section-divider",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
   {id:"dashboard-sidebar",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent for your business — message us.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"}
  ]
 };
@@ -1081,7 +1082,7 @@ function scrollToResult(){
 }
 function offer(blob,name,label){
  if(!blob||typeof blob.size!=="number")throw new Error("The result file could not be created in this browser — try a smaller file.");
- name=String(name||"toolkit-result").replace(/[\\/:*?"<>|]/g,"-");
+ name=String(name||"digital-tool-kit-result").replace(/[\\/:*?"<>|]/g,"-");
  const url=trackResultUrl(URL.createObjectURL(blob));
  const firstDownload=!outEl().querySelector(".dlrow");
  const row=document.createElement("div");row.className="dlrow";
@@ -1128,7 +1129,7 @@ function offer(blob,name,label){
  });
  if(firstDownload)scrollToResult();
  if(typeof showResultSponsor==="function")showResultSponsor();
- if(typeof recordDoc==="function")recordDoc(name,blob.size,cur?cur.name:"ToolKit","Result");
+ if(typeof recordDoc==="function")recordDoc(name,blob.size,cur?cur.name:"Digital Tool Kit","Result");
  if(typeof toast==="function")toast("✓ Result ready — tap download");
  $("#anotherBtn").style.display="";return a;
 }
@@ -1204,7 +1205,7 @@ function openTool(id){
 function setFiles(files){S.files=files;S.sample=null;const n=$("#fname");
  if(n)n.textContent=files.map(f=>f.name+" ("+fmtB(f.size)+")").join("  ·  ");
  if(files.length){setState("selected",files.length+" file(s) selected — check the settings, then run the tool.");
-  status(files.length+" file(s) ready.");files.forEach(f=>recordDoc(f.name,f.size,cur?cur.name:"ToolKit","Input"));renderPreview(files)}
+  status(files.length+" file(s) ready.");files.forEach(f=>recordDoc(f.name,f.size,cur?cur.name:"Digital Tool Kit","Input"));renderPreview(files)}
  else setState("empty","Add your file or fill in the settings below to begin.")}
 async function renderPreview(files){
  const pv=$("#preview");if(!pv)return;pv.innerHTML="";
@@ -1258,15 +1259,15 @@ async function samplePdfBytes(variant){
  const{PDFDocument,StandardFonts,rgb}=PDFLib;
  const doc=await PDFDocument.create();
  const bold=await doc.embedFont(StandardFonts.HelveticaBold),reg=await doc.embedFont(StandardFonts.Helvetica);
- doc.setTitle(variant?"ToolKit Sample B":"ToolKit Sample Document");doc.setAuthor("ToolKit");
- const titles=variant?["Appendix A","Appendix B"]:["Welcome to ToolKit","Features Overview","Pricing & Plans","Thank You"];
+ doc.setTitle(variant?"Digital Tool Kit Sample B":"Digital Tool Kit Sample Document");doc.setAuthor("Digital Tool Kit");
+ const titles=variant?["Appendix A","Appendix B"]:["Welcome to Digital Tool Kit","Features Overview","Pricing & Plans","Thank You"];
  const cols=[[.44,.28,.92],[.33,.15,.78],[.55,.4,.95],[.25,.1,.65]];
  titles.forEach((t,i)=>{
   const p=doc.addPage([595,842]),c=cols[i%4];
   p.drawRectangle({x:0,y:742,width:595,height:100,color:rgb(c[0],c[1],c[2])});
   p.drawText(t,{x:48,y:782,size:26,font:bold,color:rgb(1,1,1)});
   p.drawText("Page "+(i+1)+" of "+titles.length,{x:48,y:758,size:12,font:reg,color:rgb(1,1,1)});
-  const lines=["This sample PDF was generated on your device by ToolKit.","Every tool runs locally - your files never leave this phone.","","ToolKit combines PDF, Image, Video, Audio, Text and QR","tools into one fast mini app for Telegram and the web.","","Contact: hello@example.com  -  https://example.com","","The quick brown fox jumps over the lazy dog. 1234567890"];
+  const lines=["This sample PDF was generated on your device by Digital Tool Kit.","Every tool runs locally - your files never leave this phone.","","Digital Tool Kit combines PDF, Image, Video, Audio, Text and QR","tools into one fast mini app for Telegram and the web.","","Contact: hello@example.com  -  https://example.com","","The quick brown fox jumps over the lazy dog. 1234567890"];
   lines.forEach((l,j)=>p.drawText(l,{x:48,y:690-j*26,size:13,font:reg,color:rgb(.12,.12,.2)}));
   p.drawCircle({x:500,y:120,size:52,color:rgb(c[0],c[1],c[2]),opacity:.85});
  });
@@ -1281,9 +1282,9 @@ function sampleImageFile(){
   x.fillStyle="rgba(255,255,255,.9)";for(let i=0;i<70;i++){x.beginPath();x.arc(Math.random()*1200,Math.random()*380,Math.random()*2.4+.6,0,7);x.fill()}
   const mtn=(base,col,seed)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,800);for(let i=0;i<=8;i++)x.lineTo(i*150,base-((i*seed)%180));x.lineTo(1200,800);x.fill()};
   mtn(640,"#3b2680",97);mtn(730,"#1d1145",61);
-  x.fillStyle="#fff";x.font="800 64px Inter,sans-serif";x.fillText("ToolKit",64,700);
+  x.fillStyle="#fff";x.font="800 64px Sora,Inter,sans-serif";x.fillText("Digital Tool Kit",64,700);
   x.font="400 30px Inter,sans-serif";x.fillStyle="rgba(255,255,255,.88)";x.fillText("Sample image · generated on-device",64,744);
-  c.toBlob(b=>res(new File([b],"toolkit-sample.png",{type:"image/png"})),"image/png");
+  c.toBlob(b=>res(new File([b],"digital-tool-kit-sample.png",{type:"image/png"})),"image/png");
  });
 }
 function wavBlob(buffer){
@@ -1305,7 +1306,7 @@ async function sampleAudioFile(){
   g.gain.exponentialRampToValueAtTime(.001,i*.36+.34);
   o.connect(g).connect(ctx.destination);o.start(i*.36);o.stop(i*.36+.36)});
  const buf=await ctx.startRendering();
- return new File([wavBlob(buf)],"toolkit-melody.wav",{type:"audio/wav"});
+ return new File([wavBlob(buf)],"digital-tool-kit-melody.wav",{type:"audio/wav"});
 }
 function sampleVideoFile(){
  return new Promise((res,rej)=>{
@@ -1313,13 +1314,13 @@ function sampleVideoFile(){
   if(!c.captureStream||typeof MediaRecorder==="undefined")return rej(new Error("Sample video cannot be recorded in this browser (iPhone Safari / Telegram iOS) — please choose a video file instead."));
   const rec=new MediaRecorder(c.captureStream(30),{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"});
   const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>res(new File(chunks,"toolkit-sample.webm",{type:"video/webm"}));
+  rec.onstop=()=>res(new File(chunks,"digital-tool-kit-sample.webm",{type:"video/webm"}));
   rec.start();const t0=performance.now();
   (function frame(){const t=(performance.now()-t0)/1000;
    const g=x.createLinearGradient(0,0,640,360);g.addColorStop(0,"#241259");g.addColorStop(1,"#7047EB");x.fillStyle=g;x.fillRect(0,0,640,360);
    x.fillStyle="#fff";x.beginPath();x.arc(120+t*150,180+Math.sin(t*4)*70,44,0,7);x.fill();
    x.fillStyle="#FFD166";x.beginPath();x.arc(520-t*120,180+Math.cos(t*3)*80,30,0,7);x.fill();
-   x.fillStyle="#fff";x.font="800 44px Inter,sans-serif";x.fillText("ToolKit",36,64);
+   x.fillStyle="#fff";x.font="800 44px Sora,Inter,sans-serif";x.fillText("Digital Tool Kit",36,64);
    x.font="400 22px Inter,sans-serif";x.fillText("Sample video · "+t.toFixed(1)+"s",36,330);
    if(t<2.6)requestAnimationFrame(frame);else rec.stop();
   })();
@@ -1329,7 +1330,7 @@ $("#sampleBtn").onclick=async()=>{
  const btn=$("#sampleBtn");btn.disabled=true;btn.textContent="Making sample…";
  try{
   if(cur.suite==="pdf"){const a=await samplePdfBytes(false),b=await samplePdfBytes(true);
-   S.sample=[new File([a],"toolkit-sample.pdf",{type:"application/pdf"}),new File([b],"toolkit-sample-b.pdf",{type:"application/pdf"})];S.files=[]}
+   S.sample=[new File([a],"digital-tool-kit-sample.pdf",{type:"application/pdf"}),new File([b],"digital-tool-kit-sample-b.pdf",{type:"application/pdf"})];S.files=[]}
   else if(cur.suite==="image"){S.sample=[await sampleImageFile(),await sampleImageFile()];S.files=[]}
   else if(cur.suite==="audio"){S.sample=[await sampleAudioFile(),await sampleAudioFile()];S.files=[]}
   else if(cur.suite==="video"){status("Recording a 2.6s sample video…");S.sample=[await sampleVideoFile()];S.files=[]}
@@ -1345,7 +1346,7 @@ function needFiles(min,label){
  return files;
 }
 const fileBytes=async f=>new Uint8Array(await f.arrayBuffer());
-function baseName(f,fallback){return(f&&f.name?f.name.replace(/\.[^.]+$/,""):fallback||"toolkit")}
+function baseName(f,fallback){return(f&&f.name?f.name.replace(/\.[^.]+$/,""):fallback||"digital-tool-kit")}
 
 /* ---------- PDF engine ---------- */
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1416,11 +1417,11 @@ Object.assign(FORMS,{
  "pdf-img2pdf":()=>IMG_F(true)+F.sel("size","Page size",[["fit","Fit each image"],["a4","A4 with margins"],["letter","Letter with margins"]]),
  "pdf-toimg":()=>PDF_F()+F.row(F.sel("fmt","Format",[["jpeg","JPG"],["png","PNG"]]),F.sel("scale","Resolution",[["1.2","Screen (1.2×)"],["2","High (2×)"],["3","Print (3×)"]])),
  "pdf-totext":()=>PDF_F(),
- "pdf-text2pdf":()=>F.area("text","Your text / Markdown","# My Document\n\nHello from ToolKit. This PDF was created **on your device**.\n\n- Fast\n- Private\n- Free")+F.row(F.sel("size","Page size",[["a4","A4"],["letter","Letter"]]),F.num("font","Font size",12,9,20)),
+ "pdf-text2pdf":()=>F.area("text","Your text / Markdown","# My Document\n\nHello from Digital Tool Kit. This PDF was created **on your device**.\n\n- Fast\n- Private\n- Free")+F.row(F.sel("size","Page size",[["a4","A4"],["letter","Letter"]]),F.num("font","Font size",12,9,20)),
  "pdf-tohtml":()=>PDF_F(),
  "pdf-watermark":()=>PDF_F()+F.text("text","Watermark text","CONFIDENTIAL")+F.row(F.range("opacity","Opacity %",22,5,80),F.range("size","Font size",54,20,110))+F.color("color","Color","#7047EB"),
  "pdf-pagenum":()=>PDF_F()+F.row(F.sel("pos","Position",POS),F.sel("fmt","Format",[["n","1"],["np","Page 1 of 10"],["slash","1 / 10"]]))+F.num("start","Start numbering at",1,0,9999),
- "pdf-header":()=>PDF_F()+F.text("header","Header text","ToolKit Document")+F.text("footer","Footer text","Generated on-device")+F.range("size","Font size",10,7,18),
+ "pdf-header":()=>PDF_F()+F.text("header","Header text","Digital Tool Kit Document")+F.text("footer","Footer text","Generated on-device")+F.range("size","Font size",10,7,18),
  "pdf-datestamp":()=>PDF_F()+F.row(F.text("date","Stamp text",new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})),F.sel("pos","Position",POS)),
  "pdf-bates":()=>PDF_F()+F.row(F.text("prefix","Prefix","DOC-"),F.num("start","Start number",1,0,999999))+F.row(F.num("digits","Digits",6,3,10),F.sel("pos","Position",POS)),
  "pdf-crop":()=>PDF_F()+F.row(F.range("mx","Crop left+right % each",8,0,40),F.range("my","Crop top+bottom % each",8,0,40)),
@@ -1431,7 +1432,7 @@ Object.assign(FORMS,{
  "pdf-sign":()=>PDF_F()+F.text("name","Your name / signature","Your Name")+F.row(F.num("page","Page number (0 = last)",0,0,9999),F.sel("pos","Position",POS)),
  "pdf-annotate":()=>PDF_F()+F.row(F.num("page","Page",1,1,9999),F.sel("pos","Note position",POS))+F.text("note","Note text","Please review this page."),
  "pdf-redact":()=>PDF_F()+F.text("term","Word / phrase to black out","example")+F.note("Every occurrence found in the text layer is blacked out and that page is flattened to an image, so the covered text is permanently removed — not just hidden. Pages without a match keep their selectable text. Scanned PDFs have no text layer to search."),
- "pdf-viewer":()=>PDF_F()+F.text("q","Search inside (optional)","","e.g. ToolKit"),
+ "pdf-viewer":()=>PDF_F()+F.text("q","Search inside (optional)","","e.g. Digital Tool Kit"),
  "pdf-metadata":()=>PDF_F()+F.note("Press Run to read current metadata. Fill any fields below and Run again to save an updated copy.")+F.text("title","Title","")+F.text("author","Author","")+F.row(F.text("subject","Subject",""),F.text("keywords","Keywords (comma separated)","")),
  "pdf-size":()=>PDF_F(),
  "pdf-fonts":()=>PDF_F(),
@@ -1445,7 +1446,7 @@ Object.assign(FORMS,{
  "pdf-contact":()=>PDF_F()+F.num("cols","Columns",3,2,6),
  "pdf-links":()=>PDF_F(),
  "pdf-noannot":()=>PDF_F(),
- "pdf-attach":()=>PDF_F()+F.text("aname","Attachment name","notes.txt")+F.area("atext","Attachment text content","Attached with ToolKit — created on-device."),
+ "pdf-attach":()=>PDF_F()+F.text("aname","Attachment name","notes.txt")+F.area("atext","Attachment text content","Attached with Digital Tool Kit — created on-device."),
  "pdf-single":()=>PDF_F()
 });
 Object.assign(RUN,{
@@ -1777,7 +1778,7 @@ Object.assign(RUN,{
   await saveOffer(doc,baseName(f)+"-clean.pdf");
   status(removed?`Removed annotations from ${removed} page(s) ✓`:"No annotations found — saved a clean copy ✓","ok")},
  "pdf-attach":async()=>{const f=onePdf(),doc=await loadDoc(f);
-  await doc.attach(new TextEncoder().encode(val("atext")),val("aname")||"attachment.txt",{mimeType:"text/plain",description:"Attached with ToolKit"});
+  await doc.attach(new TextEncoder().encode(val("atext")),val("aname")||"attachment.txt",{mimeType:"text/plain",description:"Attached with Digital Tool Kit"});
   await saveOffer(doc,baseName(f)+"-with-attachment.pdf");status("File attached inside the PDF ✓","ok")},
  "pdf-single":async()=>{const f=onePdf(),src=await loadDoc(f),zip=new JSZip(),n=src.getPageCount();
   for(let i=0;i<n;i++){const d=await docFromPages(src,[i]);zip.file(baseName(f)+"-page"+(i+1)+".pdf",await d.save())}
@@ -1834,7 +1835,7 @@ Object.assign(FORMS,{
  "img-rotate":()=>IMG_F()+F.row(F.sel("angle","Rotate",[["90","90° clockwise"],["180","180°"],["270","270° clockwise"]]),F.sel("flip","Flip",[["none","No flip"],["h","Horizontal"],["v","Vertical"],["both","Both"]])),
  "img-filters":()=>IMG_F()+F.sel("preset","Preset",[["none","None"],["vivid","Vivid"],["mono","Black & white"],["sepia","Sepia"],["warm","Warm"],["cool","Cool"],["fade","Faded film"]])
   +F.row(F.range("bright","Brightness %",100,40,170),F.range("contrast","Contrast %",100,40,170))+F.range("sat","Saturation %",100,0,220),
- "img-watermark":()=>IMG_F()+F.text("text","Watermark text","© ToolKit")+F.row(F.sel("pos","Position",POS),F.range("opacity","Opacity %",55,10,100))+F.row(F.range("size","Size % of width",5,2,14),F.color("color","Color","#ffffff")),
+ "img-watermark":()=>IMG_F()+F.text("text","Watermark text","© Digital Tool Kit")+F.row(F.sel("pos","Position",POS),F.range("opacity","Opacity %",55,10,100))+F.row(F.range("size","Size % of width",5,2,14),F.color("color","Color","#ffffff")),
  "img-rounded":()=>IMG_F()+F.row(F.range("radius","Corner radius %",8,0,50),F.range("border","Border width (px)",10,0,60))+F.color("color","Border color","#7047EB"),
  "img-favicon":()=>IMG_F()+F.note("Generates 16, 32, 48, 64, 128, 180 (Apple touch), 192 and 512 px PNGs in a ZIP, plus a ready-to-paste HTML snippet."),
  "img-meme":()=>IMG_F()+F.text("top","Top text","WHEN THE TOOL")+F.text("bottom","Bottom text","JUST WORKS"),
@@ -2269,7 +2270,7 @@ WIRE["aud-record"]=()=>{
 };
 
 /* ---------- Text engine ---------- */
-const SAMPLE_TEXT="ToolKit puts 103 tools in your pocket.\nMerge PDFs, compress images, trim videos, and generate QR codes — all on your device.\n\nFiles never leave your phone. That is the whole point.";
+const SAMPLE_TEXT="Digital Tool Kit puts 103 tools in your pocket.\nMerge PDFs, compress images, trim videos, and generate QR codes — all on your device.\n\nFiles never leave your phone. That is the whole point.";
 const txtField=(label,def)=>F.area("t1",label||"Your text",def===undefined?SAMPLE_TEXT:def);
 function textResult(text,name){
  showPre(text);copyBtn(text);
@@ -2278,23 +2279,23 @@ function textResult(text,name){
 Object.assign(FORMS,{
  "txt-count":()=>txtField(),
  "txt-case":()=>txtField()+F.sel("mode","Convert to",[["upper","UPPERCASE"],["lower","lowercase"],["title","Title Case"],["sentence","Sentence case"],["camel","camelCase"],["pascal","PascalCase"],["snake","snake_case"],["kebab","kebab-case"],["reverse","esreveR (reversed)"]]),
- "txt-clean":()=>txtField("Messy text","  Hello   world  \n\n\n  ToolKit   is   great.  \nHello   world  \n\n  Done.  ")
+ "txt-clean":()=>txtField("Messy text","  Hello   world  \n\n\n  Digital Tool Kit   is   great.  \nHello   world  \n\n  Done.  ")
   +F.sel("mode","Clean mode",[["all","Everything (spaces + blank lines + duplicate lines)"],["spaces","Extra spaces only"],["blank","Blank lines only"],["dup","Duplicate lines only"],["trim","Trim each line"]]),
  "txt-sort":()=>txtField("Lines to sort","banana\nApple\ncherry\napple\nBanana")
   +F.sel("mode","Sort",[["az","A → Z"],["za","Z → A"],["len","Shortest → longest"],["len-desc","Longest → shortest"],["shuffle","Shuffle"],["reverse","Reverse order"],["unique-az","Unique + A → Z"]]),
- "txt-diff":()=>F.area("t1","Original text","The quick brown fox\njumps over the lazy dog\nToolKit is private")+F.area("t2","Changed text","The quick brown fox\nleaps over the lazy dog\nToolKit is private\nNow with 103 tools"),
- "txt-replace":()=>txtField()+F.row(F.text("find","Find","ToolKit"),F.text("repl","Replace with","ToolKit Mini App"))+F.sel("mode","Mode",[["plain","Plain text (all occurrences)"],["case","Plain, case-sensitive"],["regex","Regular expression"]]),
- "txt-json":()=>F.area("t1","JSON",'{"app":"ToolKit","tools":103,"suites":["pdf","image","video","audio","text","qr"],"onDevice":true}')
+ "txt-diff":()=>F.area("t1","Original text","The quick brown fox\njumps over the lazy dog\nDigital Tool Kit is private")+F.area("t2","Changed text","The quick brown fox\nleaps over the lazy dog\nDigital Tool Kit is private\nNow with 103 tools"),
+ "txt-replace":()=>txtField()+F.row(F.text("find","Find","Digital Tool Kit"),F.text("repl","Replace with","Digital Tool Kit Mini App"))+F.sel("mode","Mode",[["plain","Plain text (all occurrences)"],["case","Plain, case-sensitive"],["regex","Regular expression"]]),
+ "txt-json":()=>F.area("t1","JSON",'{"app":"Digital Tool Kit","tools":103,"suites":["pdf","image","video","audio","text","qr"],"onDevice":true}')
   +F.sel("mode","Action",[["pretty","Pretty-print (2 spaces)"],["pretty4","Pretty-print (4 spaces)"],["minify","Minify"],["validate","Validate only"]]),
- "txt-base64":()=>txtField("Text or Base64","Hello ToolKit!")+F.sel("mode","Action",[["enc","Encode to Base64"],["dec","Decode from Base64"]]),
+ "txt-base64":()=>txtField("Text or Base64","Hello Digital Tool Kit!")+F.sel("mode","Action",[["enc","Encode to Base64"],["dec","Decode from Base64"]]),
  "txt-url":()=>txtField("Text or URL-encoded text","https://example.com/search?q=pdf tools & more")+F.sel("mode","Action",[["enc","Encode"],["dec","Decode"],["encfull","Encode full URL (keep : / ? & =)"]]),
- "txt-hash":()=>txtField("Text to hash","ToolKit"),
+ "txt-hash":()=>txtField("Text to hash","Digital Tool Kit"),
  "txt-slug":()=>txtField("Titles (one per line)","All Your PDF Tools in One Place!\n10 Best UPI QR Tips for Shops\nHello, World — Again"),
- "txt-markdown":()=>F.area("t1","Markdown","# Hello ToolKit\n\nThis is **bold**, this is *italic*, and this is `code`.\n\n## Features\n- 103 tools\n- 100% on-device\n- [Telegram ready](https://telegram.org)\n\n> Files never leave your phone."),
+ "txt-markdown":()=>F.area("t1","Markdown","# Hello Digital Tool Kit\n\nThis is **bold**, this is *italic*, and this is `code`.\n\n## Features\n- 103 tools\n- 100% on-device\n- [Telegram ready](https://telegram.org)\n\n> Files never leave your phone."),
  "txt-password":()=>F.row(F.num("len","Length",16,6,64),F.num("count","How many",5,1,20))
   +F.sel("set","Character set",[["all","Letters + numbers + symbols"],["alnum","Letters + numbers"],["lower-num","Lowercase + numbers"],["pin","PIN (digits only)"]]),
  "txt-lorem":()=>F.row(F.num("count","Count",3,1,50),F.sel("unit","Unit",[["para","Paragraphs"],["sent","Sentences"],["words","Words"]])),
- "txt-repeat":()=>F.text("t1","Text to repeat","ToolKit ")+F.row(F.num("count","Repeat count",10,1,10000),F.text("sep","Separator","","e.g. , or newline \\n")),
+ "txt-repeat":()=>F.text("t1","Text to repeat","Digital Tool Kit ")+F.row(F.num("count","Repeat count",10,1,10000),F.text("sep","Separator","","e.g. , or newline \\n")),
 });
 ["txt-count","txt-hash","txt-password","txt-markdown"].forEach(id=>AUTO.add(id));
 Object.assign(RUN,{
@@ -2453,17 +2454,17 @@ Object.assign(FORMS,{
  "qr-gen":()=>F.area("t1","Text or link","https://example.com")+F.row(F.color("fg","QR color","#171725"),F.color("bg","Background","#ffffff")),
  "qr-wifi":()=>F.text("ssid","WiFi name (SSID)","MyHomeWiFi")+F.text("pw","Password","")+F.sel("sec","Security",[["WPA","WPA / WPA2"],["WEP","WEP"],["nopass","Open (no password)"]]),
  "qr-vcard":()=>F.row(F.text("name","Full name","Siddarth Anand"),F.text("phone","Phone","+91 98765 43210"))
-  +F.row(F.text("email","Email","hello@example.com"),F.text("org","Company / role","ToolKit"))+F.text("url","Website","https://example.com"),
- "qr-whatsapp":()=>F.text("phone","WhatsApp number (with country code)","919876543210")+F.text("msg","Prefilled message","Hi! I found you through ToolKit."),
- "qr-upi":()=>F.text("upi","UPI ID","yourname@okhdfcbank")+F.row(F.text("name","Payee name","ToolKit Store"),F.num("amount","Amount ₹ (0 = any)",0,0,1000000,.01))+F.text("note","Note","Payment"),
+  +F.row(F.text("email","Email","hello@example.com"),F.text("org","Company / role","Digital Tool Kit"))+F.text("url","Website","https://example.com"),
+ "qr-whatsapp":()=>F.text("phone","WhatsApp number (with country code)","919876543210")+F.text("msg","Prefilled message","Hi! I found you through Digital Tool Kit."),
+ "qr-upi":()=>F.text("upi","UPI ID","yourname@okhdfcbank")+F.row(F.text("name","Payee name","Digital Tool Kit Store"),F.num("amount","Amount ₹ (0 = any)",0,0,1000000,.01))+F.text("note","Note","Payment"),
  "qr-contact":()=>F.sel("kind","QR type",[["email","Email"],["sms","SMS"],["call","Phone call"]])
-  +F.text("target","Email address / phone number","hello@example.com")+F.text("msg","Subject / message","Hello from ToolKit"),
+  +F.text("target","Email address / phone number","hello@example.com")+F.text("msg","Subject / message","Hello from Digital Tool Kit"),
  "qr-designer":()=>F.area("t1","Text or link","https://example.com")
   +F.row(F.color("fg","QR color","#7047EB"),F.color("bg","Background","#F2EEFF"))
   +F.row(F.text("logo","Center letter (optional)","T"),F.sel("size","Size",[["520","Small 520px"],["760","Medium 760px"],["1080","Large 1080px"]])),
  "qr-scan":()=>F.file("image/*",false,"Choose an image containing a QR code — or use your camera below.")
   +`<div class="btnrow"><button class="btn primary" type="button" id="camBtn">◎ Open camera scanner</button></div><div id="camWrap" style="margin-top:14px"></div>`,
- "qr-barcode":()=>F.text("t1","Barcode value","TOOLKIT-103")+F.sel("fmt","Format",[["CODE128","CODE128 (any text)"],["EAN13","EAN-13 (12–13 digits)"],["UPC","UPC (11–12 digits)"],["CODE39","CODE39"],["ITF14","ITF-14 (13–14 digits)"]]),
+ "qr-barcode":()=>F.text("t1","Barcode value","DIGITAL-TOOL-KIT")+F.sel("fmt","Format",[["CODE128","CODE128 (any text)"],["EAN13","EAN-13 (12–13 digits)"],["UPC","UPC (11–12 digits)"],["CODE39","CODE39"],["ITF14","ITF-14 (13–14 digits)"]]),
  "qr-bulk":()=>F.area("t1","One QR per line","https://example.com\nhttps://telegram.org\nupi://pay?pa=yourname@okhdfcbank&pn=Store\nWIFI:T:WPA;S:MyWiFi;P:password;;")
 });
 Object.assign(RUN,{
@@ -2625,7 +2626,7 @@ $("#infoClose").onclick=closeInfo;
 $("#infoSheet").addEventListener("click",e=>{if(e.target.id==="infoSheet")closeInfo()});
 function cloudInfo(service){
  openInfo("Import from "+service,"Connection needed",
-  "<p>ToolKit does not have access to your "+service+" yet — connecting cloud storage needs your sign-in and permission, so nothing is imported automatically.</p>"+
+  "<p>Digital Tool Kit does not have access to your "+service+" yet — connecting cloud storage needs your sign-in and permission, so nothing is imported automatically.</p>"+
   "<p>For now, download the file from "+service+" to this device, then choose it here. It is still processed 100% on-device.</p>"+
   '<div class="btnrow"><button class="btn primary" id="infoDeviceBtn" type="button">Choose from device instead</button></div>');
  $("#infoDeviceBtn").onclick=()=>{closeInfo();const fi=document.getElementById("fileIn");if(fi)fi.click()};
@@ -2633,7 +2634,7 @@ function cloudInfo(service){
 function profileInfo(){
  openInfo(profileName?"Welcome back, "+profileName:"Your local profile",
   "Local profile — no account needed, everything stays on your device",
-  "<p>ToolKit has no servers and no real accounts. This profile is just a name kept in this app session on your device so your dashboard can greet you — it is never sent anywhere.</p>"+
+  "<p>Digital Tool Kit has no servers and no real accounts. This profile is just a name kept in this app session on your device so your dashboard can greet you — it is never sent anywhere.</p>"+
   '<label class="f">Your name<input class="in" id="profileNameIn" value="'+esc(profileName)+'" placeholder="e.g. Siddarth"></label>'+
   '<div class="btnrow"><button class="btn primary" id="profileSave" type="button">Save & open dashboard</button></div>');
  $("#profileSave").onclick=()=>{
@@ -2645,8 +2646,8 @@ function profileInfo(){
 $("#signInBtn").onclick=profileInfo;
 $("#getStartedBtn").onclick=()=>{if(profileName){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}else profileInfo()};
 $("#headSearch").onclick=()=>{view="home";render();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#search").focus(),350)};
-const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Document names/sizes and private sponsor notes are stored on this device only as AES-256-GCM ciphertext, unlocked with your owner key (PBKDF2-HMAC-SHA256, 150,000 iterations); the key itself is never stored. Recent tools, favorites and your local profile name live only in this session; the files themselves are never stored.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p><p>Sponsored cards are clearly labelled. Impression/click counts for sponsor slots and any Pro status are kept only in this device\u2019s local storage; if the owner enables AdsGram inside Telegram, that ad network\u2019s own privacy terms apply to the ads it serves.</p>";
-const TERMS="<p>ToolKit is provided free, as-is, for personal and business document tasks. Because processing happens on your device, you are responsible for keeping your original files and any passwords you set — a forgotten PDF password cannot be recovered by us.</p><p>Only process files you have the right to use, and check converted documents before relying on them for legal, financial or official purposes (PDF to Word, for example, is best for text-based PDFs).</p><p>© 2026 ToolKit by Siddarth Anand Benagi.</p>";
+const PRIVACY="<p><b>Your files never leave your device.</b> Every Digital Tool Kit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Document names/sizes and private sponsor notes are stored on this device only as AES-256-GCM ciphertext, unlocked with your owner key (PBKDF2-HMAC-SHA256, 150,000 iterations); the key itself is never stored. Recent tools, favorites and your local profile name live only in this session; the files themselves are never stored.</p><p>Digital Tool Kit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p><p>Sponsored cards are clearly labelled. Impression/click counts for sponsor slots and any Pro status are kept only in this device\u2019s local storage; if the owner enables AdsGram inside Telegram, that ad network\u2019s own privacy terms apply to the ads it serves.</p>";
+const TERMS="<p>Digital Tool Kit is provided free, as-is, for personal and business document tasks. Because processing happens on your device, you are responsible for keeping your original files and any passwords you set — a forgotten PDF password cannot be recovered by us.</p><p>Only process files you have the right to use, and check converted documents before relying on them for legal, financial or official purposes (PDF to Word, for example, is best for text-based PDFs).</p><p>© 2026 Digital Tool Kit by Siddarth Anand Benagi.</p>";
 $$("[data-footnav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.footnav;
  if(n==="privacy")openInfo("Privacy Policy","On-device by design",PRIVACY);
@@ -2670,7 +2671,7 @@ function renderDash(){
  const side=[["home","▦ Dashboard"],["recent","🔒 Recent Files"],["docs","🔒 My Documents"],["favorites","★ Favorites"],["sponsors","🔐 Sponsor Stats"],["admin","🔐 Owner Admin"],["settings","⚙ Settings"],["account","👤 Account"]];
  let body="";
  if(dashView==="home"){
-  body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to ToolKit")+"</h2>"+
+  body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to Digital Tool Kit")+"</h2>"+
   '<p class="sub">Your on-device dashboard. Files themselves are never stored — names & sizes stay encrypted behind your owner key.</p>'+
   '<div class="statgrid"><div class="stat"><b>'+usedTools.size+'</b><span>Tools used</span>'+ubars(usedTools.size)+'</div>'+
   '<div class="stat"><b>'+processedCount+'</b><span>Files processed</span>'+ubars(processedCount)+'</div>'+
@@ -2693,7 +2694,7 @@ function renderDash(){
  }else if(dashView==="docs"){
   const results=recentDocs.filter(d=>d.kind==="Result");
   body=docsUnlocked
-   ?unlockedDocsHTML("My Documents","Results you created — names & sizes only, encrypted on this device. Download files from the tool; ToolKit keeps no copy.",results)
+   ?unlockedDocsHTML("My Documents","Results you created — names & sizes only, encrypted on this device. Download files from the tool; Digital Tool Kit keeps no copy.",results)
    :docsGateHTML("My Documents");
  }else if(dashView==="favorites"){
   body="<h2>Favorites</h2><p class='sub'>Your starred tools.</p>"+
@@ -3106,7 +3107,7 @@ function priceFor(plan,days){
    Nothing goes live until the owner approves it personally. */
 function enquiryTemplate(slotId){
  const plan=planBySlot(slotId||"home-hero");
- return "Hi Siddarth! I want to advertise on ToolKit.\n"+
+ return "Hi Siddarth! I want to advertise on Digital Tool Kit.\n"+
   "Slot: "+plan.name+" ("+usd(plan.day)+"/day · "+usd(plan.week)+"/week · "+usd(plan.month)+"/month)\n"+
   "Business name: \nDays: \nStart date: \n"+
   "Website / redirect link: \nAd title: \nOne-line text: \nButton label: \n"+
@@ -3141,7 +3142,7 @@ function slotPreview(slot){
   '<div class="pvmeta"><b>Your ad here</b><span>· Sponsored</span><span class="pvcta">Visit now</span></div></div>';
  const cards='<div class="pvrow"><div class="pvcell">Merge PDF</div><div class="pvcell">Compress</div><div class="pvcell">PDF to JPG</div></div>';
  if(slot==="home-hero")return wrap("home page, under the search bar",
-  ctx("<b>ToolKit</b> 105 free tools")+ctx("⌕ Search all tools…")+ad()+cards);
+  ctx("<b>Digital Tool Kit</b> 105 free tools")+ctx("⌕ Search all tools…")+ad()+cards);
  if(slot==="tool-workspace")return wrap("top of every tool screen",
   ctx("← Home / PDF / <b>Merge PDF</b>")+ad()+ctx("⇪ Drop files here to begin","tall"));
  if(slot==="processing")return wrap("while a file is processing",
@@ -3213,13 +3214,13 @@ function proStars(){
   return;
  }
  LS.set("toolkit_pro_waitlist",true);
- openInfo("ToolKit Pro","150 Stars one-time · 250 Stars/month",
+ openInfo("Digital Tool Kit Pro","150 Stars one-time · 250 Stars/month",
   "<p>Pro payment runs through our Telegram bot with Telegram Stars, so there is no card or UPI checkout on this page. The bot is launching soon — you are on the waitlist on this device.</p>"+
   "<p><b>Owner setup:</b> set <code>BOT_USERNAME</code> in <code>SPONSOR_CONFIG</code> and this button opens <code>t.me/&lt;bot&gt;?start=pro</code>; after payment the bot reopens the app with a <code>pro</code> start parameter to activate Pro here.</p>");
 }
 function shareToolKit(){
  const url=SPONSOR_CONFIG.SHARE_URL;
- const text="ToolKit — 105 free PDF, image, video, audio, text & QR tools. 100% on-device, no uploads:";
+ const text="Digital Tool Kit — 105 free PDF, image, video, audio, text & QR tools. 100% on-device, no uploads:";
  const share="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
  if(TG&&TG.openTelegramLink)TG.openTelegramLink(share);
  else window.open(share,"_blank","noopener");
@@ -3236,7 +3237,7 @@ function allTimeTotals(){return AD_PLANS.reduce((a,p)=>{const x=sponsorStats[p.s
 function dailyReportText(key){
  key=key||todayKey();
  const d=sponsorDaily[key]||{};let ti=0,tc=0;
- const lines=["📊 ToolKit Daily Sponsor Report","Date: "+fmtDay(key),""];
+ const lines=["📊 Digital Tool Kit Daily Sponsor Report","Date: "+fmtDay(key),""];
  AD_PLANS.forEach(p=>{
   const st=d[p.slot]||{impressions:0,clicks:0};
   ti+=st.impressions;tc+=st.clicks;
@@ -3318,7 +3319,7 @@ function bindSponsorStats(){
  const daily=$("#copyDailyBtn"),cp=$("#copyStatsBtn"),rs=$("#resetStatsBtn");
  if(daily)daily.onclick=()=>copyText(dailyReportText(),"Daily report copied — paste it in WhatsApp ✓");
  if(cp)cp.onclick=()=>{
-  const lines=["ToolKit sponsor stats (all time) — "+new Date().toLocaleString()];
+  const lines=["Digital Tool Kit sponsor stats (all time) — "+new Date().toLocaleString()];
   SPONSOR_CONFIG.slots.forEach(slot=>{
    const st=sponsorStats[slot.id]||{impressions:0,clicks:0};
    lines.push(planBySlot(slot.id).name+": "+st.impressions+" impressions, "+st.clicks+
@@ -3901,7 +3902,7 @@ function keyGateFormHTML(area){
  const notice=(keyGateNotice&&keyGateNotice.area===area)
   ?'<p class="gatenotice" role="status">'+esc(keyGateNotice.msg)+"</p>":"";
  if(!cryptoOK())
-  return notice+'<p class="gatenotice" role="alert">Secure crypto is unavailable here, so a key cannot be set or checked safely. Open ToolKit over HTTPS (or localhost) and try again.</p>';
+  return notice+'<p class="gatenotice" role="alert">Secure crypto is unavailable here, so a key cannot be set or checked safely. Open Digital Tool Kit over HTTPS (or localhost) and try again.</p>';
  const initialErr=locked
   ?"Locked — too many wrong tries. Wait "+fmtWait(secs)+", then try again."
   :(!setting&&lock.fails>0?(5-lock.fails)+((5-lock.fails)===1?" try":" tries")+" left before lockout.":"");
@@ -4478,7 +4479,7 @@ function adminHTML(){
   "<h3 style='margin-top:30px'>Publish for all visitors</h3>"+
   '<div class="checkcard"><h3>How publishing works — honestly</h3><ol>'+
   "<li><b>This device:</b> bookings you add here are saved in this browser and change the slots <b>instantly on this device only</b>.</li>"+
-  "<li><b>Everyone:</b> ToolKit is a static site with no server, so other visitors still see the published config until it is updated.</li>"+
+  "<li><b>Everyone:</b> Digital Tool Kit is a static site with no server, so other visitors still see the published config until it is updated.</li>"+
   "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are encrypted on this device and left out of the export. Sponsor photos <b>are</b> included (as data URLs) so they publish with the config.</li>"+
   "</ol></div>"+
   '<div class="btnrow"><button class="btn primary" id="adminExportCopy" type="button">Export config (copy JSON)</button>'+
@@ -4740,7 +4741,7 @@ function bindAdmin(){
  if(expDl)expDl.onclick=()=>{
   const blob=new Blob([exportConfigJSON()],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="toolkit-sponsor-config.json";document.body.appendChild(a);a.click();
+  a.download="digital-tool-kit-sponsor-config.json";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400);
   toast("Config downloaded — send it to Muse to publish ✓");
  };
