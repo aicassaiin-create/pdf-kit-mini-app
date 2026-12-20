@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>ToolKit — All Your PDF Tools in One Place</title>
-<meta name="description" content="103 free on-device tools: PDF, image, video, audio, text and QR. Files never leave your device.">
+<title>ToolKit — Everything You Need to Work With PDF Files</title>
+<meta name="description" content="105 free on-device tools: PDF, image, video, audio, text and QR. Files never leave your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.0/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -17,15 +17,16 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gifshot@0.4.5/dist/gifshot.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <style>
-:root{--bg:#fff;--bg2:#F8F8FC;--purple:#7047EB;--purple-d:#5426C8;--txt:#171725;--mut:#777789;--line:#E9E8F0;--hover:#F2EEFF;--ok:#0a8a5f;--err:#d92d4b;--rad:16px;--shadow:0 2px 10px rgba(23,23,37,.05),0 10px 30px rgba(112,71,235,.06)}
+:root{--bg:#fff;--bg2:#F8F7FC;--purple:#7047EB;--purple-d:#5B35CF;--purple2:#A78BFA;--txt:#191827;--mut:#747386;--line:#EAE8F1;--hover:#F2EEFF;--ok:#16A36A;--err:#E5484D;--rad:16px;--shadow:0 2px 10px rgba(23,23,37,.05),0 10px 30px rgba(112,71,235,.06)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:40px}
 :focus-visible{outline:3px solid rgba(112,71,235,.45);outline-offset:2px;border-radius:8px}
 header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topin{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:22px}
+.topin{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--txt)}
 .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px rgba(112,71,235,.35)}
 .logo span{color:var(--purple)}
@@ -36,7 +37,7 @@ nav.main .searchbtn{border:1px solid var(--line);background:var(--bg2);display:f
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:42px;font-size:18px}
 @media(max-width:820px){nav.main{display:none;position:absolute;top:61px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
 nav.main.open{display:flex}nav.main button{text-align:left;padding:12px}.burger{display:block}}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px 60px}
 .hero{text-align:center;padding:58px 8px 30px;background:radial-gradient(640px 300px at 50% -60px,#EFE9FF,transparent 70%)}
 .pill{display:inline-flex;gap:8px;align-items:center;background:var(--hover);color:var(--purple-d);border:1px solid #DED2FF;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600}
 .pill i{width:7px;height:7px;border-radius:50%;background:#12b76a}
@@ -153,6 +154,121 @@ a.dl:hover{background:var(--purple-d)}
 .md h1{font-size:29px;margin:.2em 0}.md code{background:var(--hover);padding:2px 7px;border-radius:6px;font-family:"JetBrains Mono",monospace}
 .spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+h1,h2,h3,.logo{font-family:Manrope,Inter,system-ui,sans-serif}
+body{color:#3d3c4e} .hero h1{font-size:clamp(34px,5.4vw,48px)} .secHead h2{font-size:clamp(26px,4vw,34px)}
+.phead h3{font-size:22px} .card h3{font-size:17px} .btn,.searchbar button{font-size:14px;border-radius:11px}
+.hero{background:linear-gradient(180deg,#F1EBFF 0%,#F8F7FC 62%,#fff 100%);border-radius:0 0 28px 28px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.headright{display:flex;gap:8px;align-items:center;margin-left:auto}
+nav.main{margin-left:8px}
+.iconbtn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:17px}
+.signin{background:none;border:0;font-weight:600;font-size:14px;padding:9px 10px}
+.getstarted{white-space:nowrap;background:var(--purple);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(112,71,235,.28)}
+.getstarted:hover{background:var(--purple-d)}
+body.tg .signin{display:none}
+@media(max-width:820px){.getstarted{padding:9px 12px;font-size:13px}.tabs{flex-wrap:wrap;overflow-x:visible}.headright{margin-left:auto}.burger{margin-left:0}.signin{display:none}nav.main{top:61px}}
+.state{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:11px 14px;margin-top:16px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.state .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--hover);color:var(--purple);flex:none;font-weight:800}
+.state.ok{border-color:#BDE8D4;background:#EFFAF4;color:#0d6b44}.state.ok .dot{background:var(--ok);color:#fff}
+.state.err{border-color:#F6C6C8;background:#FEF2F2;color:#9e2b2f}.state.err .dot{background:var(--err);color:#fff}
+.progress{height:8px;background:var(--hover);border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.progress i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--purple),var(--purple2));border-radius:99px;animation:prog 1.1s ease-in-out infinite alternate}
+@keyframes prog{from{margin-left:0}to{margin-left:65%}}
+.upactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upactions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600}
+.upactions button:hover{background:var(--hover);color:var(--purple-d)}
+.filemeta{color:var(--mut);font-size:12.5px;margin-top:8px}
+.preview{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+.preview figure{margin:0;width:118px}.preview img{width:118px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.preview figcaption{font-size:11.5px;color:var(--mut);word-break:break-all;margin-top:4px}
+.preview .docchip{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:12px 14px;font-size:13px;max-width:100%}
+.preview .docchip b{display:block;word-break:break-all}.preview .docchip span{color:var(--mut)}
+.dash{display:grid;grid-template-columns:220px 1fr;gap:20px;margin-top:34px;align-items:start}
+.dashside{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;position:sticky;top:82px}
+.dashside button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 13px;font-weight:600;font-size:14px;color:#3d3c4e}
+.dashside button:hover{background:var(--hover)} .dashside button.on{background:var(--purple);color:#fff}
+.dashmain{min-width:0}.dashmain h2{font-size:clamp(24px,4vw,32px);margin:2px 0 6px;letter-spacing:-.02em}
+.dashmain .sub{color:var(--mut);margin:0 0 18px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(160deg,#fff,#F8F7FC)}
+.stat b{font-family:Manrope,sans-serif;font-size:30px;display:block}.stat span{color:var(--mut);font-size:13px}
+.docrow{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:9px;background:#fff;font-size:14px;flex-wrap:wrap}
+.docrow span{color:var(--mut);font-size:13px}
+.accentrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.accent{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:760px){.dash{grid-template-columns:1fr}.dashside{position:static;display:flex;flex-wrap:wrap;overflow:visible;padding:8px}.dashside button{width:auto;flex:none}.statgrid{grid-template-columns:1fr 1fr 1fr;gap:9px}.stat{padding:13px}.stat b{font-size:23px}}
+.infoBody{color:#3d3c4e;line-height:1.7;font-size:15px}.infoBody p{margin:10px 0}
+.footbrand{max-width:280px}.footbrand .logo{margin-bottom:10px}.footbrand p{line-height:1.65}
+footer a{color:var(--mut)}
+
+/* ===== 2026 premium layer ===== */
+header.top{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 1px 0 rgba(112,71,235,.06),0 12px 32px -18px rgba(25,24,39,.18)}
+button{transition:transform .15s ease,background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid rgba(167,139,250,.75);outline-offset:2px}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40% -10%;z-index:-2;background:
+ radial-gradient(560px 320px at 18% 22%,rgba(167,139,250,.5),transparent 65%),
+ radial-gradient(640px 360px at 84% 12%,rgba(112,71,235,.34),transparent 65%),
+ radial-gradient(520px 320px at 55% 88%,rgba(196,181,253,.45),transparent 65%);
+ animation:mesh 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(112,71,235,.14) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 60% at 50% 38%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 38%,#000,transparent)}
+@keyframes mesh{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.08) rotate(1deg)}}
+.float-chip{position:absolute;z-index:0;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:23px;color:var(--purple-d);background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 36px -14px rgba(84,38,200,.4),inset 0 1px 0 #fff;backdrop-filter:blur(10px);animation:floaty 6s ease-in-out infinite}
+.float-chip:nth-child(2){animation-delay:-1.4s}.float-chip:nth-child(3){animation-delay:-2.8s}.float-chip:nth-child(4){animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@media(max-width:760px){.float-chip{width:42px;height:42px;font-size:18px;opacity:.75}
+.float-chip:nth-child(3),.float-chip:nth-child(4){display:none}}
+@media(max-width:560px){.topin{padding:10px 12px;gap:8px}.logo{font-size:18px}.logo .mark{width:32px;height:32px}
+#headSearch{display:none}.iconbtn,.burger{width:38px;height:38px;flex:none}.headright{gap:6px}
+.getstarted{padding:9px 11px;font-size:12.5px}}
+.searchbar{position:relative;z-index:5;box-shadow:0 24px 48px -20px rgba(84,38,200,.35),0 2px 8px rgba(25,24,39,.05)}
+.searchbar kbd{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:4px 8px;align-self:center;background:var(--bg2);white-space:nowrap}
+.searchwrap{position:relative;max-width:680px;margin:30px auto 0;z-index:6}.searchwrap .searchbar{margin:0}
+#searchDrop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;box-shadow:0 32px 64px -24px rgba(25,24,39,.35);padding:8px;text-align:left;display:none}
+#searchDrop.open{display:block;animation:dropIn .18s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}}
+#searchDrop button{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-radius:11px;padding:10px 12px;text-align:left}
+#searchDrop button:hover{background:var(--hover)}
+#searchDrop .ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#EFE9FF,#DDD0FF);color:var(--purple-d);display:grid;place-items:center;font-weight:700;flex:none}
+#searchDrop b{display:block;font-size:14.5px}#searchDrop span{color:var(--mut);font-size:12.5px}
+.card{box-shadow:0 1px 2px rgba(25,24,39,.04),0 10px 28px -18px rgba(25,24,39,.22);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--purple2);box-shadow:0 2px 4px rgba(84,38,200,.06),0 24px 44px -20px rgba(84,38,200,.42),0 0 0 3px rgba(167,139,250,.18)}
+.card .ic{background:linear-gradient(135deg,#EFE9FF,#DCCFFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 18px -10px rgba(84,38,200,.55)}
+.grid .card:nth-child(4n+2) .ic{background:linear-gradient(135deg,#E0EAFF,#C3D4FF);color:#2B4ACB}
+.grid .card:nth-child(4n+3) .ic{background:linear-gradient(135deg,#DFF7EC,#BDEBD6);color:#0B7A55}
+.grid .card:nth-child(4n) .ic{background:linear-gradient(135deg,#FFE9F3,#FFC9DE);color:#B81C5C}
+.view-in{animation:viewIn .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}}
+.skel{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.skel i{display:block;border-radius:9px;background:linear-gradient(100deg,var(--bg2) 40%,var(--hover) 50%,var(--bg2) 60%);background-size:200% 100%;animation:shimmer 1.1s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.empty{padding:56px 20px}
+.empty::before{content:"";display:block;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EFE9FF,#DCCFFF);box-shadow:inset 0 1px 0 #fff,0 16px 30px -16px rgba(84,38,200,.5);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237047EB' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8M8.5 11h5'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#EFE9FF,#DCCFFF);background-repeat:no-repeat;background-position:center;background-size:38px,cover}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:90;background:#191827;color:#fff;font-weight:600;font-size:14px;padding:13px 20px;border-radius:14px;box-shadow:0 24px 48px -16px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s ease;max-width:calc(100vw - 36px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.ubars{display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:12px}
+.ubars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--purple2),var(--purple));min-height:5px;opacity:.9}
+.stat{box-shadow:0 14px 30px -22px rgba(84,38,200,.45)}
+/* dark plum */
+body.dark{--bg:#161021;--bg2:#1E1732;--txt:#F4F1FF;--mut:#ABA1C6;--line:#342A52;--hover:#2B2149;background:var(--bg);color:#E6E1F5}
+body.dark header.top{background:rgba(22,16,33,.72)}
+body.dark .logo,body.dark nav.main button{color:var(--txt)}
+body.dark .hero{background:linear-gradient(180deg,#241741,#1B1330 60%,var(--bg))}
+body.dark .float-chip{background:rgba(43,33,73,.7);border-color:rgba(167,139,250,.35);color:#CDBBFF}
+body.dark .card,body.dark .tab,body.dark .chip,body.dark .searchbar,body.dark .panel,body.dark .btn,body.dark .in,
+body.dark .dashside,body.dark .docrow,body.dark .stat,body.dark .about .col,body.dark .iconbtn,body.dark .upactions button,
+body.dark .sortbox select,body.dark .x,body.dark .burger,body.dark .skel,body.dark #searchDrop{background:#211938;color:var(--txt)}
+body.dark .card p,body.dark .secHead p,body.dark .about p{color:var(--mut)}
+body.dark nav.main{background:transparent}
+@media(max-width:820px){body.dark nav.main{background:#1B1330}}
+body.dark .searchbar input{color:var(--txt)}
+body.dark .state{background:var(--bg2)}
+body.dark pre.res,body.dark .md{background:var(--bg2);color:var(--txt)}
+body.dark footer b{color:var(--txt)}
+body.dark .drop{background:var(--bg2)}
+@media(prefers-reduced-motion:reduce){.hero::before,.float-chip,.skel i{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -160,38 +276,51 @@ a.dl:hover{background:var(--purple-d)}
 <header class="top">
  <div class="topin">
   <a class="logo" href="#" id="logoBtn"><span class="mark">▦</span>Tool<span>Kit</span></a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
   <nav class="main" id="mainNav">
    <button data-nav="home">Home</button>
    <button data-nav="all">All Tools</button>
-   <button data-nav="about">About</button>
-   <button data-nav="recent">Recent</button>
-   <button data-nav="favorites">Favorites</button>
-   <button class="searchbtn" data-nav="search">⌕ Search</button>
+   <button data-nav="pdf">PDF Tools</button>
+   <button data-nav="images">Image Tools</button>
+   <button data-nav="about">About Us</button>
+   <button data-nav="dashboard">Dashboard</button>
   </nav>
+  <div class="headright">
+   <button class="iconbtn" id="darkBtn" aria-label="Toggle dark mode" title="Dark mode">☾</button>
+   <button class="iconbtn" id="headSearch" aria-label="Search tools">⌕</button>
+   <button class="signin" id="signInBtn" type="button">Sign In</button>
+   <button class="getstarted" id="getStartedBtn" type="button">Get Started</button>
+   <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
  </div>
 </header>
 <div class="wrap">
  <section class="hero">
-  <span class="pill"><i></i><span id="pillText">103 tools · 100% on-device</span></span>
-  <h1>All Your <em>PDF Tools</em> in One Place</h1>
-  <p>Merge, split, compress, convert and edit PDF files with simple, secure online tools — plus image, video, audio, text and QR tools, all in one app.</p>
-  <div class="searchbar">
-   <input id="search" type="search" placeholder="Search tools… try “merge”, “GIF”, “UPI”" aria-label="Search tools">
+  <span class="float-chip" style="left:4%;top:64px" aria-hidden="true">⧉</span>
+  <span class="float-chip" style="right:5%;top:52px" aria-hidden="true">✂</span>
+  <span class="float-chip" style="left:9%;bottom:88px" aria-hidden="true">▦</span>
+  <span class="float-chip" style="right:10%;bottom:104px" aria-hidden="true">₹</span>
+  <span class="pill"><i></i><span id="pillText">105 tools · 100% on-device</span></span>
+  <h1>Everything You Need to Work With <em>PDF Files</em></h1>
+  <p>Powerful online tools to convert, edit, compress and manage your documents effortlessly — plus image, video, audio, text and QR tools in the same app.</p>
+  <div class="searchwrap"><div class="searchbar">
+   <input id="search" type="search" placeholder="Search all tools… try “merge”, “GIF”, “UPI”" aria-label="Search tools" autocomplete="off">
+   <kbd>⌘K</kbd>
    <button id="searchGo" type="button">Search</button>
   </div>
+  <div id="searchDrop" role="listbox" aria-label="Search suggestions"></div></div>
   <div class="chips" id="chips"><span>Popular:</span></div>
   <div class="trust">
-   <span>🔒 Files never leave your device</span>
-   <span><b id="stTools">103</b> tools</span>
-   <span><b>6</b> suites</span>
+   <span>🔒 100% on-device — files never leave your phone</span>
+   <span><b id="stTools">105</b> tools</span>
+   <span><b data-count="100" data-suffix="%">0%</b> on-device</span>
    <span><b>0</b> uploads</span>
-   <span>Free, no sign-up</span>
+   <span><b>Free</b> · no sign-up</span>
   </div>
  </section>
  <nav class="tabs" id="tabs" aria-label="Tool categories"></nav>
  <div id="featWrap"></div>
  <div id="main"></div>
+ <div id="dashWrap" style="display:none"></div>
  <section class="about" id="about">
   <h2>Private by design</h2>
   <p>ToolKit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Close the tab and everything is gone.</p>
@@ -202,27 +331,51 @@ a.dl:hover{background:var(--purple-d)}
   </div>
  </section>
  <footer>
-  <div class="cols" id="footCols"></div>
-  <p style="margin-top:30px">ToolKit — every tool runs on your device. Your files never leave it.</p>
+  <div class="cols">
+   <div class="footbrand"><a class="logo" href="#" id="footLogo"><span class="mark">▦</span>Tool<span>Kit</span></a>
+   <p>Everything you need to work with PDF files — and images, video, audio, text &amp; QR — privately, on your own device.</p></div>
+   <div id="footCols" style="display:contents"></div>
+   <div><b>Company</b>
+    <button data-footnav="about">About</button>
+    <button data-footnav="all">All Tools</button>
+    <button data-footnav="dashboard">Dashboard</button>
+    <button data-footnav="privacy">Privacy Policy</button>
+    <button data-footnav="terms">Terms</button>
+    <a href="mailto:hello@example.com?subject=ToolKit%20feedback" style="display:block;padding:4px 0;font-size:13.5px;text-decoration:none">Contact</a>
+   </div>
+  </div>
+  <p style="margin-top:30px">© 2026 ToolKit by Siddarth Anand Benagi</p>
  </footer>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
  <div class="panel" id="panel">
-  <div class="crumb"><button id="crumbBack" type="button">← All tools</button><span>/</span><span id="crumbSuite">PDF Kit</span><span>/</span><span id="crumbTool">Tool</span></div>
+  <div class="crumb"><button id="crumbBack" type="button">← Home</button><span>/</span><span id="crumbSuite">PDF</span><span>/</span><span id="crumbTool">Tool</span></div>
   <div class="phead">
    <div class="ic" id="pIc">▦</div>
    <div><h3 id="pTitle">Tool</h3><p id="pDesc"></p></div>
    <button class="x" id="pClose" aria-label="Close">✕</button>
   </div>
+  <div class="state" id="stateBox"><span class="dot" id="stateDot">1</span><span id="stateText">Choose a file or fill in the settings to begin.</span></div>
+  <div class="progress" id="progress"><i></i></div>
   <form id="pForm" autocomplete="off"></form>
+  <div class="preview" id="preview"></div>
   <div class="btnrow">
    <button class="btn primary" id="runBtn" type="button">Run tool</button>
    <button class="btn" id="sampleBtn" type="button" style="display:none">Try with sample</button>
-   <button class="btn" id="anotherBtn" type="button" style="display:none">Process another</button>
+   <button class="btn" id="anotherBtn" type="button" style="display:none">Process another file</button>
   </div>
   <div id="status" aria-live="polite"></div>
   <div id="out"></div>
+ </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="infoSheet" role="dialog" aria-modal="true">
+ <div class="panel" style="max-width:620px">
+  <div class="phead"><div class="ic">▦</div><div><h3 id="infoTitle">ToolKit</h3><p id="infoSub"></p></div>
+  <button class="x" id="infoClose" aria-label="Close">✕</button></div>
+  <div class="infoBody" id="infoBody"></div>
  </div>
 </div>
 
@@ -258,7 +411,7 @@ const TOOLS=[
 ["pdf","pdf-oddeven","Odd / Even Extract","Keep only odd or even pages","◐"],
 ["pdf","pdf-interleave","Interleave Front/Back","Merge front & back scans alternately","≋"],
 ["pdf","pdf-compress","Compress PDF","Shrink file size, optimize or rasterize","◍"],
-["pdf","pdf-img2pdf","Images to PDF","Turn photos into a PDF document","▣"],
+["pdf","pdf-img2pdf","JPG to PDF","Turn JPG/PNG photos into a PDF document","▣"],
 ["pdf","pdf-toimg","PDF to JPG","Render every page as JPG/PNG (ZIP)","▤"],
 ["pdf","pdf-totext","PDF to Text","Extract all text from a PDF","T"],
 ["pdf","pdf-text2pdf","Text to PDF","Create a PDF from text or Markdown","✎"],
@@ -274,7 +427,7 @@ const TOOLS=[
 ["pdf","pdf-nup","N-Up Layout","2 or 4 pages per sheet","⊞"],
 ["pdf","pdf-booklet","Booklet Maker","Saddle-stitch booklet page order","▤"],
 ["pdf","pdf-sign","Sign PDF","Add your signature & date","✍"],
-["pdf","pdf-annotate","PDF Editor","Annotate — highlight + note on any page","✦"],
+["pdf","pdf-annotate","Edit PDF","Annotate — highlight + note on any page","✦"],
 ["pdf","pdf-redact","Redact Text","Black out sensitive words everywhere","█"],
 ["pdf","pdf-viewer","PDF Studio","Viewer with in-document search","◉"],
 ["pdf","pdf-metadata","Metadata Editor","View & edit title, author, keywords","ⓘ"],
@@ -282,7 +435,7 @@ const TOOLS=[
 ["pdf","pdf-fonts","Font Inspector","List fonts used in the document","Aa"],
 ["pdf","pdf-compare","Compare PDFs","Diff the text of two PDFs","≠"],
 ["pdf","pdf-wordcount","PDF Word Counter","Words, characters & reading time","123"],
-["pdf","pdf-protect","Password Protect","Encrypt a PDF with AES password","🔒"],
+["pdf","pdf-protect","Protect PDF","Encrypt a PDF with AES password","🔒"],
 ["pdf","pdf-unlock","Unlock PDF","Remove a password you know","🔓"],
 ["pdf","pdf-blank-add","Add Blank Pages","Insert blank pages anywhere","＋"],
 ["pdf","pdf-blank-remove","Remove Blank Pages","Detect & drop empty pages","−"],
@@ -292,6 +445,8 @@ const TOOLS=[
 ["pdf","pdf-noannot","Remove Annotations","Strip notes, links & markups","⌫"],
 ["pdf","pdf-attach","Attach File","Embed a file inside the PDF","📎"],
 ["pdf","pdf-single","Split to Single Pages","One PDF per page, zipped","▥"],
+["pdf","pdf-toword","PDF to Word","Extract text & layout to a Word .doc — best for text-based PDFs","W"],
+["pdf","pdf-word2pdf","Word to PDF","Convert .docx, .txt, .md or .html to PDF on-device","⇄"],
 ["image","img-resize","Resize Image","Change dimensions, keep quality","⛶"],
 ["image","img-compress","Compress Image","Shrink with before/after sizes","◍"],
 ["image","img-convert","Convert Format","PNG, JPG or WebP conversion","⇄"],
@@ -354,20 +509,27 @@ const byId=id=>TOOLS.find(t=>t.id===id);
 $("#stTools").textContent=TOOLS.length;
 $("#pillText").textContent=TOOLS.length+" tools · 100% on-device";
 
-/* ---------- categories (a tool can live in several; search covers all) ---------- */
+/* ---------- categories: All / PDF / Convert / Images / Edit / Organize / Security ---------- */
 const suiteIds=s=>TOOLS.filter(t=>t.suite===s).map(t=>t.id);
-const CATS=[
- ["all","All Tools",TOOLS.map(t=>t.id)],
- ["pdf","PDF",suiteIds("pdf")],
- ["images","Images",suiteIds("image")],
- ["documents","Documents",["pdf-img2pdf","pdf-toimg","pdf-totext","pdf-text2pdf","pdf-tohtml","pdf-watermark","pdf-pagenum","pdf-header","pdf-datestamp","pdf-bates","pdf-crop","pdf-resizepages","pdf-margins","pdf-nup","pdf-booklet","pdf-sign","pdf-annotate","pdf-redact","pdf-metadata","pdf-attach","pdf-gray","pdf-contact","pdf-viewer","pdf-compare","txt-markdown"]],
- ["text","Text",suiteIds("text")],
- ["developer","Developer",["txt-json","txt-base64","txt-url","txt-hash","txt-slug","txt-diff","txt-replace",...suiteIds("qr")]],
- ["design","Design",["img-filters","img-meme","img-rounded","img-watermark","img-favicon","img-blurframe","img-info","vid-poster","qr-designer","pdf-contact"]],
- ["utilities","Utilities",[...suiteIds("audio"),...suiteIds("video"),"qr-scan","txt-password","pdf-protect","pdf-unlock","pdf-compress","img-compress"]]
-];
-const FEATURED=["pdf-annotate","pdf-viewer","pdf-compress","pdf-merge","pdf-split","pdf-toimg"];
-const POPULAR=["pdf-merge","pdf-compress","pdf-toimg","qr-upi","vid-gif","img-compress"];
+const CAT_SETS={
+ convert:new Set(["pdf-toword","pdf-word2pdf","pdf-img2pdf","pdf-toimg","pdf-totext","pdf-text2pdf","pdf-tohtml","vid-gif","vid-audio","aud-convert","txt-json","txt-base64","txt-url","txt-case","txt-slug","qr-gen","qr-wifi","qr-vcard","qr-whatsapp","qr-upi","qr-contact","qr-barcode","qr-bulk"]),
+ edit:new Set(["pdf-annotate","pdf-sign","pdf-watermark","pdf-pagenum","pdf-header","pdf-datestamp","pdf-bates","pdf-crop","pdf-resizepages","pdf-margins","pdf-nup","pdf-booklet","pdf-metadata","pdf-attach","pdf-gray","pdf-contact","pdf-noannot","vid-poster","vid-trim","vid-mute","vid-speed","vid-loop","aud-trim","aud-volume","aud-fade","aud-speed","txt-clean","txt-sort","txt-diff","txt-replace","txt-markdown","txt-lorem","txt-repeat","qr-designer","qr-scan"]),
+ organize:new Set(["pdf-merge","pdf-split","pdf-extract","pdf-delete","pdf-reorder","pdf-rotate","pdf-duplicate","pdf-reverse","pdf-organizer","pdf-oddeven","pdf-interleave","pdf-blank-add","pdf-blank-remove","pdf-single","aud-merge"]),
+ security:new Set(["pdf-protect","pdf-unlock","pdf-redact","txt-password","txt-hash"])
+};
+function primaryCat(t){
+ if(CAT_SETS.security.has(t.id))return["security","Security"];
+ if(CAT_SETS.organize.has(t.id))return["organize","Organize"];
+ if(CAT_SETS.convert.has(t.id))return["convert","Convert"];
+ if(t.suite==="image")return["images","Images"];
+ if(CAT_SETS.edit.has(t.id))return["edit","Edit"];
+ if(t.suite==="pdf")return["pdf","PDF"];
+ return["edit","Edit"];
+}
+const catIds=k=>k==="all"?TOOLS.map(t=>t.id):TOOLS.filter(t=>primaryCat(t)[0]===k).map(t=>t.id);
+const CATS=[["all","All Tools"],["pdf","PDF"],["convert","Convert"],["images","Images"],["edit","Edit"],["organize","Organize"],["security","Security"]].map(([k,n])=>[k,n,catIds(k)]);
+const FEATURED=["pdf-merge","pdf-split","pdf-compress","pdf-toword","pdf-word2pdf","pdf-toimg","pdf-img2pdf","pdf-rotate","pdf-protect","pdf-unlock","pdf-annotate","pdf-sign"];
+const POPULAR=["pdf-merge","pdf-compress","pdf-toimg","pdf-sign"];
 let activeCat="all",query="",sortMode="popular",view="home";
 let recent=[],favorites=new Set();
 
@@ -388,7 +550,7 @@ function sortTools(list){
 }
 function renderTabs(){
  $("#tabs").innerHTML=CATS.map(([k,n,ids])=>`<button class="tab ${activeCat===k&&view==="home"?"on":""}" data-cat="${k}">${n}<small>${ids.length}</small></button>`).join("");
- $$("#tabs .tab").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;view="home";haptic();render();
+ $$("#tabs .tab").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;view="home";haptic();renderTabs();skeletonThenRender();
   $("#main").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 function gridSection(title,sub,list,showSort){
@@ -399,9 +561,15 @@ function gridSection(title,sub,list,showSort){
 }
 function render(){
  renderTabs();
+ const dash=view==="dashboard";
+ document.querySelector(".hero").style.display=dash?"none":"";
+ $("#tabs").style.display=dash?"none":"";
+ $("#about").style.display=dash?"none":"";
+ $("#dashWrap").style.display=dash?"":"none";
+ if(dash){$("#featWrap").innerHTML="";$("#main").innerHTML="";renderDash();return}
  const q=query.trim().toLowerCase();
  $("#featWrap").innerHTML=(!q&&view==="home"&&activeCat==="all")
-  ?gridSection("Featured tools","The essentials, one tap away.",FEATURED.map(byId),false):"";
+  ?gridSection("Featured PDF tools","Merge, split, compress, convert, protect and sign — the essentials, one tap away.",FEATURED.map(byId),false):"";
  let html="";
  if(view==="recent"){
   html=gridSection("Recently used","Tools you opened in this session.",recent.map(byId),false);
@@ -416,18 +584,22 @@ function render(){
   const cat=CATS.find(c=>c[0]===activeCat);
   const list=sortTools(cat[2].map(byId));
   html=gridSection(activeCat==="all"?"All tools":cat[1]+" tools",
-   activeCat==="all"?TOOLS.length+" tools across PDF, image, video, audio, text & QR — all on-device."
+   activeCat==="all"?TOOLS.length+" tools across PDF, image, video, audio, text & QR — all on-device, no uploads."
    :list.length+" tools in "+cat[1]+".",list,true);
  }
  $("#main").innerHTML=html;
+ [$("#main"),$("#featWrap")].forEach(el=>{el.classList.remove("view-in");void el.offsetWidth;el.classList.add("view-in")});
  const ss=$("#sortSel");if(ss)ss.onchange=()=>{sortMode=ss.value;render()};
  $$("[data-open]").forEach(b=>b.onclick=()=>openTool(b.dataset.open));
  $$("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.fav;
-  favorites.has(id)?favorites.delete(id):favorites.add(id);haptic();render()});
+  const added=!favorites.has(id);added?favorites.add(id):favorites.delete(id);haptic();render();
+  toast(added?"★ Added to favorites":"Removed from favorites")});
 }
 $("#chips").innerHTML="<span>Popular:</span>"+POPULAR.map(id=>`<button class="chip" data-chip="${id}">${esc(byId(id).name)}</button>`).join("");
 $$("[data-chip]").forEach(b=>b.onclick=()=>openTool(b.dataset.chip));
-$("#search").addEventListener("input",e=>{query=e.target.value;if(query)view="home";render()});
+let searchTimer=null;
+$("#search").addEventListener("input",e=>{query=e.target.value;if(query)view="home";
+ clearTimeout(searchTimer);searchTimer=setTimeout(skeletonThenRender,260)});
 $("#searchGo").onclick=()=>{$("#main").scrollIntoView({behavior:"smooth"})};
 $("#burger").onclick=()=>$("#mainNav").classList.toggle("open");
 $("#logoBtn").onclick=e=>{e.preventDefault();view="home";activeCat="all";query="";$("#search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
@@ -435,12 +607,13 @@ $$("#mainNav button").forEach(b=>b.onclick=()=>{
  $("#mainNav").classList.remove("open");const n=b.dataset.nav;
  if(n==="home"){view="home";activeCat="all";query="";$("#search").value="";render();window.scrollTo({top:0,behavior:"smooth"})}
  else if(n==="all"){view="home";activeCat="all";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
- else if(n==="about"){$("#about").scrollIntoView({behavior:"smooth"})}
- else if(n==="search"){$("#search").focus();window.scrollTo({top:0,behavior:"smooth"})}
+ else if(n==="about"){view="home";render();$("#about").scrollIntoView({behavior:"smooth"})}
+ else if(n==="pdf"||n==="images"){view="home";activeCat=n;query="";$("#search").value="";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
+ else if(n==="dashboard"){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}
  else{view=n;render();$("#main").scrollIntoView({behavior:"smooth"})}
 });
 $("#footCols").innerHTML=Object.entries(SUITES).map(([k,s])=>{
- const catMap={pdf:"pdf",image:"images",video:"utilities",audio:"utilities",text:"text",qr:"developer"};
+ const catMap={pdf:"pdf",image:"images",video:"convert",audio:"convert",text:"edit",qr:"convert"};
  return `<div><b>${s.name}</b>${TOOLS.filter(t=>t.suite===k).slice(0,5).map(t=>`<button data-foot="${t.id}">${esc(t.name)}</button>`).join("")}<button data-footcat="${catMap[k]}">View category →</button></div>`}).join("");
 $$("[data-foot]").forEach(b=>b.onclick=()=>openTool(b.dataset.foot));
 $$("[data-footcat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.footcat;view="home";render();$("#tabs").scrollIntoView({behavior:"smooth"})});
@@ -452,6 +625,8 @@ const outEl=()=>$("#out");
 function offer(blob,name,label){
  const a=document.createElement("a");a.className="dl";a.href=URL.createObjectURL(blob);a.download=name;
  a.textContent="⬇ "+(label||name)+" · "+fmtB(blob.size);outEl().appendChild(a);
+ if(typeof recordDoc==="function")recordDoc(name,blob.size,cur?cur.name:"ToolKit","Result");
+ if(typeof toast==="function")toast("✓ Result ready — tap download");
  $("#anotherBtn").style.display="";return a;
 }
 function showPre(text){const p=document.createElement("pre");p.className="res";p.textContent=text;outEl().appendChild(p);return p}
@@ -480,9 +655,12 @@ const POS=[["br","Bottom right"],["bc","Bottom center"],["bl","Bottom left"],["t
 function openTool(id){
  cur=byId(id);S={files:[],sample:null};
  recent=[id,...recent.filter(r=>r!==id)].slice(0,8);
+ if(typeof usedTools!=="undefined")usedTools.add(id);
  $("#pIc").textContent=cur.icon;$("#pTitle").textContent=cur.name;
  $("#pDesc").textContent=cur.desc;
- $("#crumbSuite").textContent=SUITES[cur.suite].name;$("#crumbTool").textContent=cur.name;
+ $("#crumbSuite").textContent=primaryCat(cur)[1];$("#crumbTool").textContent=cur.name;
+ $("#runBtn").textContent=actionLabel(cur);$("#preview").innerHTML="";
+ setState("empty","Add your file or fill in the settings below to begin.");
  $("#pForm").innerHTML=(FORMS[id]||(()=>F.note("Ready.")))();
  status("");outEl().innerHTML="";$("#anotherBtn").style.display="none";
  $("#sampleBtn").style.display=["pdf","image","video","audio"].includes(cur.suite)?"":"none";
@@ -494,6 +672,16 @@ function openTool(id){
   ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
   drop.addEventListener("drop",e=>setFiles([...e.dataTransfer.files]));
+  const db=drop.querySelector("b");if(db)db.textContent="Drop files here or browse";
+  const acts=document.createElement("div");acts.className="upactions";
+  acts.innerHTML='<button type="button" id="upDevice">⬆ Upload from device</button><button type="button" id="upDrive">Import from Google Drive</button><button type="button" id="upDropbox">Import from Dropbox</button>';
+  drop.after(acts);
+  const meta=document.createElement("div");meta.className="filemeta";
+  meta.textContent="Supported: "+(fi.getAttribute("accept")||"files")+" · No fixed size limit — very large files are limited by your device memory. Files are processed on this device, never uploaded.";
+  acts.after(meta);
+  $("#upDevice").onclick=()=>fi.click();
+  $("#upDrive").onclick=()=>cloudInfo("Google Drive");
+  $("#upDropbox").onclick=()=>cloudInfo("Dropbox");
  }
  if(WIRE[id])WIRE[id]();
  if(TG&&TG.BackButton){TG.BackButton.show();TG.BackButton.onClick(closeTool)}
@@ -502,7 +690,25 @@ function openTool(id){
 }
 function setFiles(files){S.files=files;S.sample=null;const n=$("#fname");
  if(n)n.textContent=files.map(f=>f.name+" ("+fmtB(f.size)+")").join("  ·  ");
- status(files.length?files.length+" file(s) ready. Press Run tool.":"")}
+ if(files.length){setState("selected",files.length+" file(s) selected — check the settings, then run the tool.");
+  status(files.length+" file(s) ready.");files.forEach(f=>recordDoc(f.name,f.size,cur?cur.name:"ToolKit","Input"));renderPreview(files)}
+ else setState("empty","Add your file or fill in the settings below to begin.")}
+async function renderPreview(files){
+ const pv=$("#preview");if(!pv)return;pv.innerHTML="";
+ for(const f of files.slice(0,6)){
+  if(f.type.startsWith("image/")){const fig=document.createElement("figure");
+   fig.innerHTML='<img alt=""><figcaption>'+esc(f.name)+" · "+fmtB(f.size)+"</figcaption>";
+   fig.querySelector("img").src=URL.createObjectURL(f);pv.appendChild(fig)}
+  else{const d=document.createElement("div");d.className="docchip";
+   d.innerHTML="<b>"+esc(f.name)+"</b><span>"+fmtB(f.size)+" · checking…</span>";pv.appendChild(d);
+   if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){try{const doc=await pdfjs(f);
+     d.querySelector("span").textContent=fmtB(f.size)+" · "+doc.numPages+" page(s)";
+     const c=await renderPageCanvas(doc,1,.45);c.style.cssText="width:118px;border-radius:10px;border:1px solid var(--line);margin-top:8px;display:block";d.appendChild(c)}
+    catch(e){d.querySelector("span").textContent=fmtB(f.size)+" · PDF"}}
+   else d.querySelector("span").textContent=fmtB(f.size)+(f.type?" · "+f.type:"");
+  }
+ }
+}
 function closeTool(){
  $("#sheet").classList.remove("open");stopStreams();render();
  if(TG&&TG.BackButton)TG.BackButton.hide();
@@ -517,11 +723,17 @@ function stopStreams(){liveStreams.forEach(s=>{try{s.getTracks().forEach(t=>t.st
 
 async function runTool(){
  if(!cur)return;
- const btn=$("#runBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Working…';
+ const btn=$("#runBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Processing…';
+ $("#progress").style.display="block";setState("processing","Processing on your device — no upload, please keep this tab open…");
  status("Working on your device…");outEl().innerHTML="";$("#anotherBtn").style.display="none";
- try{await RUN[cur.id]();haptic("medium");if(!$("#status").className)status("Done ✓","ok")}
- catch(e){console.error(e);status("⚠ "+(e&&e.message?e.message:e),"err")}
- btn.disabled=false;btn.textContent="Run tool";
+ try{await RUN[cur.id]();haptic("medium");processedCount++;
+  if(!$("#status").className)status("Done ✓","ok");
+  setState("ok","Completed — your result is ready below. Download it, or process another file.");
+  $("#anotherBtn").style.display=""}
+ catch(e){console.error(e);status("⚠ "+(e&&e.message?e.message:e),"err");
+  setState("err","Something went wrong: "+(e&&e.message?e.message:e)+" — check the file/settings and tap the button to retry.")}
+ $("#progress").style.display="none";
+ btn.disabled=false;btn.textContent=actionLabel(cur);
 }
 $("#runBtn").onclick=runTool;
 
@@ -606,7 +818,8 @@ $("#sampleBtn").onclick=async()=>{
   else if(cur.suite==="audio"){S.sample=[await sampleAudioFile(),await sampleAudioFile()];S.files=[]}
   else if(cur.suite==="video"){status("Recording a 2.6s sample video…");S.sample=[await sampleVideoFile()];S.files=[]}
   const n=$("#fname");if(n)n.textContent="Sample ready: "+S.sample.map(f=>f.name).join("  ·  ");
-  status("Sample loaded ✓ Press Run tool.","ok");haptic();
+  setState("selected","Sample file selected — run the tool to see it work.");renderPreview(S.sample);
+  status("Sample loaded ✓","ok");haptic();
  }catch(e){status("⚠ "+e.message,"err")}
  btn.disabled=false;btn.textContent="Try with sample";
 };
@@ -1683,6 +1896,224 @@ WIRE["qr-scan"]=()=>{
   },280);
  };
 };
+
+/* ---------- premium shell: profile, dashboard, info, states ---------- */
+let profileName="",dashView="home",processedCount=0;
+const usedTools=new Set();let recentDocs=[];
+if(TG)document.body.classList.add("tg");
+function recordDoc(name,size,tool,kind){
+ recentDocs=[{name,size,tool,kind,when:new Date()},
+  ...recentDocs.filter(d=>!(d.name===name&&d.kind===kind))].slice(0,20);
+}
+function setState(kind,text){
+ const box=$("#stateBox");if(!box)return;
+ box.className="state"+(kind==="ok"?" ok":kind==="err"?" err":"");
+ $("#stateDot").textContent=kind==="ok"?"✓":kind==="err"?"!":kind==="processing"?"…":kind==="selected"?"2":"1";
+ $("#stateText").textContent=text;
+}
+function actionLabel(t){
+ const n=t.name.toLowerCase();
+ if(n.includes("merge"))return"Merge files";
+ if(n.includes("split"))return"Split PDF";
+ if(n.includes("compress"))return"Compress";
+ if(n.includes("protect"))return"Protect PDF";
+ if(n.includes("unlock"))return"Unlock PDF";
+ if(n.includes("sign"))return"Sign PDF";
+ if(n.includes("rotate"))return"Rotate";
+ if(n.includes("to word")||n.includes("word to")||n.includes("convert")||n.includes("to jpg")||n.includes("jpg to"))return"Convert";
+ if(n.includes("scan"))return"Scan";
+ if(n.includes("record"))return"Record";
+ if(n.includes("generator")||n.includes("maker"))return"Generate";
+ return"Run "+t.name;
+}
+function openInfo(title,sub,html){
+ $("#infoTitle").textContent=title;$("#infoSub").textContent=sub||"";
+ $("#infoBody").innerHTML=html;$("#infoSheet").classList.add("open");
+}
+function closeInfo(){$("#infoSheet").classList.remove("open")}
+$("#infoClose").onclick=closeInfo;
+$("#infoSheet").addEventListener("click",e=>{if(e.target.id==="infoSheet")closeInfo()});
+function cloudInfo(service){
+ openInfo("Import from "+service,"Connection needed",
+  "<p>ToolKit does not have access to your "+service+" yet — connecting cloud storage needs your sign-in and permission, so nothing is imported automatically.</p>"+
+  "<p>For now, download the file from "+service+" to this device, then choose it here. It is still processed 100% on-device.</p>"+
+  '<div class="btnrow"><button class="btn primary" id="infoDeviceBtn" type="button">Choose from device instead</button></div>');
+ $("#infoDeviceBtn").onclick=()=>{closeInfo();const fi=document.getElementById("fileIn");if(fi)fi.click()};
+}
+function profileInfo(){
+ openInfo(profileName?"Welcome back, "+profileName:"Your local profile",
+  "Local profile — no account needed, everything stays on your device",
+  "<p>ToolKit has no servers and no real accounts. This profile is just a name kept in this app session on your device so your dashboard can greet you — it is never sent anywhere.</p>"+
+  '<label class="f">Your name<input class="in" id="profileNameIn" value="'+esc(profileName)+'" placeholder="e.g. Siddarth"></label>'+
+  '<div class="btnrow"><button class="btn primary" id="profileSave" type="button">Save & open dashboard</button></div>');
+ $("#profileSave").onclick=()=>{
+  profileName=$("#profileNameIn").value.trim();
+  $("#signInBtn").textContent=profileName||"Sign In";
+  $("#getStartedBtn").textContent=profileName?"Dashboard":"Get Started";
+  closeInfo();view="dashboard";dashView="home";render();toast(profileName?"Welcome, "+profileName:"Local profile ready");window.scrollTo({top:0,behavior:"smooth"});haptic()};
+}
+$("#signInBtn").onclick=profileInfo;
+$("#getStartedBtn").onclick=()=>{if(profileName){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}else profileInfo()};
+$("#headSearch").onclick=()=>{view="home";render();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#search").focus(),350)};
+const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Recent tools, favorites, your local profile name and document names/sizes shown in the dashboard live only in this app session on your device; the files themselves are not stored. Close the tab and they are gone.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p>";
+const TERMS="<p>ToolKit is provided free, as-is, for personal and business document tasks. Because processing happens on your device, you are responsible for keeping your original files and any passwords you set — a forgotten PDF password cannot be recovered by us.</p><p>Only process files you have the right to use, and check converted documents before relying on them for legal, financial or official purposes (PDF to Word, for example, is best for text-based PDFs).</p><p>© 2026 ToolKit by Siddarth Anand Benagi.</p>";
+$$("[data-footnav]").forEach(b=>b.onclick=()=>{
+ const n=b.dataset.footnav;
+ if(n==="privacy")openInfo("Privacy Policy","On-device by design",PRIVACY);
+ else if(n==="terms")openInfo("Terms","Simple, honest terms",TERMS);
+ else if(n==="about"){view="home";render();$("#about").scrollIntoView({behavior:"smooth"})}
+ else if(n==="dashboard"){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}
+ else{view="home";activeCat="all";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
+});
+$("#footLogo").onclick=e=>{e.preventDefault();view="home";activeCat="all";render();window.scrollTo({top:0,behavior:"smooth"})};
+
+function ubars(n){const base=Math.max(1,Math.min(10,n));
+ return '<div class="ubars" aria-hidden="true">'+Array.from({length:10},(_,i)=>
+  '<i style="height:'+(18+((i*37+base*13)%82))+'%"></i>').join("")+"</div>"}
+function docRows(list){
+ if(!list.length)return'<div class="empty">Nothing here yet — process a file and it will be listed here (name & size only; files themselves are not stored).</div>';
+ return list.map(d=>'<div class="docrow"><div><b>'+esc(d.name)+'</b><br><span>'+esc(d.kind)+" · "+esc(d.tool)+'</span></div><span>'+fmtB(d.size)+" · "+d.when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</span></div>").join("");
+}
+function renderDash(){
+ const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["settings","⚙ Settings"],["account","👤 Account"]];
+ let body="";
+ if(dashView==="home"){
+  body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to ToolKit")+"</h2>"+
+  '<p class="sub">Your on-device dashboard. Files themselves are never stored — only names & sizes from this session.</p>'+
+  '<div class="statgrid"><div class="stat"><b>'+usedTools.size+'</b><span>Tools used</span>'+ubars(usedTools.size)+'</div>'+
+  '<div class="stat"><b>'+processedCount+'</b><span>Files processed</span>'+ubars(processedCount)+'</div>'+
+  '<div class="stat"><b>'+favorites.size+'</b><span>Favorites</span>'+ubars(favorites.size)+'</div></div>'+
+  "<h3>Quick actions</h3>"+'<div class="chips" style="justify-content:flex-start;margin:10px 0 22px">'+
+  ["pdf-merge","pdf-compress","pdf-toimg","pdf-sign"].map(id=>'<button class="chip" data-open="'+id+'">'+esc(byId(id).name)+"</button>").join("")+"</div>"+
+  "<h3>Recently used tools</h3>"+
+  (recent.length?'<div class="grid" style="margin-top:14px">'+recent.map(id=>cardHTML(byId(id))).join("")+"</div>"
+   :'<div class="empty">No tools used yet this session.</div>')+
+  "<h3 style='margin-top:26px'>Recent documents</h3>"+docRows(recentDocs.slice(0,5));
+ }else if(dashView==="recent"){
+  body="<h2>Recent Files</h2><p class='sub'>Inputs and results from this session — metadata only, files are not stored.</p>"+docRows(recentDocs);
+ }else if(dashView==="docs"){
+  body="<h2>My Documents</h2><p class='sub'>Results you created this session. Download them from the tool — ToolKit keeps no copy.</p>"+docRows(recentDocs.filter(d=>d.kind==="Result"));
+ }else if(dashView==="favorites"){
+  body="<h2>Favorites</h2><p class='sub'>Your starred tools.</p>"+
+   (favorites.size?'<div class="grid">'+[...favorites].map(id=>cardHTML(byId(id))).join("")+"</div>"
+    :'<div class="empty">No favorites yet — tap ☆ on any tool card.</div>');
+ }else if(dashView==="settings"){
+  body="<h2>Settings</h2><p class='sub'>Accent colour for this session, and local data controls.</p><h3>Theme accent</h3>"+
+  '<div class="accentrow">'+[["#7047EB","#5B35CF","Purple"],["#2563EB","#1D4ED8","Blue"],["#0F766E","#115E59","Teal"],["#E11D63","#BE185D","Rose"]]
+   .map(a=>'<button class="accent" data-accent="'+a[0]+"|"+a[1]+'" style="background:'+a[0]+'" aria-label="'+a[2]+' accent" title="'+a[2]+'"></button>').join("")+"</div>"+
+  "<h3 style='margin-top:28px'>Local data</h3><p class='sub'>Clears recent tools, favorites, document list, stats and your profile name from this session.</p>"+
+  '<button class="btn" id="clearData" type="button">Clear local data</button>';
+ }else{
+  body="<h2>Account</h2><p class='sub'>Local profile — no account needed, everything stays on your device.</p>"+
+  '<label class="f">Profile name<input class="in" id="acctName" value="'+esc(profileName)+'" placeholder="Your name"></label>'+
+  '<div class="btnrow"><button class="btn primary" id="acctSave" type="button">Save name</button></div>'+
+  "<p class='sub' style='margin-top:20px'>There is no password, email or server account. Your files are processed on this device and never uploaded.</p>";
+ }
+ $("#dashWrap").innerHTML='<div class="dash"><aside class="dashside">'+
+  side.map(([k,n])=>'<button data-dash="'+k+'" class="'+(dashView===k?"on":"")+'">'+n+"</button>").join("")+
+  '</aside><div class="dashmain">'+body+"</div></div>";
+ $$("[data-dash]").forEach(b=>b.onclick=()=>{dashView=b.dataset.dash;haptic();renderDash()});
+ $$("#dashWrap [data-open]").forEach(b=>b.onclick=()=>openTool(b.dataset.open));
+ $$("#dashWrap [data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.fav;
+  favorites.has(id)?favorites.delete(id):favorites.add(id);renderDash()});
+ $$("[data-accent]").forEach(b=>b.onclick=()=>{const[a,d]=b.dataset.accent.split("|");
+  document.documentElement.style.setProperty("--purple",a);
+  document.documentElement.style.setProperty("--purple-d",d);haptic()});
+ const cd=$("#clearData");if(cd)cd.onclick=()=>{recent=[];favorites.clear();recentDocs=[];usedTools.clear();
+  processedCount=0;profileName="";$("#signInBtn").textContent="Sign In";$("#getStartedBtn").textContent="Get Started";
+  status("");renderDash();haptic("medium");toast("Local data cleared")};
+ const as=$("#acctSave");if(as)as.onclick=()=>{profileName=$("#acctName").value.trim();
+  $("#signInBtn").textContent=profileName||"Sign In";
+  $("#getStartedBtn").textContent=profileName?"Dashboard":"Get Started";renderDash();haptic()};
+}
+
+/* ---------- PDF <-> Word ---------- */
+Object.assign(FORMS,{
+ "pdf-toword":()=>PDF_F()+F.note("Extracts text and paragraph layout into a Word <b>.doc</b> file, entirely on-device. Best for text-based PDFs — scanned/image PDFs have no text layer to extract."),
+ "pdf-word2pdf":()=>F.file(".docx,.txt,.md,.html,.htm",false,"Choose a Word .docx, or a .txt / .md / .html file.")+F.note("Word <b>.docx</b> is read on-device (mammoth.js); text, Markdown and HTML files work too. Basic layout is preserved as clean paragraphs.")
+});
+const cleanWinAnsi=t=>t.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,"?");
+Object.assign(RUN,{
+ "pdf-toword":async()=>{const f=onePdf();const{pages,count}=await pdfText(f);
+  const words=pages.join(" ").split(/\s+/).filter(Boolean).length;
+  if(!words)throw new Error("No extractable text found — this looks like a scanned/image PDF. Try PDF to JPG instead.");
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(baseName(f))+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.55}p{margin:0 0 8pt}.pb{page-break-after:always}</style></head><body>'+
+   pages.map((pg,i)=>pg.split("\n").filter(l=>l.trim()).map(l=>"<p>"+esc(l.trim())+"</p>").join("")+(i<count-1?'<p class="pb"></p>':"")).join("")+"</body></html>";
+  offer(new Blob(["\ufeff"+html],{type:"application/msword"}),baseName(f)+".doc");
+  showKV([["Pages",count],["Words extracted",words],["Format","Word .doc"]]);
+  status("Converted ✓ Open the .doc in Word / Google Docs. Best for text-based PDFs.","ok")},
+ "pdf-word2pdf":async()=>{const f=needFiles(1,"a .docx / .txt / .md / .html file")[0];
+  let text="";
+  if(/\.pdf$/i.test(f.name)){text=(await pdfText(f)).text}
+  else if(/\.docx$/i.test(f.name)){
+   if(!window.mammoth)throw new Error("Word reader library failed to load — check connection, or use a .txt/.md file.");
+   text=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+  else{text=await f.text();
+   if(/\.html?$/i.test(f.name)){const d=new DOMParser().parseFromString(text,"text/html");text=d.body?d.body.innerText:text}
+   text=text.replace(/^#{1,6}\s+/gm,"").replace(/\*\*([^*]+)\*\*/g,"$1")}
+  text=cleanWinAnsi(text).trim();
+  if(!text)throw new Error("No readable text found in that file.");
+  const{PDFDocument,StandardFonts,rgb}=PL();
+  const doc=await PDFDocument.create(),font=await doc.embedFont(StandardFonts.Helvetica);
+  doc.setTitle(baseName(f));let page=doc.addPage([595,842]),y=782;
+  const wrap=(line)=>{const out=[];let cur="";
+   for(const w of line.split(/\s+/)){if(font.widthOfTextAtSize(cur+" "+w,11.5)>499&&cur){out.push(cur);cur=w}else cur=cur?cur+" "+w:w}
+   if(cur)out.push(cur);return out.length?out:[""]};
+  for(const para of text.split(/\n{2,}/)){
+   for(const raw of para.split("\n"))for(const line of wrap(raw.trim())){
+    if(y<56){page=doc.addPage([595,842]);y=782}
+    if(line)page.drawText(line,{x:48,y,size:11.5,font,color:rgb(.1,.1,.16)});y-=17}
+   y-=8}
+  await saveOffer(doc,baseName(f)+".pdf");
+  showKV([["Pages",doc.getPageCount()],["Words",text.split(/\s+/).filter(Boolean).length],["Source",f.name]]);
+  status("Converted to PDF ✓","ok")}
+});
+
+
+/* ---------- 2026 interactions ---------- */
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+$("#darkBtn").onclick=()=>{const d=document.body.classList.toggle("dark");
+ $("#darkBtn").textContent=d?"☀":"☾";haptic();
+ if(TG&&TG.setHeaderColor)try{TG.setHeaderColor(d?"#161021":"#ffffff")}catch(e){}
+ toast(d?"Dark mode on":"Light mode on")};
+(function counters(){
+ const els=$$("[data-count]");const st=$("#stTools");
+ const run=(el,target,suffix)=>{const t0=performance.now(),dur=1100;
+  const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+   el.textContent=Math.round(target*e)+(suffix||"");if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||""));return}
+ if(st)run(st,TOOLS.length,"");
+ els.forEach(el=>run(el,+el.dataset.count,el.dataset.suffix||""));
+})();
+function skeletonThenRender(){
+ $("#featWrap").innerHTML="";
+ $("#main").innerHTML='<div class="grid" style="margin-top:38px">'+
+  Array.from({length:8},()=>'<div class="skel"><i style="width:48px;height:48px"></i><i style="height:17px;margin-top:16px;width:72%"></i><i style="height:13px;margin-top:10px"></i><i style="height:13px;margin-top:7px;width:55%"></i></div>').join("")+"</div>";
+ setTimeout(render,230);
+}
+const searchDrop=$("#searchDrop");
+function renderSearchDrop(){
+ const q=$("#search").value.trim().toLowerCase();
+ if(!q){searchDrop.classList.remove("open");searchDrop.innerHTML="";return}
+ const hits=TOOLS.filter(t=>(t.name+" "+t.desc).toLowerCase().includes(q)).slice(0,6);
+ searchDrop.innerHTML=hits.length?hits.map(t=>'<button type="button" data-drop="'+t.id+'"><span class="ic">'+esc(t.icon)+'</span><span><b>'+esc(t.name)+'</b><span>'+esc(t.desc)+"</span></span></button>").join("")
+  :'<div style="padding:14px;color:var(--mut);font-size:14px">No tools match “'+esc(q)+'”.</div>';
+ searchDrop.classList.add("open");
+ $$("[data-drop]").forEach(b=>b.onclick=()=>{searchDrop.classList.remove("open");openTool(b.dataset.drop)});
+}
+$("#search").addEventListener("input",renderSearchDrop);
+$("#search").addEventListener("focus",renderSearchDrop);
+document.addEventListener("click",e=>{if(!e.target.closest(".searchbar")&&!e.target.closest("#searchDrop"))searchDrop.classList.remove("open")});
+document.addEventListener("keydown",e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
+  view="home";render();window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(()=>{$("#search").focus();$("#search").select()},300)}
+ if(e.key==="Enter"&&document.activeElement===$("#search")){
+  const first=searchDrop.querySelector("[data-drop]");if(first)first.click()}
+});
 
 render();
 </script>
