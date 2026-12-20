@@ -6,7 +6,18 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>ToolKit — Everything You Need to Work With PDF Files</title>
-<meta name="description" content="105 free on-device tools: PDF, image, video, audio, text and QR. Files never leave your device.">
+<meta name="description" content="105 free on-device tools: PDF, image, video, audio, text and QR. Merge, split, compress and convert files privately — nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ToolKit — 105 Free PDF, Image, Video, Audio, Text & QR Tools">
+<meta property="og:description" content="Everything you need to work with PDF files, plus image, video, audio, text and QR tools. 100% on-device, free, no sign-up.">
+<meta property="og:url" content="https://aicassaiin-create.github.io/pdf-kit-mini-app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ToolKit — 105 Free On-Device Tools">
+<meta name="twitter:description" content="PDF, image, video, audio, text & QR tools that run privately on your device.">
+<link rel="canonical" href="https://aicassaiin-create.github.io/pdf-kit-mini-app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ToolKit","url":"https://aicassaiin-create.github.io/pdf-kit-mini-app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Telegram","description":"105 free on-device tools for PDF, image, video, audio, text and QR tasks. Files are processed locally and never uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Siddarth Anand Benagi"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -270,6 +281,68 @@ body.dark footer b{color:var(--txt)}
 body.dark .drop{background:var(--bg2)}
 @media(prefers-reduced-motion:reduce){.hero::before,.float-chip,.skel i{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== monetization: sponsor slots, advertise, pro ===== */
+.sponsor{position:relative;border:1px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 58%,#F2EEFF);border-radius:16px;padding:16px 18px;text-align:left;box-shadow:0 14px 34px -24px rgba(84,38,200,.55)}
+.sponsor .adlabel{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-d);background:#fff;border:1px solid #DED2FF;border-radius:999px;padding:3px 9px}
+.sponsor-in{display:flex;gap:14px;align-items:center}
+.sponsor .adicon{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff;box-shadow:0 10px 20px -10px rgba(84,38,200,.7)}
+.sponsor h3{margin:0 64px 3px 0;font-size:16.5px;letter-spacing:-.01em;line-height:1.35}
+.sponsor p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.sponsor .adcta{display:inline-flex;margin-top:10px;background:var(--purple);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:9px 15px;border-radius:10px;min-height:38px;align-items:center}
+.sponsor .adcta:hover{background:var(--purple-d)}
+#sponsorHero{max-width:680px;margin:20px auto 0;position:relative;z-index:2}
+.sponsor-grid{display:flex;flex-direction:column}
+.sponsor-grid .sponsor-in{flex-direction:column;align-items:flex-start;flex:1}
+.sponsor-grid .adcta{margin-top:auto}
+#sponsorResult{margin-top:18px}
+.monetize{margin-top:54px}
+.monetize h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px;letter-spacing:-.02em}
+.monetize .lead{color:var(--mut);max-width:760px;line-height:1.7;margin:0}
+.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:860px){.pricegrid{grid-template-columns:1fr}}
+.pricecard{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;box-shadow:var(--shadow);position:relative}
+.pricecard.featured{border-color:var(--purple2);background:linear-gradient(165deg,#F6F1FF,#fff 62%)}
+.pricecard .tag{display:inline-block;background:var(--hover);color:var(--purple-d);font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.pricecard h3{margin:13px 0 6px;font-size:18px}
+.pricecard .price{font-family:Manrope,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pricecard .price small{font-size:13px;color:var(--mut);font-weight:600}
+.pricecard p,.pricecard li{color:var(--mut);font-size:14px;line-height:1.65}
+.pricecard ul{margin:10px 0 18px;padding-left:19px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:15px;padding:17px;background:var(--bg2)}
+.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;margin-bottom:10px}
+.step span{color:var(--mut);font-size:13.5px;line-height:1.6;display:block}
+.prowrap{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:860px){.prowrap{grid-template-columns:1fr}}
+.procard{border-radius:20px;padding:26px;background:linear-gradient(145deg,#2A1654,#5426C8 62%,#7047EB);color:#fff;box-shadow:0 28px 52px -28px rgba(84,38,200,.8)}
+.procard h3{margin:0 0 8px;font-size:24px}.procard p{color:#DCD0FF;line-height:1.65;margin:0}
+.procard ul{line-height:1.9;margin:16px 0;padding-left:20px}
+.procard .stars{font-family:Manrope,sans-serif;font-size:21px;font-weight:800}
+.procard .btn{background:#fff;color:var(--purple-d);border-color:#fff}
+.procard .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.procard .fine{font-size:12px;color:#C9B8FF;margin-top:14px;line-height:1.6}
+.sharecard{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;box-shadow:var(--shadow)}
+.sharecard h3{margin:0 0 8px;font-size:21px}.sharecard p{color:var(--mut);line-height:1.7}
+.statstable{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.statstable th,.statstable td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+.statstable th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:560px){.statstable thead{display:none}.statstable tr{display:block;border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin-bottom:10px}.statstable td{display:flex;justify-content:space-between;border:0;padding:5px 0}.statstable td::before{content:attr(data-l);color:var(--mut);font-weight:600}}
+body.dark .sponsor,body.dark .pricecard,body.dark .sharecard{background:#211938;border-color:var(--line)}
+body.dark .pricecard.featured{background:linear-gradient(165deg,#2B2149,#211938)}
+body.dark .sponsor .adlabel{background:#2B2149;color:#CDBBFF;border-color:var(--line)}
+#advertise,#pro,#about{scroll-margin-top:86px}
+.slotpreview{border:1.5px dashed #CDBFF5;background:var(--bg2);border-radius:14px;padding:12px;margin:14px 0 4px}
+.slotpreview .pvlabel{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple-d);margin-bottom:9px}
+.slotpreview .pvbar{height:26px;border:1px solid var(--line);background:#fff;border-radius:8px;display:flex;align-items:center;padding:0 10px;color:var(--mut);font-size:11.5px;margin-bottom:8px}
+.slotpreview .pvrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.slotpreview .pvcell{height:44px;border:1px solid var(--line);background:#fff;border-radius:9px;display:grid;place-items:center;color:var(--mut);font-size:11px;text-align:center;padding:4px}
+.slotpreview .pvcell.ad{border-color:var(--purple2);background:var(--hover);color:var(--purple-d);font-weight:700}
+.slotpreview .pvdl{display:inline-flex;background:var(--purple);color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;margin-bottom:8px}
+body.dark .slotpreview .pvbar,body.dark .slotpreview .pvcell{background:#211938}
+@media(max-width:560px){.statstable td{gap:16px}.statstable td:first-child{display:block}.statstable td:first-child::before{display:block;margin-bottom:4px}}
 </style>
 </head>
 <body>
@@ -283,10 +356,12 @@ body.dark .drop{background:var(--bg2)}
    <button data-nav="images">Image Tools</button>
    <button data-nav="about">About Us</button>
    <button data-nav="dashboard">Dashboard</button>
+   <button data-nav="advertise">Advertise</button>
   </nav>
   <div class="headright">
    <button class="iconbtn" id="darkBtn" aria-label="Toggle dark mode" title="Dark mode">☾</button>
    <button class="iconbtn" id="headSearch" aria-label="Search tools">⌕</button>
+   <button class="signin" id="proBtn" type="button" title="ToolKit Pro">★ Pro</button>
    <button class="signin" id="signInBtn" type="button">Sign In</button>
    <button class="getstarted" id="getStartedBtn" type="button">Get Started</button>
    <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -308,6 +383,7 @@ body.dark .drop{background:var(--bg2)}
    <button id="searchGo" type="button">Search</button>
   </div>
   <div id="searchDrop" role="listbox" aria-label="Search suggestions"></div></div>
+  <div id="sponsorHero" aria-label="Sponsored"></div>
   <div class="chips" id="chips"><span>Popular:</span></div>
   <div class="trust">
    <span>🔒 100% on-device — files never leave your phone</span>
@@ -321,6 +397,58 @@ body.dark .drop{background:var(--bg2)}
  <div id="featWrap"></div>
  <div id="main"></div>
  <div id="dashWrap" style="display:none"></div>
+
+ <section class="monetize" id="advertise" aria-labelledby="advertiseH">
+  <span class="pill"><i></i>Sponsored slots now open</span>
+  <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit</h2>
+  <p class="lead">Reach people while they merge PDFs, make UPI QR codes, compress photos and edit documents — high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. Founding sponsors get <b>50% off the first month</b>.</p>
+  <div class="pricegrid" id="priceGrid"></div>
+  <h3 style="margin:30px 0 4px;font-size:20px">How it works</h3>
+  <div class="steps">
+   <div class="step"><b>1</b><strong>Pick a slot</strong><span>Home banner, post-download card, or native grid card — or bundle all three.</span></div>
+   <div class="step"><b>2</b><strong>Pay via UPI</strong><span>We confirm availability on Telegram, then you pay the monthly slot fee by UPI.</span></div>
+   <div class="step"><b>3</b><strong>Send your creative</strong><span>Title, one-line text, button label, link and an emoji/icon. We format it for you.</span></div>
+   <div class="step"><b>4</b><strong>Live within 24 hours</strong><span>Your sponsored card goes live and we share impression &amp; click stats on request.</span></div>
+  </div>
+  <div class="btnrow">
+   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Message us on Telegram</button>
+   <button class="btn" id="advertiseCopy" type="button">Copy enquiry template</button>
+  </div>
+  <p class="lead" style="font-size:13px;margin-top:14px"><b>Owner note:</b> every slot is one entry in the <code>SPONSOR_CONFIG</code> object at the top of the script — swapping a sponsor means editing that slot’s title, text, button and link, then redeploying. The same slots render identically on the web and inside the Telegram Mini App.</p>
+  <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: ToolKit is growing, so founding pricing is deliberately low. Per-slot impression, click and CTR stats are tracked in the app and available on request — no inflated audience claims.</p>
+ </section>
+
+ <section class="monetize" id="pro" aria-labelledby="proH">
+  <h2 id="proH">ToolKit Pro &amp; invite friends</h2>
+  <p class="lead">ToolKit stays free. Pro removes sponsor cards and unlocks batch-friendly shortcuts for people who process files every day.</p>
+  <div class="prowrap">
+   <div class="procard">
+    <h3>★ Go Pro</h3>
+    <p id="proStatus">You are on the free plan — all 105 tools included, with clearly labelled sponsor cards.</p>
+    <ul>
+     <li>No sponsor cards anywhere</li>
+     <li>Batch shortcuts to multi-file tools (merge, bulk QR, merge audio)</li>
+     <li>Priority quick-actions here and in your dashboard</li>
+     <li>Support an independent, on-device tool suite</li>
+    </ul>
+    <div class="stars">150 Stars one-time · 250 Stars/month</div>
+    <div class="btnrow">
+     <button class="btn" id="proStarsBtn" type="button">Get Pro with Telegram Stars</button>
+     <button class="btn ghost" id="rewardAdBtn" type="button">Watch ad → Pro for 24h</button>
+    </div>
+    <div id="proBatch" style="display:none;margin-top:16px"><b>Batch shortcuts</b><div class="chips" style="justify-content:flex-start;margin-top:10px"><button class="chip" data-pro-open="pdf-merge" type="button">Merge PDF</button><button class="chip" data-pro-open="pdf-img2pdf" type="button">JPG to PDF</button><button class="chip" data-pro-open="aud-merge" type="button">Merge Audio</button><button class="chip" data-pro-open="qr-bulk" type="button">Bulk QR Sheet</button></div></div>
+    <p class="fine">Pro is verified through our Telegram bot when it launches. On this static page, Pro status is kept on your device (reward ads / bot deep link), so it cannot be treated as a server-verified entitlement.</p>
+   </div>
+   <div class="sharecard">
+    <h3>Invite friends, earn rewards</h3>
+    <p>Share ToolKit with anyone who wrestles with PDFs, photos or QR codes. Referral rewards (free Pro days for invites) launch with the Telegram bot — share now so your friends are ready on day one.</p>
+    <div class="btnrow">
+     <button class="btn primary" id="shareTgBtn" type="button" style="flex:none">Share on Telegram</button>
+    </div>
+    <p style="font-size:13px" id="shareUrlText"></p>
+   </div>
+  </div>
+ </section>
  <section class="about" id="about">
   <h2>Private by design</h2>
   <p>ToolKit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Close the tab and everything is gone.</p>
@@ -339,6 +467,8 @@ body.dark .drop{background:var(--bg2)}
     <button data-footnav="about">About</button>
     <button data-footnav="all">All Tools</button>
     <button data-footnav="dashboard">Dashboard</button>
+    <button data-footnav="advertise">Advertise</button>
+    <button data-footnav="pro">Go Pro</button>
     <button data-footnav="privacy">Privacy Policy</button>
     <button data-footnav="terms">Terms</button>
     <a href="mailto:hello@example.com?subject=ToolKit%20feedback" style="display:block;padding:4px 0;font-size:13.5px;text-decoration:none">Contact</a>
@@ -367,6 +497,7 @@ body.dark .drop{background:var(--bg2)}
   </div>
   <div id="status" aria-live="polite"></div>
   <div id="out"></div>
+  <div id="sponsorResult" aria-label="Sponsored"></div>
  </div>
 </div>
 
@@ -381,6 +512,44 @@ body.dark .drop{background:var(--bg2)}
 
 <script>
 "use strict";
+/* =====================================================================
+   SPONSOR_CONFIG — OWNER SETTINGS (edit these values, then redeploy)
+   ---------------------------------------------------------------------
+   CONTACT_TELEGRAM : your Telegram username without @ (e.g. "siddarth")
+                      Empty = Advertise buttons show setup instructions.
+   BOT_USERNAME     : Telegram bot username without @, for Stars/Pro.
+                      Empty = Pro shows the waitlist state.
+   ADSGRAM_BLOCK_ID : AdsGram interstitial block id (Telegram Mini App).
+                      Empty = house ads only, AdsGram is never loaded.
+   ADSGRAM_REWARD_BLOCK_ID : AdsGram reward block id for "Pro for 24h".
+                      Falls back to ADSGRAM_BLOCK_ID if left empty.
+   Slots rotate the houseAds below until a paying sponsor replaces them:
+   set a slot's type to "direct" and fill title/text/cta/url to run a
+   sold placement, or enabled:false to hide a slot. Ads are always
+   labelled Sponsored/Ad and never block a core tool.
+   Static-page limit: counters + Pro status live in this device's
+   localStorage. They are useful owner stats / UX state, not a billing
+   ledger or server-verified entitlement — verify payments in Telegram/UPI.
+   ===================================================================== */
+const SPONSOR_CONFIG={
+ CONTACT_TELEGRAM:"",
+ BOT_USERNAME:"",
+ ADSGRAM_BLOCK_ID:"",
+ ADSGRAM_REWARD_BLOCK_ID:"",
+ SHARE_URL:"https://aicassaiin-create.github.io/pdf-kit-mini-app/",
+ houseAds:[
+  {title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits for your listings.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
+  {title:"Excel Dashboards & Financial Sheets — from $25",text:"Clean dashboards, trackers and financial models built for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
+  {title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
+  {title:"Advertise your business here →",text:"This sponsored slot is open. Founding sponsors get 50% off the first month.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+ ],
+ slots:[
+  {id:"home-hero",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
+  {id:"post-download",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards, trackers and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
+  {id:"grid-native",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"}
+ ]
+};
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtB=n=>{if(!isFinite(n))return"—";const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(n<10&&i?1:0)+" "+u[i]};
@@ -553,10 +722,15 @@ function renderTabs(){
  $$("#tabs .tab").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;view="home";haptic();renderTabs();skeletonThenRender();
   $("#main").scrollIntoView({behavior:"smooth",block:"start"})});
 }
-function gridSection(title,sub,list,showSort){
+function gridSection(title,sub,list,showSort,withSponsor){
+ const cards=list.map(cardHTML);
+ if(withSponsor&&list.length>7&&typeof sponsorCardHTML==="function"){
+  const ad=sponsorCardHTML("grid-native","grid");
+  if(ad)cards.splice(7,0,ad);
+ }
  return `<div class="secHead"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
  ${showSort?`<label class="sortbox">Sort <select id="sortSel"><option value="popular" ${sortMode==="popular"?"selected":""}>Popular</option><option value="az" ${sortMode==="az"?"selected":""}>A–Z</option></select></label>`:""}
- </div>`+(list.length?`<div class="grid">${list.map(cardHTML).join("")}</div>`
+ </div>`+(list.length?`<div class="grid">${cards.join("")}</div>`
  :`<div class="empty">Nothing here yet.</div>`);
 }
 function render(){
@@ -565,6 +739,8 @@ function render(){
  document.querySelector(".hero").style.display=dash?"none":"";
  $("#tabs").style.display=dash?"none":"";
  $("#about").style.display=dash?"none":"";
+ $("#advertise").style.display=dash?"none":"";
+ $("#pro").style.display=dash?"none":"";
  $("#dashWrap").style.display=dash?"":"none";
  if(dash){$("#featWrap").innerHTML="";$("#main").innerHTML="";renderDash();return}
  const q=query.trim().toLowerCase();
@@ -579,13 +755,13 @@ function render(){
   if(!favorites.size)html=`<div class="secHead"><div><h2>Favorites</h2><p>Tap the ☆ on any tool to star it.</p></div></div><div class="empty">No favorites yet — tap ☆ on a tool card.</div>`;
  }else if(q){
   const list=sortTools(TOOLS.filter(t=>(t.name+" "+t.desc+" "+SUITES[t.suite].name).toLowerCase().includes(q)));
-  html=gridSection(`Results for “${query}”`,list.length+" tool(s) found across all suites.",list,true);
+  html=gridSection(`Results for “${query}”`,list.length+" tool(s) found across all suites.",list,true,true);
  }else{
   const cat=CATS.find(c=>c[0]===activeCat);
   const list=sortTools(cat[2].map(byId));
   html=gridSection(activeCat==="all"?"All tools":cat[1]+" tools",
    activeCat==="all"?TOOLS.length+" tools across PDF, image, video, audio, text & QR — all on-device, no uploads."
-   :list.length+" tools in "+cat[1]+".",list,true);
+   :list.length+" tools in "+cat[1]+".",list,true,true);
  }
  $("#main").innerHTML=html;
  [$("#main"),$("#featWrap")].forEach(el=>{el.classList.remove("view-in");void el.offsetWidth;el.classList.add("view-in")});
@@ -594,6 +770,7 @@ function render(){
  $$("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.fav;
   const added=!favorites.has(id);added?favorites.add(id):favorites.delete(id);haptic();render();
   toast(added?"★ Added to favorites":"Removed from favorites")});
+ if(typeof bindSponsors==="function")bindSponsors(document);
 }
 $("#chips").innerHTML="<span>Popular:</span>"+POPULAR.map(id=>`<button class="chip" data-chip="${id}">${esc(byId(id).name)}</button>`).join("");
 $$("[data-chip]").forEach(b=>b.onclick=()=>openTool(b.dataset.chip));
@@ -610,6 +787,7 @@ $$("#mainNav button").forEach(b=>b.onclick=()=>{
  else if(n==="about"){view="home";render();$("#about").scrollIntoView({behavior:"smooth"})}
  else if(n==="pdf"||n==="images"){view="home";activeCat=n;query="";$("#search").value="";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
  else if(n==="dashboard"){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}
+ else if(n==="advertise"){view="home";render();$("#advertise").scrollIntoView({behavior:"smooth"})}
  else{view=n;render();$("#main").scrollIntoView({behavior:"smooth"})}
 });
 $("#footCols").innerHTML=Object.entries(SUITES).map(([k,s])=>{
@@ -625,6 +803,8 @@ const outEl=()=>$("#out");
 function offer(blob,name,label){
  const a=document.createElement("a");a.className="dl";a.href=URL.createObjectURL(blob);a.download=name;
  a.textContent="⬇ "+(label||name)+" · "+fmtB(blob.size);outEl().appendChild(a);
+ a.addEventListener("click",()=>{if(typeof maybeInterstitial==="function")setTimeout(maybeInterstitial,700)});
+ if(typeof showResultSponsor==="function")showResultSponsor();
  if(typeof recordDoc==="function")recordDoc(name,blob.size,cur?cur.name:"ToolKit","Result");
  if(typeof toast==="function")toast("✓ Result ready — tap download");
  $("#anotherBtn").style.display="";return a;
@@ -663,6 +843,7 @@ function openTool(id){
  setState("empty","Add your file or fill in the settings below to begin.");
  $("#pForm").innerHTML=(FORMS[id]||(()=>F.note("Ready.")))();
  status("");outEl().innerHTML="";$("#anotherBtn").style.display="none";
+ const sr=$("#sponsorResult");if(sr)sr.innerHTML="";
  $("#sampleBtn").style.display=["pdf","image","video","audio"].includes(cur.suite)?"":"none";
  $("#sheet").classList.add("open");$("#panel").scrollTop=0;haptic();
  const drop=$("#drop"),fi=$("#fileIn");
@@ -729,7 +910,7 @@ async function runTool(){
  try{await RUN[cur.id]();haptic("medium");processedCount++;
   if(!$("#status").className)status("Done ✓","ok");
   setState("ok","Completed — your result is ready below. Download it, or process another file.");
-  $("#anotherBtn").style.display=""}
+  $("#anotherBtn").style.display="";if(typeof showResultSponsor==="function")showResultSponsor()}
  catch(e){console.error(e);status("⚠ "+(e&&e.message?e.message:e),"err");
   setState("err","Something went wrong: "+(e&&e.message?e.message:e)+" — check the file/settings and tap the button to retry.")}
  $("#progress").style.display="none";
@@ -1955,7 +2136,7 @@ function profileInfo(){
 $("#signInBtn").onclick=profileInfo;
 $("#getStartedBtn").onclick=()=>{if(profileName){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}else profileInfo()};
 $("#headSearch").onclick=()=>{view="home";render();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#search").focus(),350)};
-const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Recent tools, favorites, your local profile name and document names/sizes shown in the dashboard live only in this app session on your device; the files themselves are not stored. Close the tab and they are gone.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p>";
+const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Recent tools, favorites, your local profile name and document names/sizes shown in the dashboard live only in this app session on your device; the files themselves are not stored. Close the tab and they are gone.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p><p>Sponsored cards are clearly labelled. Impression/click counts for sponsor slots and any Pro status are kept only in this device\u2019s local storage; if the owner enables AdsGram inside Telegram, that ad network\u2019s own privacy terms apply to the ads it serves.</p>";
 const TERMS="<p>ToolKit is provided free, as-is, for personal and business document tasks. Because processing happens on your device, you are responsible for keeping your original files and any passwords you set — a forgotten PDF password cannot be recovered by us.</p><p>Only process files you have the right to use, and check converted documents before relying on them for legal, financial or official purposes (PDF to Word, for example, is best for text-based PDFs).</p><p>© 2026 ToolKit by Siddarth Anand Benagi.</p>";
 $$("[data-footnav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.footnav;
@@ -1963,6 +2144,7 @@ $$("[data-footnav]").forEach(b=>b.onclick=()=>{
  else if(n==="terms")openInfo("Terms","Simple, honest terms",TERMS);
  else if(n==="about"){view="home";render();$("#about").scrollIntoView({behavior:"smooth"})}
  else if(n==="dashboard"){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}
+ else if(n==="advertise"||n==="pro"){view="home";render();$("#"+n).scrollIntoView({behavior:"smooth"})}
  else{view="home";activeCat="all";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
 });
 $("#footLogo").onclick=e=>{e.preventDefault();view="home";activeCat="all";render();window.scrollTo({top:0,behavior:"smooth"})};
@@ -1975,7 +2157,7 @@ function docRows(list){
  return list.map(d=>'<div class="docrow"><div><b>'+esc(d.name)+'</b><br><span>'+esc(d.kind)+" · "+esc(d.tool)+'</span></div><span>'+fmtB(d.size)+" · "+d.when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</span></div>").join("");
 }
 function renderDash(){
- const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["settings","⚙ Settings"],["account","👤 Account"]];
+ const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["sponsors","◉ Sponsor Stats"],["settings","⚙ Settings"],["account","👤 Account"]];
  let body="";
  if(dashView==="home"){
   body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to ToolKit")+"</h2>"+
@@ -1984,7 +2166,7 @@ function renderDash(){
   '<div class="stat"><b>'+processedCount+'</b><span>Files processed</span>'+ubars(processedCount)+'</div>'+
   '<div class="stat"><b>'+favorites.size+'</b><span>Favorites</span>'+ubars(favorites.size)+'</div></div>'+
   "<h3>Quick actions</h3>"+'<div class="chips" style="justify-content:flex-start;margin:10px 0 22px">'+
-  ["pdf-merge","pdf-compress","pdf-toimg","pdf-sign"].map(id=>'<button class="chip" data-open="'+id+'">'+esc(byId(id).name)+"</button>").join("")+"</div>"+
+  ((typeof isPro==="function"&&isPro())?["pdf-merge","pdf-img2pdf","aud-merge","qr-bulk","pdf-compress","pdf-toimg","pdf-sign"]:["pdf-merge","pdf-compress","pdf-toimg","pdf-sign"]).map(id=>'<button class="chip" data-open="'+id+'">'+esc(byId(id).name)+"</button>").join("")+"</div>"+
   "<h3>Recently used tools</h3>"+
   (recent.length?'<div class="grid" style="margin-top:14px">'+recent.map(id=>cardHTML(byId(id))).join("")+"</div>"
    :'<div class="empty">No tools used yet this session.</div>')+
@@ -1997,6 +2179,8 @@ function renderDash(){
   body="<h2>Favorites</h2><p class='sub'>Your starred tools.</p>"+
    (favorites.size?'<div class="grid">'+[...favorites].map(id=>cardHTML(byId(id))).join("")+"</div>"
     :'<div class="empty">No favorites yet — tap ☆ on any tool card.</div>');
+ }else if(dashView==="sponsors"){
+  body=(typeof sponsorStatsHTML==="function")?sponsorStatsHTML():"<h2>Sponsor Stats</h2>";
  }else if(dashView==="settings"){
   body="<h2>Settings</h2><p class='sub'>Accent colour for this session, and local data controls.</p><h3>Theme accent</h3>"+
   '<div class="accentrow">'+[["#7047EB","#5B35CF","Purple"],["#2563EB","#1D4ED8","Blue"],["#0F766E","#115E59","Teal"],["#E11D63","#BE185D","Rose"]]
@@ -2022,6 +2206,7 @@ function renderDash(){
  const cd=$("#clearData");if(cd)cd.onclick=()=>{recent=[];favorites.clear();recentDocs=[];usedTools.clear();
   processedCount=0;profileName="";$("#signInBtn").textContent="Sign In";$("#getStartedBtn").textContent="Get Started";
   status("");renderDash();haptic("medium");toast("Local data cleared")};
+ if(typeof bindSponsorStats==="function")bindSponsorStats();
  const as=$("#acctSave");if(as)as.onclick=()=>{profileName=$("#acctName").value.trim();
   $("#signInBtn").textContent=profileName||"Sign In";
   $("#getStartedBtn").textContent=profileName?"Dashboard":"Get Started";renderDash();haptic()};
@@ -2115,6 +2300,280 @@ document.addEventListener("keydown",e=>{
   const first=searchDrop.querySelector("[data-drop]");if(first)first.click()}
 });
 
+
+/* =====================================================================
+   Monetization engine: sponsor slots, Advertise, AdsGram, Pro, share.
+   Everything is guarded: empty config values = house ads only, no
+   external ad calls, no errors. Ads never gate a core tool.
+   ===================================================================== */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});
+let proUntil=+LS.get("toolkit_pro_until",0)||0;
+let sponsorRotation=0,interstitialShown=false,adsgramLoading=null;
+const countedThisSession=new Set();
+
+/* Pro entitlement: local timestamp, optionally granted via bot deep link
+   startapp param (e.g. ?startapp=pro or pro_<expiry-ms>). Static page =
+   device-local UX state, not server-verified billing (see config note). */
+(function readStartApp(){
+ try{
+  const q=new URLSearchParams(location.search);
+  const start=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||q.get("startapp")||q.get("tgWebAppStartParam")||"";
+  if(/^pro(_\d+)?$/.test(start)){
+   const exp=start.includes("_")?+start.split("_")[1]:Date.now()+24*3600*1000;
+   if(exp>Date.now()&&exp>proUntil){proUntil=exp;LS.set("toolkit_pro_until",proUntil)}
+  }
+ }catch(e){}
+})();
+const isPro=()=>proUntil>Date.now();
+function grantPro(hours,label){
+ proUntil=Math.max(proUntil,Date.now()+hours*3600*1000);
+ LS.set("toolkit_pro_until",proUntil);
+ refreshMonetization();render();
+ toast(label||"★ Pro active — sponsor cards off");
+}
+function slotById(id){return SPONSOR_CONFIG.slots.find(x=>x.id===id)}
+function creativeFor(slot){
+ if(slot.type==="direct")return slot;
+ const ads=SPONSOR_CONFIG.houseAds;
+ const base=SPONSOR_CONFIG.slots.indexOf(slot);
+ const day=Math.floor(Date.now()/86400000);
+ return ads[(base+sponsorRotation+day)%ads.length];
+}
+function sponsorCardHTML(slotId,variant){
+ const slot=slotById(slotId);
+ if(!slot||!slot.enabled||isPro())return "";
+ const c=creativeFor(slot);
+ const inner='<span class="adlabel">Sponsored</span><div class="sponsor-in">'+
+  '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+'</div>'+
+  '<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+
+  '<a class="adcta" href="'+esc(c.url)+'" data-sponsor-click="'+slot.id+'" '+
+  (c.url.startsWith("#")?'':'target="_blank" rel="sponsored noopener"')+'>'+esc(c.cta)+'</a></div></div>';
+ return variant==="grid"
+  ? '<article class="card sponsor sponsor-grid" data-sponsor-slot="'+slot.id+'">'+inner+'</article>'
+  : '<div class="sponsor" data-sponsor-slot="'+slot.id+'">'+inner+'</div>';
+}
+function bumpStat(slotId,field){
+ if(!sponsorStats[slotId])sponsorStats[slotId]={impressions:0,clicks:0};
+ sponsorStats[slotId][field]++;
+ LS.set("toolkit_sponsor_stats_v1",sponsorStats);
+}
+const sponsorObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
+ entries.forEach(en=>{
+  if(!en.isIntersecting)return;
+  const id=en.target.dataset.sponsorSlot;
+  if(id&&!countedThisSession.has(id)){countedThisSession.add(id);bumpStat(id,"impressions")}
+  sponsorObserver.unobserve(en.target);
+ });
+},{threshold:.35}):null;
+function bindSponsors(root){
+ $$("[data-sponsor-slot]").forEach(el=>{if(sponsorObserver)sponsorObserver.observe(el)});
+ $$("[data-sponsor-click]").forEach(a=>{
+  if(a.dataset.bound)return;a.dataset.bound="1";
+  a.addEventListener("click",e=>{
+   bumpStat(a.dataset.sponsorClick,"clicks");haptic();
+   if(a.getAttribute("href")==="#advertise"){
+    e.preventDefault();closeToolSafe();
+    view="home";render();
+    setTimeout(()=>$("#advertise").scrollIntoView({behavior:"smooth"}),60);
+   }
+  });
+ });
+}
+function closeToolSafe(){const sh=$("#sheet");if(sh&&sh.classList.contains("open"))closeTool()}
+function showResultSponsor(){
+ const el=$("#sponsorResult");if(!el||el.innerHTML)return;
+ sponsorRotation++;
+ el.innerHTML=sponsorCardHTML("post-download");
+ bindSponsors(el);
+}
+function refreshMonetization(){
+ const hero=$("#sponsorHero");
+ if(hero)hero.innerHTML=sponsorCardHTML("home-hero");
+ const res=$("#sponsorResult");if(res&&isPro())res.innerHTML="";
+ const st=$("#proStatus"),stars=$("#proStarsBtn"),reward=$("#rewardAdBtn");
+ if(st)st.textContent=isPro()
+  ? "★ Pro is active on this device until "+new Date(proUntil).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" — sponsor cards are off."
+  : "You are on the free plan — all 105 tools included, with clearly labelled sponsor cards.";
+ if(stars)stars.textContent=isPro()?"★ Pro active":(SPONSOR_CONFIG.BOT_USERNAME?"Get Pro with Telegram Stars":"Join the Pro waitlist");
+ if(reward)reward.textContent=isPro()?"★ Pro active — enjoy":"Watch ad → Pro for 24h";
+ const su=$("#shareUrlText");if(su)su.textContent=SPONSOR_CONFIG.SHARE_URL;
+ const pb=$("#proBatch");if(pb)pb.style.display=isPro()?"":"none";
+ bindSponsors(document);
+}
+
+/* ---------- Advertise page ---------- */
+const AD_PLANS=[
+ {slot:"home-hero",name:"Home Hero Banner",price:"₹999",size:"Under the search bar · first thing every visitor sees",points:["Highest-visibility placement","Title, text, button + link","Impression & click stats"]},
+ {slot:"post-download",name:"Post-Download Card",price:"₹699",size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Impression & click stats"]},
+ {slot:"grid-native",name:"Native Grid Card",price:"₹499",size:"Inside the tool grid, styled like a tool card",points:["Clearly labelled Sponsored","Browsing-intent audience","Impression & click stats"]}
+];
+function enquiryText(planName){
+ return "Hi! I want to advertise on ToolKit.\nSlot: "+(planName||"Founding sponsor bundle")+
+  "\nBusiness: \nWebsite/link: \nAd title: \nOne-line text: \nButton label: \n"+
+  "Please confirm availability and UPI payment details.";
+}
+async function copyText(text,okMsg){
+ try{await navigator.clipboard.writeText(text);toast(okMsg||"Copied ✓")}
+ catch(e){
+  const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");toast(okMsg||"Copied ✓")}catch(_){toast("Copy failed — long-press to copy")}
+  ta.remove();
+ }
+}
+function contactAdvertise(planName){
+ const user=(SPONSOR_CONFIG.CONTACT_TELEGRAM||"").replace(/^@/,"").trim();
+ if(user){
+  const url="https://t.me/"+encodeURIComponent(user);
+  if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener");
+  return;
+ }
+ openInfo("Advertise on ToolKit","Founding sponsor slots open",
+  "<p>Slots: <b>Home banner ₹999/mo</b> · <b>Post-download card ₹699/mo</b> · <b>Grid native ₹499/mo</b> — founding sponsors get <b>50% off the first month</b>.</p>"+
+  "<p>Booking runs over Telegram + UPI: pick a slot, pay by UPI, send your title/text/link, and your sponsored card goes live within 24 hours. Impression, click and CTR stats are shared on request.</p>"+
+  "<p><b>Owner setup:</b> set <code>CONTACT_TELEGRAM</code> in <code>SPONSOR_CONFIG</code> at the top of the script to your Telegram username and this button will open your chat directly.</p>"+
+  '<div class="btnrow"><button class="btn primary" id="advCopyBtn" type="button">Copy enquiry template</button></div>');
+ $("#advCopyBtn").onclick=()=>copyText(enquiryText(planName),"Enquiry copied — paste it in Telegram ✓");
+}
+function slotPreview(slot){
+ if(slot==="home-hero")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><div class="pvbar">⌕ Search all tools…</div><div class="pvcell ad" style="height:52px">Sponsored · your banner here</div></div>';
+ if(slot==="post-download")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><span class="pvdl">⬇ Download result</span><div class="pvcell ad" style="height:52px">Sponsored · your card here</div></div>';
+ return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><div class="pvrow"><div class="pvcell">Merge PDF</div><div class="pvcell">Compress</div><div class="pvcell ad">Sponsored · you</div></div></div>';
+}
+function renderAdvertise(){
+ const g=$("#priceGrid");if(!g)return;
+ g.innerHTML=AD_PLANS.map((pl,i)=>
+  '<div class="pricecard'+(i===0?" featured":"")+'"><span class="tag">'+(i===0?"Most visible":"Sponsored slot")+'</span>'+
+  "<h3>"+esc(pl.name)+"</h3>"+
+  '<div class="price">'+pl.price+' <small>/ month · 50% off first month</small></div>'+
+  "<p>"+esc(pl.size)+"</p>"+slotPreview(pl.slot)+"<ul>"+pl.points.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"+
+  '<button class="btn primary" type="button" data-book-slot="'+esc(pl.name)+'" style="width:100%">Book this slot</button></div>'
+ ).join("");
+ $$("[data-book-slot]").forEach(b=>b.onclick=()=>contactAdvertise(b.dataset.bookSlot));
+}
+
+/* ---------- AdsGram (lazy, only when a block id is configured) ---------- */
+function loadAdsGram(){
+ if(window.Adsgram)return Promise.resolve(window.Adsgram);
+ if(adsgramLoading)return adsgramLoading;
+ adsgramLoading=new Promise((resolve,reject)=>{
+  const sc=document.createElement("script");
+  sc.src="https://sad.adsgram.ai/js/sad.min.js";
+  sc.onload=()=>window.Adsgram?resolve(window.Adsgram):reject(new Error("AdsGram SDK unavailable"));
+  sc.onerror=()=>reject(new Error("AdsGram SDK failed to load"));
+  document.head.appendChild(sc);
+ });
+ return adsgramLoading;
+}
+async function showAdsGram(blockId){
+ const sdk=await loadAdsGram();
+ const controller=sdk.init({blockId:String(blockId)});
+ const result=await controller.show();
+ return result;
+}
+async function maybeInterstitial(){
+ if(interstitialShown||isPro()||!SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)return;
+ interstitialShown=true; /* max 1 per session, after a download starts */
+ try{await showAdsGram(SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)}catch(e){/* ad skipped/failed: never block the user */}
+}
+async function watchRewardAd(){
+ if(isPro()){toast("★ Pro is already active");return}
+ const blockId=SPONSOR_CONFIG.ADSGRAM_REWARD_BLOCK_ID||SPONSOR_CONFIG.ADSGRAM_BLOCK_ID;
+ if(!blockId){
+  openInfo("Watch ad → Pro for 24h","Reward ads launching with the Telegram bot",
+   "<p>Rewarded ads run through AdsGram inside Telegram. They switch on as soon as the owner adds an <code>ADSGRAM_BLOCK_ID</code> in <code>SPONSOR_CONFIG</code> — until then, every tool stays free with sponsor cards, and nothing is locked behind an ad.</p>"+
+   '<div class="btnrow"><button class="btn primary" id="rewardWaitBtn" type="button">Join the Pro waitlist</button></div>');
+  $("#rewardWaitBtn").onclick=()=>{LS.set("toolkit_pro_waitlist",true);closeInfo();toast("You're on the Pro waitlist ✓")};
+  return;
+ }
+ const btn=$("#rewardAdBtn");btn.disabled=true;btn.textContent="Loading ad…";
+ try{
+  const r=await showAdsGram(blockId);
+  if(r&&r.done)grantPro(24,"★ Thanks! Pro active for 24 hours");
+  else toast("Ad not completed — Pro not granted");
+ }catch(e){toast("Ad unavailable right now — tools stay free")}
+ btn.disabled=false;refreshMonetization();
+}
+
+/* ---------- Pro / Stars / share ---------- */
+function proStars(){
+ if(isPro()){toast("★ Pro is already active on this device");return}
+ const bot=(SPONSOR_CONFIG.BOT_USERNAME||"").replace(/^@/,"").trim();
+ if(bot){
+  const url="https://t.me/"+encodeURIComponent(bot)+"?start=pro";
+  if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener");
+  return;
+ }
+ LS.set("toolkit_pro_waitlist",true);
+ openInfo("ToolKit Pro","150 Stars one-time · 250 Stars/month",
+  "<p>Pro payment runs through our Telegram bot with Telegram Stars, so there is no card or UPI checkout on this page. The bot is launching soon — you are on the waitlist on this device.</p>"+
+  "<p><b>Owner setup:</b> set <code>BOT_USERNAME</code> in <code>SPONSOR_CONFIG</code> and this button opens <code>t.me/&lt;bot&gt;?start=pro</code>; after payment the bot reopens the app with a <code>pro</code> start parameter to activate Pro here.</p>");
+}
+function shareToolKit(){
+ const url=SPONSOR_CONFIG.SHARE_URL;
+ const text="ToolKit — 105 free PDF, image, video, audio, text & QR tools. 100% on-device, no uploads:";
+ const share="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
+ if(TG&&TG.openTelegramLink)TG.openTelegramLink(share);
+ else window.open(share,"_blank","noopener");
+}
+
+/* ---------- Owner sponsor stats (Dashboard → Sponsor Stats) ---------- */
+function sponsorStatsHTML(){
+ const rows=SPONSOR_CONFIG.slots.map(slot=>{
+  const st=sponsorStats[slot.id]||{impressions:0,clicks:0};
+  const ctr=st.impressions?((st.clicks/st.impressions)*100).toFixed(1)+"%":"—";
+  const c=creativeFor(slot);
+  return "<tr><td data-l='Slot'><b>"+esc(slot.id)+"</b><br><span style='color:var(--mut);font-size:12.5px'>"+esc(slot.type)+" · "+esc(c.title)+"</span></td>"+
+   "<td data-l='Impressions'><b>"+st.impressions+"</b></td><td data-l='Clicks'><b>"+st.clicks+"</b></td><td data-l='CTR'><b>"+ctr+"</b></td></tr>";
+ }).join("");
+ const tot=Object.values(sponsorStats).reduce((a,x)=>({i:a.i+(x.impressions||0),c:a.c+(x.clicks||0)}),{i:0,c:0});
+ const cfg=(label,ok)=>"<div class='docrow'><div><b>"+label+"</b></div><span>"+(ok?"✓ Set":"Not set — house ads / waitlist mode")+"</span></div>";
+ return "<h2>Sponsor Stats</h2><p class='sub'>Owner view. Counts are kept in this device's local storage (per browser/Telegram client) — use them as directional proof for sponsors, and screenshot or copy them for buyers.</p>"+
+  '<div class="statgrid"><div class="stat"><b>'+tot.i+'</b><span>Total impressions</span></div>'+
+  '<div class="stat"><b>'+tot.c+'</b><span>Total clicks</span></div>'+
+  '<div class="stat"><b>'+(tot.i?((tot.c/tot.i)*100).toFixed(1)+"%":"—")+'</b><span>Overall CTR</span></div></div>'+
+  "<table class='statstable'><thead><tr><th>Slot</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+  '<div class="btnrow"><button class="btn primary" id="copyStatsBtn" type="button" style="flex:none">Copy stats</button>'+
+  '<button class="btn" id="resetStatsBtn" type="button">Reset counters</button></div>'+
+  "<h3 style='margin-top:28px'>Monetization setup</h3>"+
+  cfg("CONTACT_TELEGRAM (Advertise bookings)",!!SPONSOR_CONFIG.CONTACT_TELEGRAM)+
+  cfg("BOT_USERNAME (Stars / Pro)",!!SPONSOR_CONFIG.BOT_USERNAME)+
+  cfg("ADSGRAM_BLOCK_ID (Telegram ads)",!!SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)+
+  "<p class='sub' style='margin-top:14px'>Edit <code>SPONSOR_CONFIG</code> at the top of the script in index.html, then redeploy. House ads promote your own services until a slot is sold; set a slot to type \"direct\" with the buyer's creative to run a paid placement.</p>";
+}
+function bindSponsorStats(){
+ const cp=$("#copyStatsBtn"),rs=$("#resetStatsBtn");
+ if(cp)cp.onclick=()=>{
+  const lines=["ToolKit sponsor stats — "+new Date().toLocaleString()];
+  SPONSOR_CONFIG.slots.forEach(slot=>{
+   const st=sponsorStats[slot.id]||{impressions:0,clicks:0};
+   lines.push(slot.id+": "+st.impressions+" impressions, "+st.clicks+" clicks, CTR "+
+    (st.impressions?((st.clicks/st.impressions)*100).toFixed(1)+"%":"—"));
+  });
+  copyText(lines.join("\n"),"Stats copied ✓");
+ };
+ if(rs)rs.onclick=()=>{
+  sponsorStats={};LS.set("toolkit_sponsor_stats_v1",sponsorStats);
+  countedThisSession.clear();renderDash();toast("Sponsor counters reset");
+ };
+}
+
+/* ---------- wire monetization UI ---------- */
+function initMonetization(){
+ renderAdvertise();
+ refreshMonetization();
+ const ac=$("#advertiseContact");if(ac)ac.onclick=()=>contactAdvertise();
+ const aCopy=$("#advertiseCopy");if(aCopy)aCopy.onclick=()=>copyText(enquiryText(),"Enquiry template copied ✓");
+ const stars=$("#proStarsBtn");if(stars)stars.onclick=proStars;
+ const reward=$("#rewardAdBtn");if(reward)reward.onclick=watchRewardAd;
+ const share=$("#shareTgBtn");if(share)share.onclick=shareToolKit;
+ $$("[data-pro-open]").forEach(b=>b.onclick=()=>openTool(b.dataset.proOpen));
+ const proBtn=$("#proBtn");if(proBtn)proBtn.onclick=()=>{view="home";render();$("#pro").scrollIntoView({behavior:"smooth"})};
+}
+
+initMonetization();
 render();
 </script>
 </body>
