@@ -664,6 +664,23 @@ body.dark .secrow .ok{color:#5FD69E}
    </div>
   </div>
  </section>
+ <section class="monetize" id="launch" aria-labelledby="launchH">
+  <span class="pill"><i></i>Launch checklist</span>
+  <h2 id="launchH" style="margin-top:14px">Launch — what is required first</h2>
+  <p class="lead">The app itself is ready: 105 tools, downloads, sponsor slots ($0.40–$1/day), Advertise and Pro pages, and the pre-launch security fixes. These owner steps are what launch still needs, in order:</p>
+  <div class="checkcard"><h3>Owner actions before public launch</h3>
+  <ol>
+   <li><b>Change your owner key + regenerate the recovery code</b> (Dashboard → Owner Admin → Security) and save the code offline — this also lifts the recovery credential to 600,000 iterations.</li>
+   <li><b>Turn on GitHub 2FA</b> — publishing trust for the whole site equals that account’s security.</li>
+   <li><b>Remove or replace the 6 Smart City Mall test banners</b> (running 20–26 Dec) so the public launch shows house ads or real sponsors, not test ads.</li>
+   <li><b>Create the Telegram bot</b> (BotFather): set its menu-button URL to this app, then add the bot username here for Telegram Stars Pro. Bot-verified Pro is the source of truth — link-granted Pro is only a labelled preview. Add AdsGram block IDs only if you want network ads.</li>
+   <li><b>Decide how you collect money</b> — sponsor bookings are by Telegram message (no online checkout), so confirm your UPI / payment details to share with sponsors.</li>
+   <li><b>Replace the placeholder contact email</b> (hello@example.com in the footer) with your real email.</li>
+   <li><b>Test on your iPhone inside Telegram</b> — one download, plus the video/voice tools that need a real device.</li>
+   <li><b>Optional, after launch:</b> affiliate links (NordVPN, RedotPay, Binance referral), a custom domain, and your first sponsor outreach.</li>
+  </ol></div>
+ </section>
+
  <section class="about" id="about">
   <h2>Private by design</h2>
   <p>Digital Tool Kit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Only document names/sizes can be kept on this device, encrypted behind your owner key.</p>
@@ -2913,26 +2930,45 @@ function effectiveBookings(){
  return out.filter(b=>b.enabled!==false);
 }
 let proUntil=+LS.get("toolkit_pro_until",0)||0;
+let proSource=String(LS.get("toolkit_pro_source","")||""); /* startapp|preview|reward */
+const PRO_MAX_MS=400*24*3600*1000; /* SEC-08: no grant beyond now+400 days */
+if(proUntil>Date.now()+PRO_MAX_MS){proUntil=0;proSource="";LS.set("toolkit_pro_until",0);LS.set("toolkit_pro_source","")}
 let sponsorRotation=0,interstitialShown=false;
 const countedThisSession=new Set();
 
 /* Pro entitlement: local timestamp, optionally granted via bot deep link
    startapp param (e.g. ?startapp=pro or pro_<expiry-ms>). Static page =
-   device-local UX state, not server-verified billing (see config note). */
+   device-local UX state, not server-verified billing (see config note).
+   SEC-08 caps: expiry beyond now+400 days is rejected outright; bare
+   "pro" is a one-time 24h preview per device; startapp-granted Pro is
+   labelled "Pro preview" — bot-verified Pro remains the source of truth. */
 (function readStartApp(){
  try{
   const q=new URLSearchParams(location.search);
   const start=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||q.get("startapp")||q.get("tgWebAppStartParam")||"";
-  if(/^pro(_\d+)?$/.test(start)){
-   const exp=start.includes("_")?+start.split("_")[1]:Date.now()+24*3600*1000;
-   if(exp>Date.now()&&exp>proUntil){proUntil=exp;LS.set("toolkit_pro_until",proUntil)}
+  const now=Date.now();
+  if(start==="pro"){
+   const grants=+LS.get("toolkit_pro_preview_grants",0)||0;
+   if(grants<1&&now+24*3600*1000>proUntil){
+    proUntil=now+24*3600*1000;proSource="preview";
+    LS.set("toolkit_pro_preview_grants",grants+1);
+    LS.set("toolkit_pro_until",proUntil);LS.set("toolkit_pro_source",proSource);
+   }
+  }else if(/^pro_\d+$/.test(start)){
+   const exp=+start.split("_")[1];
+   if(exp>now&&exp<=now+PRO_MAX_MS&&exp>proUntil){
+    proUntil=exp;proSource="startapp";
+    LS.set("toolkit_pro_until",proUntil);LS.set("toolkit_pro_source",proSource);
+   }
   }
  }catch(e){}
 })();
 const isPro=()=>proUntil>Date.now();
+const isProPreview=()=>isPro()&&(proSource==="startapp"||proSource==="preview");
 function grantPro(hours,label){
  proUntil=Math.max(proUntil,Date.now()+hours*3600*1000);
- LS.set("toolkit_pro_until",proUntil);
+ if(proSource!=="startapp")proSource="reward";
+ LS.set("toolkit_pro_until",proUntil);LS.set("toolkit_pro_source",proSource);
  refreshMonetization();render();
  toast(label||"★ Pro active — sponsor cards off");
 }
@@ -3116,10 +3152,11 @@ function refreshMonetization(){
   const el=$(sel);if(el){el.innerHTML="";if(sel==="#sponsorProcessing")el.style.display="none"}});
  const st=$("#proStatus"),stars=$("#proStarsBtn"),reward=$("#rewardAdBtn");
  if(st)st.textContent=isPro()
-  ? "★ Pro is active on this device until "+new Date(proUntil).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" — sponsor cards are off."
+  ? "★ "+(isProPreview()?"Pro preview":"Pro")+" is active on this device until "+new Date(proUntil).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" — sponsor cards are off."+(isProPreview()?" Bot-verified Pro remains the source of truth.":"")
   : "You are on the free plan — all 105 tools included, with clearly labelled sponsor cards.";
- if(stars)stars.textContent=isPro()?"★ Pro active":(SPONSOR_CONFIG.BOT_USERNAME?"Get Pro with Telegram Stars":"Join the Pro waitlist");
- if(reward)reward.textContent=isPro()?"★ Pro active — enjoy":"Watch ad → Pro for 24h";
+ if(stars)stars.textContent=isPro()?(isProPreview()?"★ Pro preview active":"★ Pro active"):(SPONSOR_CONFIG.BOT_USERNAME?"Get Pro with Telegram Stars":"Join the Pro waitlist");
+ if(reward)reward.textContent=isPro()?(isProPreview()?"★ Pro preview active — enjoy":"★ Pro active — enjoy"):"Watch ad → Pro for 24h";
+ const proBtnEl=$("#proBtn");if(proBtnEl)proBtnEl.textContent=isProPreview()?"★ Pro preview":"★ Pro";
  const su=$("#shareUrlText");if(su)su.textContent=SPONSOR_CONFIG.SHARE_URL;
  const pb=$("#proBatch");if(pb)pb.style.display=isPro()?"":"none";
  bindSponsors(document);
@@ -3398,7 +3435,9 @@ function bindSponsorStats(){
      AES-256-GCM ciphertexts under HKDF-derived area keys (docs vs
      admin), so a Documents unlock never decrypts booking notes. Each
      blob carries AAD + a monotonic sequence mirrored in the vault
-     record (rollback of one blob alone is rejected). Decrypted only
+     record under an HMAC (vault.seqAuth=1 once stamped; a missing
+     or invalid MAC after that is rejected, so deleting the MAC and
+     lowering the seq cannot roll a blob back). Decrypted only
      in memory after unlock and wiped on lock. Public sponsor fields
      stay readable so ads run.
    - Lockout: 5 wrong tries -> 60s, doubling (120/240/480, cap 15 min),
@@ -3418,7 +3457,7 @@ let pendingRecovery=null;     /* {code,area,context,newKey,dekRaw?} shown once, 
 let gateBusy=false,gateCountdownTimer=null;
 /* The raw DEK is never kept in session state: unlocking derives only
    that area's HKDF key, then the DEK buffer is wiped. */
-let areaKeys={docs:null,admin:null},privateData=null;
+let areaKeys={docs:null,admin:null},seqMacKeys={docs:null,admin:null},privateData=null;
 let privateLoaded={docs:false,admin:false},privateSeq={docs:0,admin:0};
 let adminIdleTimer=null,lastAdminActivity=0,sessionPrevUnlock=0;
 let privatePersistChain=Promise.resolve();
@@ -3577,10 +3616,13 @@ async function rewrapKeyCredential(secret,dekRaw){
   stampCredIters(vault); /* recovery cred keeps its own iter */
   vault.key=await makeCredential(secret,dekRaw,PBKDF2_ITER);
   vault.iter=PBKDF2_ITER;vault.updatedAt=Date.now();
-  return LS.set(VAULT_LS,vault)&&!!vaultRecord();
+  if(!LS.set(VAULT_LS,vault))return false;
+  const back=vaultRecord();
+  return !!back&&back.key.verifier===vault.key.verifier&&keyCredIter(back)>=PBKDF2_ITER;
  }catch(e){return false}
 }
 const keyCredIter=vault=>(vault&&vault.key&&vault.key.iter)||(vault&&vault.iter)||PBKDF2_ITER;
+const recoveryCredIter=vault=>(vault&&vault.recovery&&vault.recovery.iter)||(vault&&vault.iter)||PBKDF2_ITER;
 function generateRecoveryCode(){
  const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; /* 31 unambiguous chars */
  let out="";
@@ -3654,7 +3696,83 @@ async function deriveAreaKey(area,dekRaw){
 }
 const areaBlobLS=area=>area==="docs"?PRIVATE_DOCS_LS:PRIVATE_ADMIN_LS;
 const areaSeqField=area=>area==="docs"?"seqDocs":"seqAdmin";
+const areaSeqMacField=area=>area==="docs"?"seqDocsMac":"seqAdminMac";
 const areaAAD=(area,seq)=>new TextEncoder().encode("toolkit_private_"+area+"_v3:"+seq);
+/* SEC-12/NEW-04: the seq mirror in the (unauthenticated) vault record is
+   authenticated with HMAC under an HKDF seq key derived from the DEK, so
+   editing vault.seqDocs/seqAdmin down to roll a blob back fails the MAC. */
+async function deriveSeqMacKey(dekRaw){
+ const base=await crypto.subtle.importKey("raw",dekRaw,"HKDF",false,["deriveKey"]);
+ return crypto.subtle.deriveKey(
+  {name:"HKDF",hash:"SHA-256",
+   salt:new TextEncoder().encode("toolkit-vault-v3"),
+   info:new TextEncoder().encode("toolkit-seq-mac")},
+  base,{name:"HMAC",hash:"SHA-256",length:256},false,["sign","verify"]);
+}
+const seqMacMsg=(area,seq)=>new TextEncoder().encode("toolkit-seq:"+area+":"+seq);
+async function seqMacValue(key,area,seq){
+ return b64enc(new Uint8Array(await crypto.subtle.sign("HMAC",key,seqMacMsg(area,seq))));
+}
+async function seqMacValid(key,area,seq,mac){
+ try{
+  if(!key||typeof mac!=="string"||!mac)return false;
+  return await crypto.subtle.verify("HMAC",key,b64dec(mac),seqMacMsg(area,seq));
+ }catch(e){return false}
+}
+/* SEC-12: vault.seqAuth=1 marks a vault whose seq mirrors are MAC-
+   authenticated. It is stamped the first time MACs are written, and
+   from then on a missing MAC is an authentication failure — deleting
+   seqDocsMac/seqAdminMac and lowering the seq no longer defeats the
+   rollback check. A missing MAC is accepted only on a vault without
+   seqAuth (pre-fix), and that one-time migration stamps seqAuth plus
+   valid MACs for BOTH areas before the data is used, so the other
+   area is never left unauthenticated by the flag. seqOverrides pins
+   an area to a just-written seq; any other area missing a MAC is
+   sealed at its current mirror (raised to its blob seq, or reset to
+   0 when it has no blob). Writes are read-back verified. */
+async function stampSeqAuth(vault,seqKey,seqOverrides){
+ if(!vault||!seqKey)throw new Error("vault missing");
+ for(const a of["docs","admin"]){
+  if(seqOverrides&&seqOverrides[a]!==undefined){
+   vault[areaSeqField(a)]=seqOverrides[a];
+   vault[areaSeqMacField(a)]=await seqMacValue(seqKey,a,seqOverrides[a]);
+  }else if(!vault[areaSeqMacField(a)]){
+   let seq=+vault[areaSeqField(a)]||0;
+   const b=LS.get(areaBlobLS(a),null);
+   if(!b||b.v!==3)seq=0;
+   else if(Number.isInteger(b.seq))seq=Math.max(seq,b.seq);
+   vault[areaSeqField(a)]=seq;
+   vault[areaSeqMacField(a)]=await seqMacValue(seqKey,a,seq);
+  }
+ }
+ vault.seqAuth=1;
+ if(!LS.set(VAULT_LS,vault))throw new Error("storage blocked");
+ const back=vaultRecord();
+ if(!back||back.seqAuth!==1||back.seqDocs!==vault.seqDocs
+  ||back.seqAdmin!==vault.seqAdmin
+  ||back.seqDocsMac!==vault.seqDocsMac||back.seqAdminMac!==vault.seqAdminMac)
+  throw new Error("storage read-back mismatch");
+ return back;
+}
+/* Encrypt one area blob and write it with read-back verification
+   (stored bytes must match and decrypt back to the same object). */
+async function writeAreaBlobVerified(area,key,seq,obj){
+ const iv=randBytes(12);
+ const ct=new Uint8Array(await crypto.subtle.encrypt(
+  {name:"AES-GCM",iv:iv,additionalData:areaAAD(area,seq)},key,
+  new TextEncoder().encode(JSON.stringify(obj))));
+ const blob={v:3,seq:seq,iv:b64enc(iv),ct:b64enc(ct)};
+ if(!LS.set(areaBlobLS(area),blob))throw new Error("storage blocked");
+ const back=LS.get(areaBlobLS(area),null);
+ if(!back||back.v!==3||back.seq!==seq||back.iv!==blob.iv||back.ct!==blob.ct)
+  throw new Error("storage read-back mismatch");
+ const plain=await crypto.subtle.decrypt(
+  {name:"AES-GCM",iv:b64dec(back.iv),additionalData:areaAAD(area,back.seq)},
+  key,b64dec(back.ct));
+ const parsed=JSON.parse(new TextDecoder().decode(plain));
+ if(!parsed||typeof parsed!=="object")throw new Error("storage read-back mismatch");
+ return blob;
+}
 function clearPendingRecovery(){
  if(pendingRecovery&&pendingRecovery.dekRaw)pendingRecovery.dekRaw.fill(0);
  pendingRecovery=null;
@@ -3675,7 +3793,7 @@ function setRecoveryAuth(area,dekRaw){
  },120000);
 }
 function wipeSessionSecrets(){
- areaKeys={docs:null,admin:null};
+ areaKeys={docs:null,admin:null};seqMacKeys={docs:null,admin:null};
  privateLoaded={docs:false,admin:false};
  privateData=null;
  clearRecoveryAuth();
@@ -3691,25 +3809,23 @@ function persistPrivate(area){
  const areas=(area?[area]:["docs","admin"]).filter(a=>privateLoaded[a]&&areaKeys[a]&&privateData);
  if(!areas.length)return Promise.resolve(false);
  const jobs=areas.map(a=>({
-  area:a,key:areaKeys[a],
-  plain:new TextEncoder().encode(JSON.stringify(a==="docs"
+  area:a,key:areaKeys[a],seqKey:seqMacKeys[a],
+  obj:a==="docs"
    ?{docs:privateData.docs||[],meta:privateData.meta||{}}
-   :{bookingPrivate:privateData.bookingPrivate||{},meta:privateData.meta||{}}))
+   :{bookingPrivate:privateData.bookingPrivate||{},meta:privateData.meta||{}}
  }));
  privatePersistChain=privatePersistChain.then(async()=>{
   let allOk=true;
   for(const job of jobs){
    try{
-    const seq=(privateSeq[job.area]||0)+1,iv=randBytes(12);
-    const ct=new Uint8Array(await crypto.subtle.encrypt(
-     {name:"AES-GCM",iv:iv,additionalData:areaAAD(job.area,seq)},job.key,job.plain));
-    const blob={v:3,seq:seq,iv:b64enc(iv),ct:b64enc(ct)};
-    if(!LS.set(areaBlobLS(job.area),blob))throw new Error("storage blocked");
-    const back=LS.get(areaBlobLS(job.area),null);
-    if(!back||back.ct!==blob.ct)throw new Error("storage blocked");
-    privateSeq[job.area]=seq;
+    const seq=(privateSeq[job.area]||0)+1;
+    await writeAreaBlobVerified(job.area,job.key,seq,job.obj);
     const vault=vaultRecord();
-    if(vault){vault[areaSeqField(job.area)]=seq;LS.set(VAULT_LS,vault)}
+    if(!vault||!job.seqKey)throw new Error("vault missing");
+    /* Stamps seqAuth=1 + this area's MAC (and seals the other area
+       if it has no MAC yet), read-back verified. */
+    await stampSeqAuth(vault,job.seqKey,{[job.area]:seq});
+    privateSeq[job.area]=seq;
    }catch(e){allOk=false}
   }
   return allOk;
@@ -3718,10 +3834,38 @@ function persistPrivate(area){
 }
 async function decryptAreaBlob(area){
  const blob=LS.get(areaBlobLS(area),null);
- if(!blob)return null;
- if(blob.v!==3||!Number.isInteger(blob.seq)||blob.seq<0)throw new Error("bad private blob");
  const vault=vaultRecord(),mirror=vault?+vault[areaSeqField(area)]||0:0;
+ const mirrorMac=vault?vault[areaSeqMacField(area)]:null;
+ if(!blob){
+  /* On a seqAuth vault a vanished blob whose mirror says data was
+     written is a deletion/rollback, not an empty area. A present
+     MAC must still verify before the area is treated as empty. */
+  if(vault&&vault.seqAuth===1&&mirror>0)
+   throw new Error("private blob rollback (sequence authentication failed)");
+  if(mirrorMac&&!(await seqMacValid(seqMacKeys[area],area,mirror,mirrorMac)))
+   throw new Error("private blob rollback (sequence authentication failed)");
+  return null;
+ }
+ if(blob.v!==3||!Number.isInteger(blob.seq)||blob.seq<0)throw new Error("bad private blob");
  if(blob.seq<mirror)throw new Error("private blob rollback");
+ /* SEC-12: a present seq MAC must verify — a seq edited down (or a MAC
+    swapped in) without the DEK is a rollback attempt. A MISSING MAC on
+    a seqAuth vault is likewise an authentication failure: deleting the
+    MAC and lowering the seq must not bypass the check. A missing MAC
+    is accepted only on a pre-fix vault (no seqAuth flag), once, and
+    seqAuth + valid MACs for both areas are stamped before the blob
+    is decrypted or its data used. */
+ if(mirrorMac){
+  if(!(await seqMacValid(seqMacKeys[area],area,mirror,mirrorMac)))
+   throw new Error("private blob rollback (sequence authentication failed)");
+  if(vault.seqAuth!==1)await stampSeqAuth(vault,seqMacKeys[area]);
+ }else{
+  if(vault&&vault.seqAuth===1)
+   throw new Error("private blob rollback (sequence authentication failed)");
+  if(!vault||!seqMacKeys[area])
+   throw new Error("private blob rollback (sequence authentication failed)");
+  await stampSeqAuth(vault,seqMacKeys[area],{[area]:Math.max(mirror,blob.seq)});
+ }
  const plain=await crypto.subtle.decrypt(
   {name:"AES-GCM",iv:b64dec(blob.iv),additionalData:areaAAD(area,blob.seq)},
   areaKeys[area],b64dec(blob.ct));
@@ -3746,8 +3890,13 @@ async function migrateLegacyPrivate(dekRaw){
  /* Docs half: merge with any v3 docs blob created meanwhile. */
  let docs=Array.isArray(data.docs)?data.docs:[];
  const docsKey=await deriveAreaKey("docs",dekRaw);
+ const adminKey=await deriveAreaKey("admin",dekRaw);
+ const seqKey=seqMacKeys.admin||await deriveSeqMacKey(dekRaw);
+ const vault0=vaultRecord();
+ let docsSeqBase=Math.max(privateSeq.docs||0,vault0?+vault0.seqDocs||0:0);
  const existing=LS.get(PRIVATE_DOCS_LS,null);
  if(existing&&existing.v===3){
+  docsSeqBase=Math.max(docsSeqBase,+existing.seq||0);
   try{
    const p2=await crypto.subtle.decrypt(
     {name:"AES-GCM",iv:b64dec(existing.iv),additionalData:areaAAD("docs",existing.seq)},
@@ -3758,21 +3907,36 @@ async function migrateLegacyPrivate(dekRaw){
     const k=String(d.name)+"|"+String(d.kind);
     if(!seen.has(k)){seen.add(k);docs.push(d)}
    });
-   privateSeq.docs=Math.max(privateSeq.docs||0,+existing.seq||0);
   }catch(e){}
  }
- const seq=(privateSeq.docs||0)+1,iv=randBytes(12);
- const ct=new Uint8Array(await crypto.subtle.encrypt(
-  {name:"AES-GCM",iv:iv,additionalData:areaAAD("docs",seq)},docsKey,
-  new TextEncoder().encode(JSON.stringify({docs:docs.slice(0,20),meta:meta}))));
- if(!LS.set(PRIVATE_DOCS_LS,{v:3,seq:seq,iv:b64enc(iv),ct:b64enc(ct)}))
-  throw new Error("storage blocked");
- privateSeq.docs=seq;
+ /* Admin half: fold in notes captured from plain storage so the verified
+    admin blob is complete before the legacy blob is touched. */
+ const bookingPrivate=data.bookingPrivate&&typeof data.bookingPrivate==="object"
+  ?Object.assign({},data.bookingPrivate):{};
+ Object.entries(legacyBookingPrivate||{}).forEach(([id,pv])=>{
+  if(!bookingPrivate[id])bookingPrivate[id]=pv;
+ });
+ adminBookings.forEach(b=>{
+  if(b&&b.id&&(b.notes||b.price)&&!bookingPrivate[b.id])
+   bookingPrivate[b.id]={notes:String(b.notes||""),price:+b.price||0};
+ });
+ const existingAdmin=LS.get(PRIVATE_ADMIN_LS,null);
+ const adminSeqBase=Math.max(privateSeq.admin||0,vault0?+vault0.seqAdmin||0:0,
+  existingAdmin&&existingAdmin.v===3?+existingAdmin.seq||0:0);
+ const docsSeq=docsSeqBase+1,adminSeq=adminSeqBase+1;
+ /* NEW-01 atomicity: persist AND read-back-verify BOTH v3 blobs, then the
+    authenticated seq mirrors, and only then delete the legacy blob. Any
+    failure throws with toolkit_private_v2 still in place, so the next
+    unlock retries the migration and no notes are lost. */
+ await writeAreaBlobVerified("docs",docsKey,docsSeq,{docs:docs.slice(0,20),meta:meta});
+ await writeAreaBlobVerified("admin",adminKey,adminSeq,{bookingPrivate:bookingPrivate,meta:meta});
  const vault=vaultRecord();
- if(vault){vault.seqDocs=seq;LS.set(VAULT_LS,vault)}
- LS.del(PRIVATE_LS);
- return{bookingPrivate:data.bookingPrivate&&typeof data.bookingPrivate==="object"
-   ?data.bookingPrivate:{},meta:meta};
+ if(!vault)throw new Error("storage blocked");
+ /* Both MACs + seqAuth=1, read-back verified, before legacy deletion. */
+ await stampSeqAuth(vault,seqKey,{docs:docsSeq,admin:adminSeq});
+ privateSeq.docs=docsSeq;privateSeq.admin=adminSeq;
+ LS.del(PRIVATE_LS); /* legacy deleted last, after both v3 blobs verified */
+ return{bookingPrivate:bookingPrivate,meta:meta};
 }
 function stripBookingsStorage(){
  return LS.set("toolkit_admin_bookings_v1",adminBookings.map(b=>{
@@ -3832,6 +3996,7 @@ function vaultRecordDoc(name,size,tool,kind){
 async function establishSession(area,dekRaw,freshPrivate){
  try{
   areaKeys[area]=await deriveAreaKey(area,dekRaw);
+  seqMacKeys[area]=await deriveSeqMacKey(dekRaw);
   let data=null;
   if(freshPrivate){
    data=area==="docs"?{docs:[],meta:{}}:{bookingPrivate:{},meta:{}};
@@ -3849,8 +4014,10 @@ async function establishSession(area,dekRaw,freshPrivate){
    data.meta&&typeof data.meta==="object"?data.meta:{});
   privateLoaded[area]=true;
  }catch(e){
-  areaKeys[area]=null;privateLoaded[area]=false;
+  areaKeys[area]=null;seqMacKeys[area]=null;privateLoaded[area]=false;
   if(!privateLoaded.docs&&!privateLoaded.admin)privateData=null;
+  if(e&&/storage/i.test(e.message||""))
+   throw new Error("Private data could not be saved on this device — browser storage may be blocked or full. Nothing was deleted; allow storage, then unlock again to retry.");
   throw new Error("Encrypted private data could not be opened (storage may be corrupted or tampered with). The only way back is Erase private data below.");
  }finally{
   if(dekRaw)dekRaw.fill(0);
@@ -3859,7 +4026,7 @@ async function establishSession(area,dekRaw,freshPrivate){
  sessionPrevUnlock=+privateData.meta.lastUnlockAt||0;
  privateData.meta.lastUnlockAt=Date.now();
  if(!(await persistPrivate(area))){
-  areaKeys[area]=null;privateLoaded[area]=false;
+  areaKeys[area]=null;seqMacKeys[area]=null;privateLoaded[area]=false;
   if(area==="docs")privateData.docs=[];else privateData.bookingPrivate={};
   if(!privateLoaded.docs&&!privateLoaded.admin)privateData=null;
   throw new Error("Private data could not be saved on this device — browser storage may be blocked (private mode?). Allow storage, then try again.");
@@ -3875,7 +4042,7 @@ function vaultLockDocuments(){
  docsUnlocked=false;docsKeySuccess=false;recentDocs=[];
  if(docsIdleTimer){clearTimeout(docsIdleTimer);docsIdleTimer=null}
  /* Drop the docs plaintext + area key even if Admin stays unlocked. */
- areaKeys.docs=null;privateLoaded.docs=false;
+ areaKeys.docs=null;seqMacKeys.docs=null;privateLoaded.docs=false;
  if(privateData)privateData.docs=[];
  if(!adminUnlocked)wipeSessionSecrets();
 }
@@ -3888,7 +4055,7 @@ function lockAdmin(){
  if(pendingRecovery&&(pendingRecovery.context==="change"||pendingRecovery.context==="regen"))
   clearPendingRecovery();
  if(adminIdleTimer){clearTimeout(adminIdleTimer);adminIdleTimer=null}
- areaKeys.admin=null;privateLoaded.admin=false;
+ areaKeys.admin=null;seqMacKeys.admin=null;privateLoaded.admin=false;
  if(privateData)privateData.bookingPrivate={};
  if(!docsUnlocked)wipeSessionSecrets();
 }
@@ -3932,7 +4099,7 @@ window.addEventListener("pagehide",()=>{
 /* Erase = data loss, never a bypass. Public sponsor config/bookings stay. */
 function erasePrivateData(area){
  LS.del(VAULT_LS);LS.del(PRIVATE_LS);LS.del(PRIVATE_DOCS_LS);LS.del(PRIVATE_ADMIN_LS);
- LS.del("toolkit_admin_pin_hash_v1");LS.del(LOCK_LS);privateSeq={docs:0,admin:0};
+ LS.del("toolkit_admin_pin_hash_v1");LS.del(LOCK_LS);privateSeq={docs:0,admin:0};seqMacKeys={docs:null,admin:null};
  LS.del("toolkit_sponsor_stats_v1");LS.del("toolkit_sponsor_daily_v1");
  sponsorStats={};sponsorDaily={};countedThisSession.clear();
  pendingDocs=[];recentDocs=[];legacyBookingPrivate={};
@@ -3950,10 +4117,23 @@ function bookingDays(b){
  return Math.max(1,Math.round((new Date(c[0],c[1]-1,c[2])-new Date(a[0],a[1]-1,a[2]))/86400000)+1);
 }
 const RESERVED_IDS=new Set(["__proto__","constructor","prototype"]);
-function bookingIdHash(str){
- let h=0x811c9dc5;
- for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
- return "bk_"+(h>>>0).toString(36);
+/* NEW-03: generated booking ids are crypto.randomUUID-based (no 32-bit
+   hash collisions dropping distinct bookings). The session cache keeps an
+   id-less booking's generated id stable across re-renders; the cache key
+   covers every field, so bookings differing only in notes/price/text get
+   different ids. Import collisions regenerate instead of dropping. */
+function newBookingId(){
+ try{
+  if(window.crypto&&crypto.randomUUID)return "bk_"+crypto.randomUUID();
+ }catch(e){}
+ const b=randBytes(16);
+ return "bk_"+[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const generatedIdCache=new Map();
+function generatedBookingId(parts){
+ const key=JSON.stringify(parts);
+ if(!generatedIdCache.has(key))generatedIdCache.set(key,newBookingId());
+ return generatedIdCache.get(key);
 }
 /* Every booking — published config, device storage, import, manager —
    passes through here: status whitelist, field caps, safe id. Anything
@@ -3979,19 +4159,26 @@ function cleanBooking(raw){
  const image=validImageSrc(raw.image);
  const imageOk=image.startsWith("data:")?image.length<=380000:image.length<=2048;
  const sponsor=String(raw.sponsor||"").slice(0,80),
-  title=String(raw.title||"").slice(0,120);
+  title=String(raw.title||"").slice(0,120),
+  text=String(raw.text||"").slice(0,200),
+  cta=String(raw.cta||"Visit website →").slice(0,40),
+  price=Math.min(1000000,Math.max(0,+raw.price||0)),
+  notes=String(raw.notes||"").slice(0,200),
+  imageEmoji=String(raw.imageEmoji||"📣").slice(0,4),
+  textStyle=raw.textStyle==="photo"?"photo":"below",
+  imageFinal=imageOk?image:"";
  let id=String(raw.id||"").trim().slice(0,64);
  if(!id||RESERVED_IDS.has(id.toLowerCase()))
-  id=bookingIdHash([slot,sponsor,title,start,end,url].join("|"));
+  id=generatedBookingId([slot,sponsor,title,text,cta,url,status,start,end,price,notes,imageEmoji,textStyle,imageFinal]);
  return{id:id,
   slot:slot,sponsor:sponsor,title:title,
-  text:String(raw.text||"").slice(0,200),cta:String(raw.cta||"Visit website →").slice(0,40),
+  text:text,cta:cta,
   url:url,status:status,startDate:start,endDate:end,
-  price:Math.min(1000000,Math.max(0,+raw.price||0)),notes:String(raw.notes||"").slice(0,200),
-  imageEmoji:String(raw.imageEmoji||"📣").slice(0,4),
+  price:price,notes:notes,
+  imageEmoji:imageEmoji,
   enabled:raw.enabled!==false,
-  textStyle:raw.textStyle==="photo"?"photo":"below",
-  image:imageOk?image:""};
+  textStyle:textStyle,
+  image:imageFinal};
 }
 function applyAdminBookings(msg){
  /* Public fields in plain storage (ads must render); notes/price only
@@ -4066,11 +4253,20 @@ async function commitPendingRecovery(){
   :p.context==="change"?p.dekRaw:randBytes(32);
  if(!dekRaw)throw new Error("Session expired — start again.");
  const old=vaultRecord();
+ /* Seq mirrors/MACs/seqAuth carry over only when the DEK is unchanged
+    (key change / recovery reset). A fresh DEK (setup/upgrade) starts
+    at seq 0 with no MACs and no seqAuth — the first persist stamps
+    seqAuth=1 with MACs under the new DEK; carrying the old MACs over
+    would make them unverifiable and lock the other area. */
+ const keepSeq=!!old&&(p.context==="change"||p.context==="reset");
  const vault={v:2,iter:PBKDF2_ITER,
   key:await makeCredential(p.newKey,dekRaw),
   recovery:Object.assign(await makeCredential(normalizeRecovery(p.code),dekRaw),{savedAt:now}),
   createdAt:old?old.createdAt||now:now,updatedAt:now,
-  seqDocs:old?+old.seqDocs||0:0,seqAdmin:old?+old.seqAdmin||0:0};
+  seqDocs:keepSeq?+old.seqDocs||0:0,seqAdmin:keepSeq?+old.seqAdmin||0:0,
+  seqDocsMac:keepSeq&&old.seqDocsMac?old.seqDocsMac:undefined,
+  seqAdminMac:keepSeq&&old.seqAdminMac?old.seqAdminMac:undefined,
+  seqAuth:keepSeq&&old.seqAuth===1?1:undefined};
  LS.set(VAULT_LS,vault);
  const back=vaultRecord();
  if(!back||back.key.verifier!==vault.key.verifier)
@@ -4135,6 +4331,8 @@ function securityPanelHTML(){
   (privateData&&privateData.meta.recoverySavedAt)||0;
  const lastUnlock=sessionPrevUnlock||(privateData&&privateData.meta.lastUnlockAt)||0;
  const row=(label,value,ok)=>'<div class="secrow"><b>'+label+'</b><span class="'+(ok===true?"ok":ok===false?"bad":"")+'">'+value+"</span></div>";
+ const recIter=vault?recoveryCredIter(vault):0;
+ const recUpgrade=vault&&recIter<PBKDF2_ITER;
  let form="";
  if(pendingRecovery&&(pendingRecovery.context==="change"||pendingRecovery.context==="regen")){
   form='<div style="margin-top:16px">'+recoveryDisplayHTML("sec")+"</div>";
@@ -4162,8 +4360,9 @@ function securityPanelHTML(){
   "If this browser’s storage is copied, PBKDF2 (600,000 iterations) is what slows an offline attack, so keep a long unique key and your device locked. "+
   "The lockout protects this screen; a strong key protects copied data.</p>"+
   (secNotice?'<p class="successbanner" role="status" style="margin-top:10px">'+esc(secNotice)+"</p>":"")+
+  (recUpgrade?'<p class="gatenotice" role="status" style="max-width:none;margin:10px 0 4px">⚠ Finish the security upgrade: your recovery code still uses '+recIter.toLocaleString("en-US")+' PBKDF2 iterations. Tap <b>Regenerate recovery code</b> below to lift it to 600,000, then save the new code offline.</p>':"")+
   row("Owner key",vault?"✓ Set — PBKDF2-HMAC-SHA256 · "+keyCredIter(vault).toLocaleString("en-IN")+" iterations · random salt":"✗ Not set",!!vault)+
-  row("Recovery code",savedAt?"✓ Saved "+new Date(savedAt).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"✗ Not saved",!!savedAt)+
+  row("Recovery code",(savedAt?"✓ Saved "+new Date(savedAt).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"✗ Not saved")+(vault?" · PBKDF2 "+recIter.toLocaleString("en-US")+" iterations"+(recUpgrade?" — regenerate to upgrade":""):""),!!savedAt&&!recUpgrade)+
   row("Encryption at rest","✓ AES-256-GCM — documents and booking notes/prices are separate ciphertexts under separate area keys",true)+
   row("Auto-lock","✓ 5 min idle · tab hidden &gt;30s · leaving dashboard · opening a tool",true)+
   row("Lockout",secs>0?"🔒 Locked — wait "+fmtWait(secs):"✓ Armed — 5 wrong tries, then 60s doubling to 15 min",secs<=0)+
@@ -4832,6 +5031,7 @@ function duplicateBooking(src){
  const days=bookingDays(src),start=addDaysKey(src.endDate||todayKey(),1);
  const copy=cleanBooking(Object.assign({},src,{id:"",status:"pending",startDate:start,endDate:addDaysKey(start,days-1)}));
  if(!copy)return;
+ copy.id=newBookingId(); /* a duplicate is a distinct booking (NEW-03) */
  adminBookings.push(copy);adminConfirmKey="";
  applyAdminBookings("Duplicated as Pending — approve it to go live ✓");
 }
@@ -4930,9 +5130,15 @@ function bindKeyGate(area){
   else legacyOK=await legacyKeyMatches(pin);
   if(verified){
    try{
-    /* Transparent upgrade to 600k + new whitespace form (SEC-02). */
-    if(verified.usedLegacy||keyCredIter(vault)<PBKDF2_ITER)
-     await rewrapKeyCredential(pin,verified.dekRaw);
+    /* Transparent upgrade to 600k + new whitespace form (SEC-02).
+       NEW-05: a failed rewrap must not silently unlock — stay locked,
+       surface the error, and retry the upgrade on the next unlock. */
+    if(verified.usedLegacy||keyCredIter(vault)<PBKDF2_ITER){
+     if(!(await rewrapKeyCredential(pin,verified.dekRaw))){
+      verified.dekRaw.fill(0);gateBusy=false;btn.disabled=false;btn.textContent="Unlock";
+      return fail("Security upgrade could not be saved — browser storage may be blocked or full. The vault stays locked; allow storage, then unlock again and the upgrade will retry.");
+     }
+    }
     await establishSession(area,verified.dekRaw,false);
     gateBusy=false;renderDash();
     toast(area==="admin"?"Welcome back, owner ✓":"Documents unlocked ✓");
@@ -4975,8 +5181,13 @@ function bindSecurity(){
   const verified=vault&&adminUnlocked?await verifyKeyCredential(current,vault):null;
   if(verified){
    clearLockout();
-   if(verified.usedLegacy||keyCredIter(vault)<PBKDF2_ITER)
-    await rewrapKeyCredential(current,verified.dekRaw);
+   if(verified.usedLegacy||keyCredIter(vault)<PBKDF2_ITER){
+    if(!(await rewrapKeyCredential(current,verified.dekRaw))){
+     verified.dekRaw.fill(0);
+     err.textContent="Security upgrade could not be saved — browser storage may be blocked or full. Nothing was changed; allow storage and try again.";
+     return null;
+    }
+   }
    return verified.dekRaw;
   }
   const r=registerFail();
@@ -5107,7 +5318,9 @@ function bindAdmin(){
   capped.forEach(raw=>{
    const b=cleanBooking(raw);
    if(!b||!b.title){invalid++;return}
-   if(seenIds.has(b.id)){duplicates++;return}  /* dedupe by id */
+   /* NEW-03: an id collision regenerates a fresh id — the booking is
+      kept, never silently dropped. */
+   if(seenIds.has(b.id)){duplicates++;b.id=newBookingId()}
    seenIds.add(b.id);cleaned.push(b);
   });
   if(list.length&&!cleaned.length){err.textContent="No valid bookings in that JSON (check slot ids, headlines and URLs).";return}
@@ -5119,7 +5332,7 @@ function bindAdmin(){
    cleaned.filter(b=>b.status==="rejected").length+" rejected"+
    (list.length>200?"; only the first 200 of "+list.length+" were read":"")+
    (invalid?"; "+invalid+" invalid skipped":"")+
-   (duplicates?"; "+duplicates+" duplicate id(s) skipped":"")+
+   (duplicates?"; "+duplicates+" duplicate id(s) regenerated — all bookings kept":"")+
    ". Tap Import again to apply.";
   pendingImport={rawText:rawText,cleaned:cleaned};
   adminConfirmKey="import";renderDash();
