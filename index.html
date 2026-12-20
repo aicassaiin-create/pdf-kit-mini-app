@@ -325,10 +325,11 @@ body.dark #sponsorSticky .sponsor{background:#211938}
 body.dark .stickyclose{background:#2B2149;border-color:var(--line);color:#CDBBFF}
 body.sticky-on{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.sticky-on .panel{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-/* Tall vertical sticky photo banner (110px photo + compact text row):
-   reserve its full height so page content is never hidden under it. */
-body.sticky-on.sticky-tall{padding-bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.sticky-on.sticky-tall .panel{padding-bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* Compact sticky photo banner (55px photo + ~26px text row, ~85px
+   total): reserve its full height so page content is never hidden
+   under it. */
+body.sticky-on.sticky-tall{padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.sticky-on.sticky-tall .panel{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* Banner is visible from first paint on mobile: slim it to one title
    line and tighten the hero top so first-screen controls (Popular
    chips) sit clear above it instead of underneath. */
@@ -337,7 +338,7 @@ body.sticky-on.sticky-tall .panel{padding-bottom:calc(182px + max(env(safe-area-
  body.sticky-on .float-chip{display:none}
  #sponsorSticky .sponsor-slim{padding:7px 12px}
  #sponsorSticky .sponsor-slim h3{-webkit-line-clamp:1}
- /* Tall hero photo ad (80/20) + big-thumb sticky together must not
+ /* Hero photo ad (80/20) + sticky together must not
     push the Popular chips underneath the sticky on first screen:
     compact the hero text above the ad, never the ad itself. */
  body.sticky-on .hero h1{font-size:30px;margin:12px auto 8px}
@@ -440,19 +441,21 @@ body.dark .btn.danger:hover{background:#3A1D2B}
 a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;color:var(--txt)}
 .adminerr{color:var(--err);font-size:13.5px;font-weight:600;min-height:18px;margin:10px 0 0}
 /* Sponsor photo banner — Meta Ads pattern, 80% photo / 20% text:
-   the photo stands alone, clean and tall, with NO text overlapping
-   it; one compact text row sits below (sponsor · Sponsored, headline
-   + description on one line, small CTA pill right). Footer + Sticky
-   use the same vertical pattern: tall full-width photo on top,
-   compact text row below.
+   the photo stands alone, clean and full-width, with NO text
+   overlapping it; one compact text row sits below (sponsor ·
+   Sponsored, headline + description on one line, small CTA pill
+   right). Cards are ~50% shorter than before: wide 3.2/1 photo
+   (desktop cap ~165px), same 80/20 split. Footer + Sticky use the
+   same vertical pattern: full-width photo on top, compact text
+   row below.
    Per-slot choice: Below photo (default) / Photo only. */
 .sponsor-photo-below,.sponsor-photo-only,.sponsor-footer-photo{padding:0;overflow:hidden;min-width:0;max-width:100%}
 .dashside .sponsor{min-width:0;max-width:100%}
 #sponsorTool .sponsor-photo-below,#sponsorTool .sponsor-photo-only{padding:0}
-.sponsor .adphoto{display:block;width:100%;max-height:330px;object-fit:cover}
-.sponsor-side .adphoto{max-height:300px}
+.sponsor .adphoto{display:block;width:100%;max-height:165px;object-fit:cover;object-position:50% 40%}
+.sponsor-side .adphoto{max-height:150px}
 .sponsor .adcta{border-radius:999px;font-weight:700}
-.sponsor-photo-below .adphoto-text{display:flex;align-items:center;gap:10px;padding:9px 12px;text-align:left;min-width:0;max-width:100%}
+.sponsor-photo-below .adphoto-text{display:flex;align-items:center;gap:10px;padding:7px 12px;text-align:left;min-width:0;max-width:100%}
 .adtext-main{flex:1;min-width:0}
 .admeta{display:flex;gap:5px;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:11px;line-height:1.3;color:var(--mut);margin:0}
 .admeta b{color:var(--txt);font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -461,35 +464,36 @@ a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;colo
 .sponsor-photo-below .adheadline h3{display:inline;margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .sponsor-photo-below .adheadline p{display:inline;margin:0;color:var(--mut);font-size:12px}
 .sponsor-photo-below .adheadline p::before{content:" · "}
-.sponsor-photo-below .adcta{flex:none;margin-top:0;font-size:12px;padding:7px 13px;min-height:32px;white-space:nowrap}
+.sponsor-photo-below .adcta{flex:none;margin-top:0;font-size:12px;padding:6px 12px;min-height:30px;white-space:nowrap}
 .sponsor-photo-only .adphoto-link,.sponsor-photo-below .adphoto-link{display:block;line-height:0}
 .sponsor-photo-only .adonly-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-/* Sticky photo banner: vertical mini-banner, ~80% photo / 20% text.
-   Photo full card width, edge-to-edge and tall on top; one compact
-   text row below it. No text overlaps the photo. */
+/* Sticky photo banner: compact vertical mini-banner, ~80% photo /
+   20% text, ~85px total. Photo full card width, edge-to-edge on
+   top (55px); one compact text row (~26px) below it. No text
+   overlaps the photo. */
 .sponsor-sticky-photo{padding:0;overflow:hidden;min-width:0;max-width:100%}
-.sponsor-sticky-photo .adphoto{width:100%;height:110px;max-height:110px;object-fit:cover;object-position:center}
+.sponsor-sticky-photo .adphoto{width:100%;height:55px;max-height:55px;object-fit:cover;object-position:50% 40%}
 .sponsor-sticky-photo .adphoto-link{display:block;line-height:0}
-.adsticky-text{display:flex;align-items:center;gap:8px;padding:3px 10px;min-height:32px;text-align:left;min-width:0}
+.adsticky-text{display:flex;align-items:center;gap:8px;padding:2px 10px;min-height:26px;text-align:left;min-width:0}
 .adsticky-line{flex:1;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.3;color:var(--mut)}
 .adsticky-line b{color:var(--txt);font-size:11.5px}
 .adsticky-line .adsticky-head{color:var(--txt);font-size:12.5px;font-weight:700}
-.sponsor-sticky-photo .adcta{flex:none;margin-top:0;font-size:11.5px;padding:5px 10px;min-height:26px;white-space:nowrap}
-.sponsor-sticky-photo .stickyclose{flex:none;width:26px;height:26px;min-height:26px;font-size:12px;display:grid;place-items:center;padding:0}
+.sponsor-sticky-photo .adcta{flex:none;margin-top:0;font-size:11.5px;padding:3px 9px;min-height:22px;white-space:nowrap}
+.sponsor-sticky-photo .stickyclose{flex:none;width:24px;height:24px;min-height:24px;font-size:12px;display:grid;place-items:center;padding:0}
 .adsticky-text .adonly-label{flex:1;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .sponsor-slim .adthumb-link{flex:none;line-height:0;border-radius:12px}
 .sponsor-slim .admeta{display:flex}
 .sponsor .adthumb{width:56px;height:56px;flex:none;border-radius:12px;object-fit:cover;border:1px solid #DED2FF}
 .sponsor-slim h3{font-size:13px;line-height:1.3;-webkit-line-clamp:1}
 .sponsor-slim .adcta{font-size:12px;padding:7px 12px;min-height:32px}
-#sponsorSticky .stickyclose{width:30px;height:30px}
+#sponsorSticky .sponsor-slim .stickyclose{width:30px;height:30px}
 /* Footer photo banner: vertical, ~80% photo / 20% text. Photo full
-   card width, edge-to-edge, tall (2/1 so baked-in banner text is not
-   side-cropped) on top; one compact text row below it. */
+   card width, edge-to-edge, wide and short (3.2/1, cap 170px) on
+   top; one compact text row below it. */
 .sponsor-footer-photo{display:block}
 .sponsor-footer-photo .adphoto-link{display:block;line-height:0}
-.sponsor-footer-photo .adphoto{width:100%;aspect-ratio:2/1;height:auto;max-height:340px;object-fit:cover;object-position:center}
-.adfooter-text{display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:left;min-width:0}
+.sponsor-footer-photo .adphoto{width:100%;aspect-ratio:3.2/1;height:auto;max-height:170px;object-fit:cover;object-position:50% 40%}
+.adfooter-text{display:flex;align-items:center;gap:10px;padding:6px 12px;text-align:left;min-width:0}
 .adfooter-main{flex:1;min-width:0}
 .adfooter-headline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
 .adfooter-text h3{display:inline;margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em}
@@ -2812,8 +2816,12 @@ function sponsorCardHTML(slotId,variant,creative,preview){
  const c=creative||creativeFor(slot);
  const img=validImageSrc(c.image);
  const dims=SLOT_DIMS[slot.id]||[1200,675];
- /* 80% photo / 20% text: tall aspect per slot, compact row below. */
- const aspect={"home-hero":"16/8","dashboard-sidebar":"16/11"}[slot.id]||"16/9";
+ /* 80% photo / 20% text, ~50% shorter cards: wide 3.2/1 photo
+    (CSS caps height ~165px on desktop), compact row below. Upload
+    crops (SLOT_DIMS) stay 2/1-friendly; object-position keeps the
+    main subject visible in the shorter frame. Manager previews use
+    this same markup, so they match the live sizes. */
+ const aspect="3.2/1";
  const ctaHref=preview?"#":c.url;
  const cta='<a class="adcta" href="'+esc(ctaHref)+'"'+
   (preview?' tabindex="-1" aria-hidden="true"'
@@ -2834,7 +2842,7 @@ function sponsorCardHTML(slotId,variant,creative,preview){
   '<img class="'+(imgClass||"adphoto")+'" src="'+esc(img)+'" alt="'+esc(c.sponsor||c.title||"Sponsor")+'"'+
   (extraStyle?' style="'+extraStyle+'"':"")+"></a>";
  if(variant==="slim"&&img&&slot.id==="footer-banner"){
-  /* Footer, vertical 80/20: tall full-width photo (2/1) on top,
+  /* Footer, vertical 80/20: wide full-width photo (3.2/1) on top,
      compact text row below — no side-by-side columns. */
   if(textStyle==="photo")return '<div class="sponsor sponsor-footer-photo sponsor-photo-only"'+slotAttr+">"+
    photoLink()+
@@ -2846,7 +2854,7 @@ function sponsorCardHTML(slotId,variant,creative,preview){
    cta+"</div></div>";
  }
  if(variant==="slim"&&img&&slot.id==="sticky-bottom"){
-  /* Sticky, vertical 80/20 mini-banner: tall full-width photo on
+  /* Sticky, vertical 80/20 mini-banner: full-width photo on
      top, one compact text row below with CTA + close. */
   if(textStyle==="photo")return '<div class="sponsor sponsor-sticky-photo sponsor-photo-only"'+slotAttr+">"+
    photoLink()+
@@ -3004,10 +3012,10 @@ const AD_PLANS=[
  {slot:"tool-workspace",name:"Tool Workspace Banner",day:2.5,week:12,month:39,size:"Top of every tool screen, above the upload area",points:["Seen the moment any tool is selected","Across all 105 tools","Daily impression & click report"]},
  {slot:"processing",name:"Processing Sponsor Card",day:2,week:10,month:29,size:"Under the progress bar while a file is processing",points:["High-attention waiting moment","Across all 105 tools","Daily impression & click report"]},
  {slot:"post-download",name:"Post-Download Card",day:2,week:10,month:29,size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Daily impression & click report"]},
- {slot:"sticky-bottom",name:"Sticky Bottom Banner",day:1.5,week:7,month:19,size:"Tall photo banner fixed at the bottom of home + tool screens",points:["Always in view, dismissible by the visitor","Mobile + Telegram Mini App","Daily impression & click report"]},
+ {slot:"sticky-bottom",name:"Sticky Bottom Banner",day:1.5,week:7,month:19,size:"Compact photo banner fixed at the bottom of home + tool screens",points:["Always in view, dismissible by the visitor","Mobile + Telegram Mini App","Daily impression & click report"]},
  {slot:"section-divider",name:"Section Divider Banner",day:1.25,week:6,month:15,size:"Between Featured Tools and All Tools on the home page",points:["Seen by everyone browsing tools","Wide banner format","Daily impression & click report"]},
  {slot:"dashboard-sidebar",name:"Dashboard Sidebar Card",day:1,week:5,month:12,size:"In the dashboard sidebar, under the navigation",points:["Reaches returning power users","Clearly labelled Sponsored","Daily impression & click report"]},
- {slot:"footer-banner",name:"Footer Banner",day:0.75,week:3.5,month:9,size:"Tall photo banner above the footer links on every page",points:["Most affordable daily slot","Site-wide visibility","Daily impression & click report"]}
+ {slot:"footer-banner",name:"Footer Banner",day:0.75,week:3.5,month:9,size:"Wide photo banner above the footer links on every page",points:["Most affordable daily slot","Site-wide visibility","Daily impression & click report"]}
 ];
 const usd=n=>"$"+(Number.isInteger(+n||0)?String(+n||0):(+n||0).toFixed(2)); /* all pricing USD */
 function planBySlot(id){return AD_PLANS.find(p=>p.slot===id)||AD_PLANS[0]}
