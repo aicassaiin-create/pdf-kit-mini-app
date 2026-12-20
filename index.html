@@ -138,6 +138,7 @@ input[type=color].in{height:49px;padding:5px}
 .drop span{color:var(--mut);font-size:13.5px}
 .drop .fname{color:var(--ok);font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:9px;word-break:break-all}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btnrow .btn{max-width:100%;white-space:normal;text-align:center}
 .btn{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 20px;font-weight:600;font-size:15px}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--purple);border-color:var(--purple);color:#fff;flex:1;min-width:180px;box-shadow:0 10px 24px rgba(112,71,235,.3)}
@@ -407,6 +408,12 @@ body.dark .adminslot,body.dark .adminbooking{background:#211938}
 .adminbadge.live{background:#E5F6EE;color:#0E7A4C}
 .adminbadge.upcoming{background:#FFF3D6;color:#8A6100}
 .adminbadge.expired{background:#F3F3F7;color:var(--mut)}
+.adminbadge.pending{background:#FFF3D6;color:#8A6100}
+.adminbadge.approved{background:#E5F6EE;color:#0E7A4C}
+.adminbadge.rejected{background:#FDECEC;color:#B42318}
+body.dark .adminbadge.pending{background:#3A2E12;color:#F2C94C}
+body.dark .adminbadge.approved{background:#123528;color:#5FD69E}
+body.dark .adminbadge.rejected{background:#3A1D2B;color:#FF9AA5}
 body.dark .adminbadge.live{background:#123528;color:#5FD69E}
 body.dark .adminbadge.upcoming{background:#3A2E12;color:#F2C94C}
 body.dark .adminbadge.expired{background:#2B2149}
@@ -501,7 +508,7 @@ body.dark .secrow .ok{color:#5FD69E}
   <span class="float-chip" style="left:4%;top:64px" aria-hidden="true">⧉</span>
   <span class="float-chip" style="right:5%;top:52px" aria-hidden="true">✂</span>
   <span class="float-chip" style="left:9%;bottom:88px" aria-hidden="true">▦</span>
-  <span class="float-chip" style="right:10%;bottom:104px" aria-hidden="true">₹</span>
+  <span class="float-chip" style="right:10%;bottom:104px" aria-hidden="true">$</span>
   <span class="pill"><i></i><span id="pillText">105 tools · 100% on-device</span></span>
   <h1>Everything You Need to Work With <em>PDF Files</em></h1>
   <p>Powerful online tools to convert, edit, compress and manage your documents effortlessly — plus image, video, audio, text and QR tools in the same app.</p>
@@ -528,22 +535,25 @@ body.dark .secrow .ok{color:#5FD69E}
  <div id="dashWrap" style="display:none"></div>
 
  <section class="monetize" id="advertise" aria-labelledby="advertiseH">
-  <span class="pill"><i></i>Daily sponsor slots open — from ₹29/day</span>
+  <span class="pill"><i></i>Daily sponsor slots open — from $0.75/day</span>
   <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit — by the day</h2>
-  <p class="lead"><b>Sponsor by the day — start tomorrow.</b> Reach people while they merge PDFs, make UPI QR codes, compress photos and edit documents: high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. No long contract — book 1 day to test, a week to grow, or a month for the best rate. <b>Founding sponsors get their first 3 days free.</b></p>
+  <p class="lead"><b>Sponsor by the day — all prices in US dollars ($).</b> Reach people while they merge PDFs, make QR codes, compress photos and edit documents: high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. No long contract — 1 day to test, a week to grow, or a month for the best rate. <b>Founding sponsors get their first 3 days free.</b></p>
+  <div class="checkcard"><h3>How to book — message me directly</h3>
+  <p style="margin:0 0 8px;color:var(--mut);line-height:1.7;font-size:14.5px"><b style="color:var(--txt)">There is no online booking and no auto-approval.</b> Message me on Telegram at <a href="https://t.me/siddharth_benagi" target="_blank" rel="noopener"><b>@siddharth_benagi</b></a> with: <b style="color:var(--txt)">slot name, your business name, days, and your website link</b> (the page your ad button should redirect visitors to).</p>
+  <p style="margin:0;color:var(--mut);line-height:1.7;font-size:14.5px"><b style="color:var(--txt)">No slot goes live automatically — every sponsor is approved by the owner first.</b> Once I approve you on Telegram, your card runs on the agreed dates and every tap redirects to your website.</p></div>
   <div class="pricegrid" id="priceGrid"></div>
   <h3 style="margin:30px 0 4px;font-size:20px">How it works</h3>
   <div class="steps">
    <div class="step"><b>1</b><strong>Pick a slot &amp; days</strong><span>8 placements: home banner, tool workspace, processing, post-download, sticky bottom, section divider, dashboard sidebar or footer — for 1 day, a week, or a month. Founding sponsors: first 3 days free.</span></div>
-   <div class="step"><b>2</b><strong>Pay via UPI</strong><span>Your total is calculated for you. We confirm your dates on Telegram, then you pay by UPI and send the screenshot.</span></div>
-   <div class="step"><b>3</b><strong>Send creative + redirect link</strong><span>Title, one-line text, button label and your website link — the button redirects visitors straight to your site.</span></div>
-   <div class="step"><b>4</b><strong>Live on your start date</strong><span>Your card runs for exactly the days you booked, with a daily impression &amp; click report while it runs.</span></div>
+   <div class="step"><b>2</b><strong>Message me on Telegram</strong><span>Send slot name, business name, days and your website link to <a href="https://t.me/siddharth_benagi" target="_blank" rel="noopener">@siddharth_benagi</a> — that is the only way to book.</span></div>
+   <div class="step"><b>3</b><strong>Owner approves first</strong><span>No slot goes live automatically. I review every sponsor personally and confirm your dates and payment on Telegram before anything runs.</span></div>
+   <div class="step"><b>4</b><strong>Live + redirect to your site</strong><span>After approval your card runs for the agreed days; every tap redirects to your website, with a daily impression &amp; click report.</span></div>
   </div>
   <div class="btnrow">
-   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Book a slot — from ₹29/day</button>
+   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">✈️ Message me on Telegram to book</button>
    <button class="btn" id="advertiseCopy" type="button">Copy enquiry template</button>
   </div>
-  <p class="lead" style="font-size:13px;margin-top:14px"><b>Owner note:</b> to book a sponsor, add one entry to <code>SPONSOR_CONFIG.bookings</code> at the top of the script with the slot, <code>startDate</code>/<code>endDate</code> and the sponsor’s creative + website redirect link, then redeploy. The card shows only on those dates; expired or unsold days automatically fall back to house ads, and you can queue the next sponsor behind the current one. The same slots render identically on the web and inside the Telegram Mini App.</p>
+  <p class="lead" style="font-size:13px;margin-top:14px">Unsold or expired days show ToolKit house cards. The same 8 slots render on the web and inside the Telegram Mini App, and every sponsor button redirects to the sponsor’s own website.</p>
   <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: ToolKit is growing, so daily pricing is deliberately low. You get a daily per-slot impression, click and CTR report while your card runs — no inflated audience claims.</p>
  </section>
 
@@ -649,64 +659,53 @@ body.dark .secrow .ok{color:#5FD69E}
 /* =====================================================================
    SPONSOR_CONFIG — OWNER SETTINGS (edit these values, then redeploy)
    ---------------------------------------------------------------------
-   CONTACT_TELEGRAM : your Telegram username without @ (e.g. "siddarth")
-                      Empty = Advertise buttons show setup instructions.
+   CONTACT_TELEGRAM : owner Telegram username. ALL booking happens by
+                      messaging the owner directly — there is no online
+                      booking, checkout or auto-approval on this page.
    BOT_USERNAME     : Telegram bot username without @, for Stars/Pro.
-                      Empty = Pro shows the waitlist state.
-   ADSGRAM_BLOCK_ID : AdsGram interstitial block id (Telegram Mini App).
-                      Empty = house ads only. The AdsGram SDK is intentionally NOT loaded:
-                      it is unpinned remote code, so it stays disabled until a
-                      pinned, integrity-checked build is added in a future edit.
-   ADSGRAM_REWARD_BLOCK_ID : AdsGram reward block id for "Pro for 24h".
-                      Falls back to ADSGRAM_BLOCK_ID if left empty.
-   DAILY SPONSOR SYSTEM — how booking works:
-   Add one entry per paid booking to `bookings` below with the slot id
-   ("home-hero" | "tool-workspace" | "processing" | "post-download" |
-   "sticky-bottom" | "section-divider" | "dashboard-sidebar" |
-   "footer-banner"), startDate/endDate
-   (YYYY-MM-DD, inclusive) and the sponsor's title/text/cta/url.
-   `url` is the sponsor's website REDIRECT LINK: tapping the button
-   sends the visitor straight there (Telegram openLink in the Mini
-   App, new tab on the web). A slot shows the booking whose date
-   range includes today (visitor's local date); expired bookings and
-   unsold days automatically fall back to the rotating houseAds, so
-   you can QUEUE several sponsors per slot with non-overlapping date
-   ranges and they take over day by day. Upcoming bookings show as
-   "starts <date>" in Dashboard -> Sponsor Stats. A slot can also be
-   type:"direct" with its own startDate/endDate. enabled:false hides
-   a slot. Ads are always labelled Sponsored and never block a tool.
+   ADSGRAM_*        : disabled until a pinned SDK build exists.
+   DAILY SPONSOR SYSTEM — owner approval only:
+   Every booking carries status "pending" | "approved" | "rejected"
+   (new bookings default to "pending"). ONLY approved bookings whose
+   date range includes today render in a slot; pending/rejected never
+   show publicly, and an approved booking must have a redirect `url`
+   (https://…) — taps send visitors straight to the sponsor's website
+   (Telegram openLink/openTelegramLink in the Mini App, new tab on web).
+   Unsold/expired days fall back to the rotating houseAds, which all
+   redirect to the owner's Telegram. Prices are USD ($). Manage and
+   approve/reject bookings in Dashboard -> Owner Admin.
    Static-page limit: counters + Pro status live in this device's
-   localStorage. They are useful owner stats / UX state, not a billing
-   ledger or server-verified entitlement — verify payments in Telegram/UPI.
+   localStorage — owner stats / UX state, not a billing ledger.
    ===================================================================== */
 const SPONSOR_CONFIG={
- CONTACT_TELEGRAM:"",
+ CONTACT_TELEGRAM:"siddharth_benagi",
+ CONTACT_URL:"https://t.me/siddharth_benagi",
  BOT_USERNAME:"",
  ADSGRAM_BLOCK_ID:"",
  ADSGRAM_REWARD_BLOCK_ID:"",
  SHARE_URL:"https://aicassaiin-create.github.io/pdf-kit-mini-app/",
  houseAds:[
-  {title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits for your listings.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
-  {title:"Excel Dashboards & Financial Sheets — from $25",text:"Clean dashboards, trackers and financial models built for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
-  {title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
-  {title:"Advertise your business here →",text:"Sponsor by the day from ₹29/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+  {title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers your customers, scores leads and books visits — message us to see it live.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
+  {title:"Advertise your business here",text:"Sponsor by the day from $0.75/day — founding sponsors get their first 3 days free. Message the owner to book.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
+  {title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools with no sponsor cards. Message us on Telegram to go Pro.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"}
  ],
  bookings:[
   /* Example booking — copy this shape, remove the comment marks, edit, redeploy:
-  {slot:"home-hero",sponsor:"Sharma Electronics",startDate:"2026-12-21",endDate:"2026-12-27",
-   title:"Sharma Electronics — Festive Sale",text:"TVs, fridges and washing machines at wholesale prices in Hubballi.",
+  {slot:"home-hero",sponsor:"Sharma Electronics",status:"approved",startDate:"2026-12-21",endDate:"2026-12-27",
+   title:"Sharma Electronics — Festive Sale",text:"TVs, fridges and washing machines at wholesale prices.",
    cta:"Visit our website →",url:"https://example.com",imageEmoji:"🛍️"},
+  (status must be "approved" to render; pending/rejected stay hidden)
   */
  ],
  slots:[
-  {id:"home-hero",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
-  {id:"tool-workspace",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards, trackers and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
-  {id:"processing",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
-  {id:"post-download",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards, trackers and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
-  {id:"sticky-bottom",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"AI that answers buyers and books site visits.",cta:"See it →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
-  {id:"section-divider",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
-  {id:"dashboard-sidebar",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
-  {id:"footer-banner",enabled:true,type:"house",title:"Advertise your business here →",text:"Sponsor by the day from ₹29/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+  {id:"home-hero",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
+  {id:"tool-workspace",enabled:true,type:"house",title:"Advertise your business here",text:"Sponsor by the day from $0.75/day — first 3 days free for founding sponsors.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
+  {id:"processing",enabled:true,type:"house",title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"post-download",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
+  {id:"sticky-bottom",enabled:true,type:"house",title:"Advertise your business here",text:"Sponsor by the day from $0.75/day.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
+  {id:"section-divider",enabled:true,type:"house",title:"ToolKit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"dashboard-sidebar",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent for your business — message us.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
+  {id:"footer-banner",enabled:true,type:"house",title:"Advertise your business here",text:"Sponsor by the day from $0.75/day — founding sponsors: first 3 days free.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"}
  ]
 };
 
@@ -2606,15 +2605,17 @@ function bookingState(b){const t=todayKey();
 function bookingsFor(slotId){return effectiveBookings()
  .filter(b=>b.slot===slotId&&b.enabled!==false)
  .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")))}
-function liveBooking(slotId){return bookingsFor(slotId).find(b=>bookingState(b)==="live")}
-function nextBooking(slotId){return bookingsFor(slotId).find(b=>bookingState(b)==="upcoming")}
+/* Owner approval only: pending/rejected bookings NEVER render publicly. */
+const isApproved=b=>String((b&&b.status)||"pending").toLowerCase()==="approved"&&/^https?:\/\//i.test(String((b&&b.url)||""));
+function liveBooking(slotId){return bookingsFor(slotId).find(b=>isApproved(b)&&bookingState(b)==="live")}
+function nextBooking(slotId){return bookingsFor(slotId).find(b=>isApproved(b)&&bookingState(b)==="upcoming")}
 function slotStatus(slot){
  const live=liveBooking(slot.id);
  if(live)return{state:"live",label:"● Live today: "+(live.sponsor||live.title||"Sponsor")+(live.endDate?" · ends "+fmtDayShort(live.endDate):"")};
  if(slot.type==="direct"&&bookingState(slot)==="live")
   return{state:"live",label:"● Live today: "+(slot.sponsor||slot.title)+(slot.endDate?" · ends "+fmtDayShort(slot.endDate):"")};
  const next=nextBooking(slot.id);
- if(next)return{state:"upcoming",label:"House ad today · "+(next.sponsor||next.title||"Sponsor")+" starts "+fmtDayShort(next.startDate)};
+ if(next)return{state:"upcoming",label:"House ad today · approved sponsor starts "+fmtDayShort(next.startDate)};
  return{state:"house",label:"House ad · slot open today"};
 }
 function creativeFor(slot){
@@ -2680,11 +2681,13 @@ function bindSponsors(root){
     view="home";render();
     setTimeout(()=>$("#advertise").scrollIntoView({behavior:"smooth"}),60);
    }else if(/^https?:\/\//i.test(href)){
-    /* Sponsor redirect link: send the visitor to the sponsor's website.
-       Telegram openLink inside the Mini App, new tab on the web. The real
-       href stays on the anchor for long-press / open-in-new-tab. */
+    /* Redirect: every sponsor/house tap goes to its chosen URL — the
+       sponsor's website, or the owner's Telegram for house cards.
+       openTelegramLink for t.me, openLink for other sites inside the
+       Mini App, new tab on the web. Real href stays for long-press. */
     e.preventDefault();
-    if(TG&&TG.openLink)TG.openLink(href);
+    if(TG&&/^https:\/\/t\.me\//i.test(href)&&TG.openTelegramLink)TG.openTelegramLink(href);
+    else if(TG&&TG.openLink)TG.openLink(href);
     else window.open(href,"_blank","noopener");
    }
   });
@@ -2754,16 +2757,16 @@ function refreshMonetization(){
 
 /* ---------- Advertise page (daily-based sponsor system) ---------- */
 const AD_PLANS=[
- {slot:"home-hero",name:"Home Hero Banner",day:99,week:599,month:1999,size:"Under the search bar · first thing every visitor sees",points:["Flagship, highest-visibility placement","Button redirects straight to your website","Daily impression & click report"]},
- {slot:"tool-workspace",name:"Tool Workspace Banner",day:79,week:479,month:1599,size:"Top of every tool screen, above the upload area",points:["Seen the moment any tool is selected","Across all 105 tools","Daily impression & click report"]},
- {slot:"processing",name:"Processing Sponsor Card",day:69,week:399,month:1299,size:"Under the progress bar while a file is processing",points:["High-attention waiting moment","Across all 105 tools","Daily impression & click report"]},
- {slot:"post-download",name:"Post-Download Card",day:69,week:399,month:1299,size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Daily impression & click report"]},
- {slot:"sticky-bottom",name:"Sticky Bottom Banner",day:59,week:349,month:1149,size:"Slim bar fixed at the bottom of home + tool screens",points:["Always in view, dismissible by the visitor","Mobile + Telegram Mini App","Daily impression & click report"]},
- {slot:"section-divider",name:"Section Divider Banner",day:49,week:299,month:999,size:"Between Featured Tools and All Tools on the home page",points:["Seen by everyone browsing tools","Wide banner format","Daily impression & click report"]},
- {slot:"dashboard-sidebar",name:"Dashboard Sidebar Card",day:39,week:229,month:749,size:"In the dashboard sidebar, under the navigation",points:["Reaches returning power users","Clearly labelled Sponsored","Daily impression & click report"]},
- {slot:"footer-banner",name:"Footer Banner",day:29,week:169,month:549,size:"Slim banner above the footer links on every page",points:["Most affordable daily slot","Site-wide visibility","Daily impression & click report"]}
+ {slot:"home-hero",name:"Home Hero Banner",day:3,week:15,month:49,size:"Under the search bar · first thing every visitor sees",points:["Flagship, highest-visibility placement","Button redirects straight to your website","Daily impression & click report"]},
+ {slot:"tool-workspace",name:"Tool Workspace Banner",day:2.5,week:12,month:39,size:"Top of every tool screen, above the upload area",points:["Seen the moment any tool is selected","Across all 105 tools","Daily impression & click report"]},
+ {slot:"processing",name:"Processing Sponsor Card",day:2,week:10,month:29,size:"Under the progress bar while a file is processing",points:["High-attention waiting moment","Across all 105 tools","Daily impression & click report"]},
+ {slot:"post-download",name:"Post-Download Card",day:2,week:10,month:29,size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Daily impression & click report"]},
+ {slot:"sticky-bottom",name:"Sticky Bottom Banner",day:1.5,week:7,month:19,size:"Slim bar fixed at the bottom of home + tool screens",points:["Always in view, dismissible by the visitor","Mobile + Telegram Mini App","Daily impression & click report"]},
+ {slot:"section-divider",name:"Section Divider Banner",day:1.25,week:6,month:15,size:"Between Featured Tools and All Tools on the home page",points:["Seen by everyone browsing tools","Wide banner format","Daily impression & click report"]},
+ {slot:"dashboard-sidebar",name:"Dashboard Sidebar Card",day:1,week:5,month:12,size:"In the dashboard sidebar, under the navigation",points:["Reaches returning power users","Clearly labelled Sponsored","Daily impression & click report"]},
+ {slot:"footer-banner",name:"Footer Banner",day:0.75,week:3.5,month:9,size:"Slim banner above the footer links on every page",points:["Most affordable daily slot","Site-wide visibility","Daily impression & click report"]}
 ];
-const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const usd=n=>"$"+(Number.isInteger(+n||0)?String(+n||0):(+n||0).toFixed(2)); /* all pricing USD */
 function planBySlot(id){return AD_PLANS.find(p=>p.slot===id)||AD_PLANS[0]}
 /* Cheapest mix of month/week/day rates covering `days` days. */
 function priceFor(plan,days){
@@ -2780,23 +2783,16 @@ function priceFor(plan,days){
  if(best.d)parts.push(best.d+(best.d>1?" days":" day"));
  return{total:best.total,label:parts.join(" + ")};
 }
-function bookingCalc(slotId,days,startKey,trial){
- const plan=planBySlot(slotId);
- days=Math.min(365,Math.max(1,Math.round(days)||1));
- const payDays=trial?Math.max(0,days-3):days;   /* founding sponsor: first 3 days free */
- const price=priceFor(plan,payDays);
- const start=startKey||tomorrowKey();
- return{plan,days,payDays,startKey:start,endKey:addDaysKey(start,days-1),
-  trial:!!trial,total:price.total,label:price.label};
-}
-function enquiryText(b){
- if(!b||typeof b==="string")b=bookingCalc("home-hero",7,tomorrowKey(),true);
- return "Hi! I want to advertise on ToolKit (daily sponsor).\n"+
-  "Slot: "+b.plan.name+" ("+inr(b.plan.day)+"/day)\n"+
-  "Days: "+b.days+" · Start: "+fmtDay(b.startKey)+" → End: "+fmtDay(b.endKey)+"\n"+
-  "Total: "+inr(b.total)+" ("+b.label+")"+(b.trial?" · founding sponsor, first 3 days free":"")+"\n"+
-  "Business: \nWebsite / redirect link: \nAd title: \nOne-line text: \nButton label: \n"+
-  "Please confirm availability and UPI payment details. I will pay by UPI and send the screenshot.";
+/* NO booking system: booking = message the owner directly on Telegram.
+   Nothing goes live until the owner approves it personally. */
+function enquiryTemplate(slotId){
+ const plan=planBySlot(slotId||"home-hero");
+ return "Hi Siddarth! I want to advertise on ToolKit.\n"+
+  "Slot: "+plan.name+" ("+usd(plan.day)+"/day · "+usd(plan.week)+"/week · "+usd(plan.month)+"/month)\n"+
+  "Business name: \nDays: \nStart date: \n"+
+  "Website / redirect link: \nAd title: \nOne-line text: \nButton label: \n"+
+  "Founding sponsor (first 3 days free): yes/no\n"+
+  "I understand no slot goes live until you approve it.";
 }
 async function copyText(text,okMsg){
  try{await navigator.clipboard.writeText(text);toast(okMsg||"Copied ✓")}
@@ -2806,51 +2802,15 @@ async function copyText(text,okMsg){
   ta.remove();
  }
 }
-/* Booking sheet: pick slot + days, total auto-calculates, UPI steps, enquiry. */
-function openBooking(slotId){
- let days=7,trial=true;
- const plan0=planBySlot(slotId);
- openInfo("Book a sponsor slot","Daily pricing · start tomorrow · founding sponsors: first 3 days free",
-  '<label class="f">Slot<select class="in" id="bkSlot">'+AD_PLANS.map(p=>
-   '<option value="'+p.slot+'"'+(p.slot===plan0.slot?" selected":"")+">"+esc(p.name)+" — "+inr(p.day)+"/day · "+inr(p.week)+"/week · "+inr(p.month)+"/month</option>").join("")+"</select></label>"+
-  '<label class="f">How many days?</label><div class="daypick" id="bkPick">'+[1,3,7,30].map(d=>
-   '<button type="button" data-days="'+d+'"'+(d===7?' class="on"':"")+">"+d+(d===1?" day":d===7?" days · 1 week":d===30?" days · 1 month":" days")+"</button>").join("")+"</div>"+
-  '<label class="f">Custom days<input class="in" id="bkDays" type="number" min="1" max="365" value="7" inputmode="numeric"></label>'+
-  '<label class="f">Start date<input class="in" id="bkStart" type="date" value="'+tomorrowKey()+'" min="'+todayKey()+'"></label>'+
-  '<div class="daypick"><button type="button" id="bkTrial" class="on" aria-pressed="true">★ Founding sponsor — first 3 days free</button></div>'+
-  '<div class="booktotal" id="bkTotal" aria-live="polite"></div>'+
-  "<p><b>How booking works:</b> 1) Copy the enquiry below and send it to us on Telegram. "+
-  "2) We confirm your dates are free and share the UPI ID. "+
-  "3) Pay the total by UPI and send the screenshot with your title, text, button label and website redirect link. "+
-  "4) Your card goes live on your start date, runs for exactly the days you booked, and you get a daily impression/click report.</p>"+
-  (SPONSOR_CONFIG.CONTACT_TELEGRAM?"":'<p style="font-size:13px"><b>Owner setup:</b> set <code>CONTACT_TELEGRAM</code> in <code>SPONSOR_CONFIG</code> so the Telegram button opens your chat directly.</p>')+
-  '<div class="btnrow"><button class="btn primary" id="bkCopy" type="button">Copy booking enquiry</button>'+
-  '<button class="btn" id="bkTg" type="button">Message on Telegram</button></div>');
- const calc=()=>bookingCalc($("#bkSlot").value,days,$("#bkStart").value||tomorrowKey(),trial);
- const update=()=>{
-  const b=calc();
-  $$("#bkPick button").forEach(x=>x.classList.toggle("on",+x.dataset.days===days));
-  $("#bkTotal").innerHTML="<b>"+inr(b.total)+"</b> for "+b.days+(b.days===1?" day":" days")+" · "+esc(b.plan.name)+
-   "<span>"+fmtDay(b.startKey)+" → "+fmtDay(b.endKey)+" · "+esc(b.label)+
-   (b.trial?" · first 3 days free, pay for "+b.payDays+(b.payDays===1?" day":" days"):"")+
-   " · pay by UPI after we confirm your dates</span>";
- };
- $$("#bkPick button").forEach(x=>x.onclick=()=>{days=+x.dataset.days;$("#bkDays").value=days;update()});
- $("#bkDays").oninput=e=>{days=Math.min(365,Math.max(1,+e.target.value||1));update()};
- $("#bkSlot").onchange=update;$("#bkStart").onchange=update;
- $("#bkTrial").onclick=e=>{trial=!trial;e.currentTarget.classList.toggle("on",trial);
-  e.currentTarget.setAttribute("aria-pressed",String(trial));update()};
- $("#bkCopy").onclick=()=>copyText(enquiryText(calc()),"Booking enquiry copied — paste it in Telegram ✓");
- $("#bkTg").onclick=()=>{
-  copyText(enquiryText(calc()),"Enquiry copied ✓");
-  const user=(SPONSOR_CONFIG.CONTACT_TELEGRAM||"").replace(/^@/,"").trim();
-  if(user){const url="https://t.me/"+encodeURIComponent(user);
-   if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener")}
-  else toast("Enquiry copied — owner Telegram not set yet");
- };
- update();
+function openOwnerTelegram(){
+ const url=SPONSOR_CONFIG.CONTACT_URL||"https://t.me/siddharth_benagi";
+ if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);
+ else window.open(url,"_blank","noopener");
 }
-function contactAdvertise(slotId){openBooking(slotId)}
+function contactAdvertise(slotId){
+ openOwnerTelegram();
+ copyText(enquiryTemplate(slotId),"Enquiry copied — paste it in the Telegram chat ✓");
+}
 function slotPreview(slot){
  const wrap=inner=>'<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div>'+inner+"</div>";
  const ad=(t,h)=>'<div class="pvcell ad" style="height:'+(h||52)+'px">Sponsored · '+t+"</div>";
@@ -2869,14 +2829,14 @@ function renderAdvertise(){
   const st=slotStatus(slotById(pl.slot)||{id:pl.slot});
   return '<div class="pricecard'+(i===0?" featured":"")+'"><span class="tag">'+(i===0?"Most visible":"Sponsored slot")+"</span>"+
   "<h3>"+esc(pl.name)+"</h3>"+
-  '<div class="price">'+inr(pl.day)+' <small>/ day</small></div>'+
-  '<p class="per">'+inr(pl.week)+" / week · "+inr(pl.month)+" / month · founding: first 3 days free</p>"+
+  '<div class="price">'+usd(pl.day)+' <small>/ day</small></div>'+
+  '<p class="per">'+usd(pl.week)+" / week · "+usd(pl.month)+" / month · founding: first 3 days free</p>"+
   "<p>"+esc(pl.size)+"</p>"+slotPreview(pl.slot)+
   '<p style="font-size:12.5px;margin:10px 0 0">'+esc(st.label)+"</p>"+
   "<ul>"+pl.points.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"+
-  '<button class="btn primary" type="button" data-book-slot="'+pl.slot+'" style="width:100%">Book by the day →</button></div>';
+  '<button class="btn primary" type="button" data-book-slot="'+pl.slot+'" style="width:100%">✈️ Message owner to book →</button></div>';
  }).join("");
- $$("[data-book-slot]").forEach(b=>b.onclick=()=>openBooking(b.dataset.bookSlot));
+ $$("[data-book-slot]").forEach(b=>b.onclick=()=>contactAdvertise(b.dataset.bookSlot));
 }
 
 /* ---------- AdsGram (disabled until a pinned SDK build exists) ----------
@@ -2982,19 +2942,21 @@ function sponsorStatsHTML(){
   .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")));
  const queueHTML=queue.length?queue.map(b=>{
    const state=bookingState(b);
-   const badge=state==="live"?"● Live now":state==="upcoming"?"Starts "+fmtDayShort(b.startDate):"Expired "+fmtDayShort(b.endDate);
+   const st2=String(b.status||"pending").toLowerCase();
+   const badge=st2!=="approved"?(st2==="rejected"?"✕ Rejected — hidden":"◷ Pending approval — hidden")
+    :state==="live"?"● Approved · live now":state==="upcoming"?"Approved · starts "+fmtDayShort(b.startDate):"Expired "+fmtDayShort(b.endDate);
    return "<div class='docrow'><div><b>"+esc(b.sponsor||b.title||"Sponsor")+"</b> · "+esc(planBySlot(b.slot).name)+
     "<br><span>"+fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+"</span></div><span>"+esc(badge)+"</span></div>";
   }).join("")
-  :"<p class='sub'>No paid bookings yet — house ads are filling every slot. When a sponsor pays, add them in <b>Owner Admin</b> (dashboard sidebar) with their dates; they go live on their start date automatically.</p>";
+  :"<p class='sub'>No bookings yet — house cards fill every slot. Sponsors message you on Telegram; add them in <b>Owner Admin</b> as Pending, then approve — only approved bookings ever go live.</p>";
  const cfg=(label,ok)=>"<div class='docrow'><div><b>"+label+"</b></div><span>"+(ok?"✓ Set":"Not set — house ads / waitlist mode")+"</span></div>";
  return "<h2>Sponsor Stats — Daily</h2>"+
   "<p class='sub'>Owner view · "+fmtDay(todayKey())+". Counters are stored per day on this device.</p>"+
   '<div class="checkcard"><h3>📋 Daily owner checklist</h3><ol>'+
-  "<li><b>Check enquiries</b> — new sponsor messages on Telegram.</li>"+
-  "<li><b>Confirm UPI</b> — verify payment screenshot against the booking total.</li>"+
-  "<li><b>Add the sponsor entry with dates</b> — one <code>bookings</code> entry (slot, start/end, creative, redirect link), then redeploy.</li>"+
-  "<li><b>Send each sponsor their daily report</b> — copy it below and paste into WhatsApp/Telegram.</li>"+
+  "<li><b>Check Telegram</b> — new sponsor messages at @siddharth_benagi (slot, business, days, website link).</li>"+
+  "<li><b>Approve personally</b> — nothing goes live automatically. Add the booking in Owner Admin, check the redirect link, then tap Approve.</li>"+
+  "<li><b>Confirm payment</b> on Telegram before approving; prices are USD ($), founding sponsors first 3 days free.</li>"+
+  "<li><b>Send each sponsor their daily report</b> — copy it below and paste into Telegram.</li>"+
   "</ol></div>"+
   '<div class="statgrid"><div class="stat"><b>'+today.i+'</b><span>Impressions today</span></div>'+
   '<div class="stat"><b>'+today.c+'</b><span>Clicks today</span></div>'+
@@ -3015,7 +2977,7 @@ function sponsorStatsHTML(){
   dayRows+"</tbody></table>"+
   "<h3 style='margin-top:28px'>Booking queue</h3>"+queueHTML+
   "<h3 style='margin-top:28px'>Monetization setup</h3>"+
-  cfg("CONTACT_TELEGRAM (Advertise bookings)",!!SPONSOR_CONFIG.CONTACT_TELEGRAM)+
+  cfg("Owner Telegram @siddharth_benagi (all bookings)",!!SPONSOR_CONFIG.CONTACT_TELEGRAM)+
   cfg("BOT_USERNAME (Stars / Pro)",!!SPONSOR_CONFIG.BOT_USERNAME)+
   cfg("ADSGRAM_BLOCK_ID (Telegram ads)",!!SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)+
   "<p class='sub' style='margin-top:14px'><b>Honest note:</b> this is a static site with no server analytics, so daily stats are per-device — this report reflects this device/browser only. Until a backend exists, combine screenshots/reports from your devices before quoting numbers to a sponsor. Edit <code>SPONSOR_CONFIG</code> at the top of the script in index.html, then redeploy.</p>";
@@ -3371,10 +3333,16 @@ function cleanBooking(raw){
  const start=isDate(raw.startDate)?raw.startDate:todayKey();
  let end=isDate(raw.endDate)?raw.endDate:addDaysKey(start,Math.max(1,Math.min(365,+raw.days||7))-1);
  if(end<start)end=start;
+ const url=String(raw.url||"").trim();
+ /* Approval status: new bookings default Pending. Approved requires a
+    redirect URL — without one it is held at Pending, never shown. */
+ let status=String(raw.status||"pending").toLowerCase();
+ if(status!=="approved"&&status!=="rejected")status="pending";
+ if(status==="approved"&&!/^https?:\/\/\S+$/i.test(url))status="pending";
  return{id:raw.id?String(raw.id):"bk_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
   slot:slot,sponsor:String(raw.sponsor||"").slice(0,80),title:String(raw.title||"").slice(0,120),
   text:String(raw.text||"").slice(0,200),cta:String(raw.cta||"Visit website →").slice(0,40),
-  url:String(raw.url||"").trim(),startDate:start,endDate:end,
+  url:url,status:status,startDate:start,endDate:end,
   price:Math.max(0,+raw.price||0),notes:String(raw.notes||"").slice(0,200),
   imageEmoji:String(raw.imageEmoji||"📣").slice(0,4)};
 }
@@ -3386,17 +3354,20 @@ function applyAdminBookings(msg){
  persistPrivate();
  const res=$("#sponsorResult");if(res)res.innerHTML="";
  refreshMonetization();
+ if(typeof renderAdvertise==="function")renderAdvertise();
  if($("#sheet")&&$("#sheet").classList.contains("open"))showToolSponsor();
  renderDash();
  if(msg)toast(msg);
 }
 function slotAdminStatus(slot){
  const all=bookingsFor(slot.id),live=liveBooking(slot.id),next=nextBooking(slot.id);
- const expired=all.filter(b=>bookingState(b)==="expired").slice(-1)[0];
+ const expired=all.filter(b=>bookingState(b)==="expired"&&isApproved(b)).slice(-1)[0];
+ const pend=all.find(b=>String(b.status||"pending").toLowerCase()==="pending"&&bookingState(b)!=="expired");
+ if(pend&&!live)return{state:"pending",badge:"◷ Pending approval",who:"House card today — "+(pend.sponsor||pend.title||"sponsor")+" waiting",detail:"not live until you approve · "+fmtDayShort(pend.startDate)+" → "+fmtDayShort(pend.endDate)};
  if(live)return{state:"live",badge:"● Live",who:live.sponsor||live.title,detail:"ends "+fmtDay(live.endDate)};
- if(next)return{state:"upcoming",badge:"◷ Upcoming",who:"House ad today",detail:(next.sponsor||next.title)+" starts "+fmtDay(next.startDate)};
- if(expired)return{state:"expired",badge:"○ Expired",who:"House ad today",detail:"last booking ("+(expired.sponsor||expired.title)+") ended "+fmtDay(expired.endDate)};
- return{state:"house",badge:"○ Open",who:"House ad today",detail:"no booking — slot is open"};
+ if(next)return{state:"upcoming",badge:"◷ Approved · upcoming",who:"House card today",detail:(next.sponsor||next.title)+" starts "+fmtDay(next.startDate)};
+ if(expired)return{state:"expired",badge:"○ Expired",who:"House card today",detail:"last booking ("+(expired.sponsor||expired.title)+") ended "+fmtDay(expired.endDate)};
+ return{state:"house",badge:"○ Open",who:"House card today",detail:"no approved booking — slot is open"};
 }
 function keySuccessHTML(){
  return '<p class="successbanner" role="status">✓ Key set, recovery code saved, private data encrypted — it works on this device. '+
@@ -3661,25 +3632,29 @@ function adminHTML(){
   .sort((a,b)=>String(a.startDate).localeCompare(String(b.startDate)));
  const bookingRows=bookings.length?bookings.map(b=>{
   const state=bookingState(b),days=bookingDays(b);
-  const acts=b._src==="admin"
+  const bstatus=String(b.status||"pending").toLowerCase();
+  const approveBtn=bstatus!=="approved"?'<button class="btn small" data-admin-approve="'+esc(bookingKey(b))+'" type="button">✓ Approve</button>':"";
+  const rejectBtn=bstatus!=="rejected"?'<button class="btn small danger" data-admin-reject="'+esc(bookingKey(b))+'" type="button">✕ Reject</button>':"";
+  const acts=approveBtn+rejectBtn+(b._src==="admin"
    ?'<button class="btn small" data-admin-edit="'+esc(b.id)+'" type="button">Edit</button>'+
     '<button class="btn small" data-admin-dup="'+esc(b.id)+'" type="button">Duplicate</button>'+
     '<button class="btn small danger" data-admin-del="'+esc(b.id)+'" type="button">'+(adminConfirmKey==="del:"+b.id?"Tap again to delete":"Delete")+"</button>"
    :'<span class="adminbadge house">Published</span>'+
-    '<button class="btn small" data-admin-duppub="'+esc(bookingKey(b))+'" type="button">Duplicate</button>';
+    '<button class="btn small" data-admin-duppub="'+esc(bookingKey(b))+'" type="button">Duplicate</button>');
   return '<div class="adminbooking"><div class="adminslot-main"><b>'+esc(b.sponsor||b.title||"Sponsor")+"</b>"+
-   '<span><span class="adminbadge '+state+'">'+state+"</span> "+esc(planBySlot(b.slot).name)+" · "+
+   '<span><span class="adminbadge '+String(b.status||"pending").toLowerCase()+'">'+esc(String(b.status||"pending").toLowerCase())+"</span> "+
+   '<span class="adminbadge '+state+'">'+state+"</span> "+esc(planBySlot(b.slot).name)+" · "+
    fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+" ("+days+(days===1?" day":" days")+")"+
-   (b.price?" · "+inr(b.price)+" paid":"")+"</span>"+
-   "<span>“"+esc(b.title)+"” → "+esc(b.url)+"</span>"+
+   (b.price?" · "+usd(b.price)+" paid":"")+"</span>"+
+   "<span>“"+esc(b.title)+"” → "+(b.url?esc(b.url):"<b>⚠ no redirect URL — cannot be approved</b>")+"</span>"+
    (b.notes?"<span>Note: "+esc(b.notes)+"</span>":"")+
    '</div><div class="adminacts">'+acts+"</div></div>";
  }).join(""):'<div class="empty">No bookings yet — house ads fill every slot. Add your first sponsor below.</div>';
  const editing=adminEditId?adminBookings.find(b=>b.id===adminEditId):null;
- const f=editing||{slot:"home-hero",sponsor:"",title:"",text:"",cta:"Visit website →",url:"",startDate:todayKey(),price:"",notes:"",imageEmoji:"📣"};
+ const f=editing||{slot:"home-hero",sponsor:"",title:"",text:"",cta:"Visit website →",url:"",status:"pending",startDate:todayKey(),price:"",notes:"",imageEmoji:"📣"};
  const fDays=editing?bookingDays(editing):7;
  return "<h2>Owner Admin</h2>"+
-  '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; private notes/prices stay encrypted. See Publish below to make them live for everyone.</p>'+
+  '<p class="sub">Sponsors message you on Telegram (@siddharth_benagi) — there is no online booking. Add them here as <b>Pending</b>, then <b>Approve</b> when ready: only approved bookings with a redirect URL ever show publicly. Changes apply instantly on this device; private notes/prices stay encrypted. See Publish below for all visitors.</p>'+
   (adminKeySuccess?keySuccessHTML():"")+
   '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
   '<button class="btn small" id="adminChangePin" type="button">Change key</button></div>'+
@@ -3687,7 +3662,7 @@ function adminHTML(){
   "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
   "<h3 style='margin-top:30px' id='adminFormTitle'>"+(editing?"Edit booking":"Add a booking")+"</h3>"+
   '<form id="adminForm" autocomplete="off"><div class="adminform">'+
-  '<label class="f">Slot<select class="in" id="adSlot" aria-label="Slot">'+AD_PLANS.map(p=>'<option value="'+p.slot+'"'+(p.slot===f.slot?" selected":"")+">"+esc(p.name)+" — "+inr(p.day)+"/day</option>").join("")+"</select></label>"+
+  '<label class="f">Slot<select class="in" id="adSlot" aria-label="Slot">'+AD_PLANS.map(p=>'<option value="'+p.slot+'"'+(p.slot===f.slot?" selected":"")+">"+esc(p.name)+" — "+usd(p.day)+"/day</option>").join("")+"</select></label>"+
   '<label class="f">Sponsor name<input class="in" id="adSponsor" aria-label="Sponsor name" value="'+esc(f.sponsor)+'" placeholder="e.g. Sharma Electronics"></label>'+
   '<label class="f">Headline<input class="in" id="adTitle" aria-label="Headline" value="'+esc(f.title)+'" placeholder="e.g. Festive Sale — up to 40% off"></label>'+
   '<label class="f">Icon emoji<input class="in" id="adEmoji" aria-label="Icon emoji" value="'+esc(f.imageEmoji||"📣")+'" maxlength="4"></label>'+
@@ -3696,8 +3671,10 @@ function adminHTML(){
   '<label class="f">Redirect URL<input class="in" id="adUrl" aria-label="Redirect URL" value="'+esc(f.url)+'" placeholder="https://…" inputmode="url"></label>'+
   '<label class="f">Start date<input class="in" id="adStart" aria-label="Start date" type="date" value="'+esc(f.startDate||todayKey())+'"></label>'+
   '<label class="f">Days<input class="in" id="adDays" aria-label="Days" type="number" min="1" max="365" value="'+fDays+'" inputmode="numeric"></label>'+
-  '<label class="f">Price paid (₹)<input class="in" id="adPrice" aria-label="Price paid in rupees" type="number" min="0" value="'+esc(f.price)+'" placeholder="0" inputmode="numeric"></label>'+
-  '<label class="f">Notes (private, encrypted on this device)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="UPI txn, contact…"></label>'+
+  '<label class="f">Approval status<select class="in" id="adStatus" aria-label="Approval status">'+
+   ["pending","approved","rejected"].map(x=>'<option value="'+x+'"'+(String(f.status||"pending").toLowerCase()===x?" selected":"")+">"+x.charAt(0).toUpperCase()+x.slice(1)+(x==="pending"?" — hidden until you approve":x==="approved"?" — live on its dates":" — never shown")+"</option>").join("")+"</select></label>"+
+  '<label class="f">Price paid ($)<input class="in" id="adPrice" aria-label="Price paid in US dollars" type="number" min="0" step="0.01" value="'+esc(f.price)+'" placeholder="0" inputmode="decimal"></label>'+
+  '<label class="f">Notes (private, encrypted on this device)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="Telegram contact, payment…"></label>'+
   "</div>"+
   '<div class="booktotal" id="adSummary" aria-live="polite"></div>'+
   '<p class="adminerr" id="adErr" role="alert"></p>'+
@@ -3727,10 +3704,10 @@ function exportConfigJSON(){
 }
 function duplicateBooking(src){
  const days=bookingDays(src),start=addDaysKey(src.endDate||todayKey(),1);
- const copy=cleanBooking(Object.assign({},src,{id:"",startDate:start,endDate:addDaysKey(start,days-1)}));
+ const copy=cleanBooking(Object.assign({},src,{id:"",status:"pending",startDate:start,endDate:addDaysKey(start,days-1)}));
  if(!copy)return;
  adminBookings.push(copy);adminConfirmKey="";
- applyAdminBookings("Duplicated — new run starts "+fmtDayShort(start)+" ✓");
+ applyAdminBookings("Duplicated as Pending — approve it to go live ✓");
 }
 /* Binds the shared lock screen for "admin" | "docs". */
 function bindKeyGate(area){
@@ -3917,42 +3894,62 @@ function bindAdmin(){
    const days=Math.min(365,Math.max(1,+$("#adDays").value||1));
    const end=addDaysKey(start,days-1),plan=planBySlot(slot);
    const state=bookingState({startDate:start,endDate:end});
-   const overlap=effectiveBookings().find(b=>b.slot===slot&&b.id!==adminEditId&&
+   const overlap=effectiveBookings().find(b=>b.slot===slot&&b.id!==adminEditId&&isApproved(b)&&
     b.startDate<=end&&b.endDate>=start);
+   const fstatus=$("#adStatus")?$("#adStatus").value:"pending";
    $("#adSummary").innerHTML="<b>"+fmtDayShort(start)+" → "+fmtDayShort(end)+"</b> · "+days+(days===1?" day":" days")+
-    "<span>"+esc(plan.name)+" · list price "+inr(priceFor(plan,days).total)+" · goes "+state+
-    (state==="live"?" (visible today)":state==="upcoming"?" (house ad until then)":" (already ended)")+
+    "<span>"+esc(plan.name)+" · list price "+usd(priceFor(plan,days).total)+" · goes "+state+
+    (fstatus!=="approved"?" · "+fstatus+" — hidden, house card shows":state==="live"?" (approved · visible today)":state==="upcoming"?" (approved · house card until then)":" (already ended)")+
     (overlap?"<br>⚠ Overlaps "+esc(overlap.sponsor||overlap.title)+" ("+fmtDayShort(overlap.startDate)+" → "+fmtDayShort(overlap.endDate)+") — on shared days the earliest start wins.":"")+
     "</span>";
   };
-  ["adSlot","adStart","adDays"].forEach(id=>{$("#"+id).addEventListener("input",summary);$("#"+id).addEventListener("change",summary)});
+  ["adSlot","adStart","adDays","adStatus"].forEach(id=>{$("#"+id).addEventListener("input",summary);$("#"+id).addEventListener("change",summary)});
   summary();
   form.onsubmit=e=>{
    e.preventDefault();
    const err=$("#adErr");
    const raw={id:adminEditId||"",slot:$("#adSlot").value,sponsor:$("#adSponsor").value.trim(),
     title:$("#adTitle").value.trim(),text:$("#adText").value.trim(),cta:$("#adCta").value.trim(),
-    url:$("#adUrl").value.trim(),startDate:$("#adStart").value,
+    url:$("#adUrl").value.trim(),status:$("#adStatus").value,startDate:$("#adStart").value,
     days:Math.min(365,Math.max(1,+$("#adDays").value||1)),
     price:$("#adPrice").value,notes:$("#adNotes").value.trim(),imageEmoji:$("#adEmoji").value.trim()||"📣"};
    if(!raw.sponsor)return err.textContent="Add the sponsor’s name.";
    if(!raw.title)return err.textContent="Add a headline for the card.";
-   if(!/^https?:\/\/\S+$/i.test(raw.url)&&raw.url!=="#advertise")
+   if(raw.status==="approved"&&!/^https?:\/\/\S+$/i.test(raw.url))
+    return err.textContent="⚠ Approved bookings need a redirect URL (https://…) — add the sponsor’s website link, or save as Pending.";
+   if(raw.url&&!/^https?:\/\/\S+$/i.test(raw.url))
     return err.textContent="Redirect URL must start with https:// (the sponsor’s website).";
    if(!/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate))return err.textContent="Pick a start date.";
    const booking=cleanBooking(raw);
    if(adminEditId){
     const i=adminBookings.findIndex(b=>b.id===adminEditId);
     if(i>=0)adminBookings[i]=booking;else adminBookings.push(booking);
-    adminEditId=null;applyAdminBookings("Booking updated — slots refreshed ✓");
+    adminEditId=null;applyAdminBookings("Booking updated ("+booking.status+") — slots refreshed ✓");
    }else{
     adminBookings.push(booking);
-    applyAdminBookings("Booking added — "+booking.sponsor+" on "+planBySlot(booking.slot).name+" ✓");
+    applyAdminBookings(booking.status==="approved"
+     ?"Approved ✓ "+booking.sponsor+" on "+planBySlot(booking.slot).name
+     :"Saved as "+booking.status+" — hidden until you approve it ✓");
    }
   };
   const cancelEdit=$("#adCancelEdit");
   if(cancelEdit)cancelEdit.onclick=()=>{adminEditId=null;renderDash()};
  }
+ const setStatus=(key,status)=>{
+  const src=effectiveBookings().find(x=>bookingKey(x)===key);if(!src)return;
+  if(status==="approved"&&!/^https?:\/\/\S+$/i.test(String(src.url||""))){
+   toast("⚠ No redirect URL — edit the booking and add the sponsor’s website first");return;}
+  const i=adminBookings.findIndex(x=>bookingKey(x)===key);
+  const updated=cleanBooking(Object.assign({},src,{status:status}));
+  if(!updated)return;
+  if(i>=0)adminBookings[i]=updated;else adminBookings.push(updated);
+  adminConfirmKey="";
+  applyAdminBookings(status==="approved"
+   ?"✓ Approved — "+(updated.sponsor||updated.title)+" goes live on its dates"
+   :"✕ Rejected — hidden from all slots");
+ };
+ $$("[data-admin-approve]").forEach(b=>b.onclick=()=>setStatus(b.dataset.adminApprove,"approved"));
+ $$("[data-admin-reject]").forEach(b=>b.onclick=()=>setStatus(b.dataset.adminReject,"rejected"));
  $$("[data-admin-edit]").forEach(b=>b.onclick=()=>{
   adminEditId=b.dataset.adminEdit;adminConfirmKey="";renderDash();
   const t=$("#adminFormTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
@@ -3968,7 +3965,7 @@ function bindAdmin(){
   if(adminConfirmKey!=="del:"+id){adminConfirmKey="del:"+id;renderDash();return}
   adminBookings=adminBookings.filter(x=>x.id!==id);
   if(adminEditId===id)adminEditId=null;
-  adminConfirmKey="";applyAdminBookings("Booking deleted — house ad fills the slot ✓");
+  adminConfirmKey="";applyAdminBookings("Booking deleted — house card fills the slot ✓");
  });
  const expCopy=$("#adminExportCopy");
  if(expCopy)expCopy.onclick=()=>copyText(exportConfigJSON(),"Config copied — send it to Muse to publish ✓");
@@ -3986,12 +3983,12 @@ function bindAdmin(){
   try{parsed=JSON.parse($("#adminImportText").value)}catch(e){err.textContent="That is not valid JSON — paste the full exported config.";return}
   const list=Array.isArray(parsed)?parsed:parsed&&parsed.bookings;
   if(!Array.isArray(list)){err.textContent="No bookings array found in that JSON.";return}
-  const cleaned=list.map(cleanBooking).filter(b=>b&&b.title&&(/^https?:\/\//i.test(b.url)||b.url==="#advertise"));
+  const cleaned=list.map(cleanBooking).filter(b=>b&&b.title);
   if(list.length&&!cleaned.length){err.textContent="No valid bookings in that JSON (check slot ids, headlines and URLs).";return}
   if(adminBookings.length&&adminConfirmKey!=="import"){adminConfirmKey="import";renderDash();
    const t=$("#adminImportText");if(t)t.value=JSON.stringify(parsed);return}
   adminBookings=cleaned;adminEditId=null;adminConfirmKey="";
-  applyAdminBookings("Config imported — "+cleaned.length+" booking(s) live on this device ✓");
+  applyAdminBookings("Config imported — "+cleaned.length+" booking(s) on this device (only Approved ones show) ✓");
  };
  const resetBtn=$("#adminResetBtn");
  if(resetBtn)resetBtn.onclick=()=>{
@@ -4006,8 +4003,8 @@ function bindAdmin(){
 function initMonetization(){
  renderAdvertise();
  refreshMonetization();
- const ac=$("#advertiseContact");if(ac)ac.onclick=()=>openBooking();
- const aCopy=$("#advertiseCopy");if(aCopy)aCopy.onclick=()=>copyText(enquiryText(),"Enquiry template copied ✓");
+ const ac=$("#advertiseContact");if(ac)ac.onclick=()=>contactAdvertise();
+ const aCopy=$("#advertiseCopy");if(aCopy)aCopy.onclick=()=>copyText(enquiryTemplate(),"Enquiry template copied — paste it to @siddharth_benagi ✓");
  const stars=$("#proStarsBtn");if(stars)stars.onclick=proStars;
  const reward=$("#rewardAdBtn");if(reward)reward.onclick=watchRewardAd;
  const share=$("#shareTgBtn");if(share)share.onclick=shareToolKit;
