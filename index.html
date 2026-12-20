@@ -428,6 +428,28 @@ a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;colo
 .pintoggle:disabled{opacity:.55;cursor:default}
 body.dark .pintoggle{background:#2B2149;color:#C4B5FD}
 .keyhint{color:var(--mut);font-size:13px;margin:10px 0 0;line-height:1.55}
+.keynote{color:var(--mut);font-size:12.5px;line-height:1.6;margin:16px 0 0;max-width:440px}
+.lockcard{border:1.5px solid #DED2FF;background:linear-gradient(150deg,#F6F1FF,#fff 62%);border-radius:18px;padding:24px;max-width:560px;box-shadow:var(--shadow)}
+body.dark .lockcard{background:#211938;border-color:var(--line)}
+.lockicon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff;box-shadow:0 12px 24px -12px rgba(84,38,200,.7);margin-bottom:14px}
+.lockcard h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.lockcard .locksub{color:var(--mut);margin:0;line-height:1.65;font-size:14.5px}
+.lockeddocs{display:flex;gap:13px;align-items:center;border:1.5px dashed #CDBFF5;background:var(--bg2);border-radius:16px;padding:16px 18px;flex-wrap:wrap}
+.lockeddocs .lockicon{width:44px;height:44px;font-size:21px;border-radius:13px;margin:0;flex:none}
+.lockeddocs p{margin:0;color:var(--mut);font-size:14px;line-height:1.6;flex:1;min-width:200px}
+.lockeddocs p b{color:var(--txt)}
+.successbanner{border:1.5px solid #BDE8D4;background:#EFFAF4;color:#0d6b44;border-radius:13px;padding:12px 15px;font-size:14px;font-weight:600;line-height:1.55;margin:0 0 16px;max-width:640px}
+body.dark .successbanner{background:#123528;border-color:#1E5B40;color:#5FD69E}
+.gatenotice{border:1.5px solid #DED2FF;background:var(--hover);color:var(--purple-d);border-radius:13px;padding:11px 14px;font-size:13.5px;font-weight:600;line-height:1.55;margin:14px 0 0;max-width:440px}
+body.dark .gatenotice{background:#2B2149;color:#C4B5FD;border-color:var(--line)}
+.resetcard{border:1.5px solid #F3C2C4;background:#FEF2F2;border-radius:15px;padding:16px 18px;margin-top:16px;max-width:440px}
+body.dark .resetcard{background:#2B1722;border-color:#5B2A3A}
+.resetcard h4{margin:0 0 6px;font-size:15.5px}
+.resetcard p{color:var(--mut);font-size:13.5px;line-height:1.65;margin:0}
+.resetcard .in{display:block;max-width:220px;text-align:center;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.forgotrow{margin-top:14px}
+.dochead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dochead h2{margin-bottom:0}
 @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
 .shake{animation:shake .45s}
 </style>
@@ -849,6 +871,8 @@ function gridSection(title,sub,list,showSort){
 function render(){
  renderTabs();
  const dash=view==="dashboard";
+ /* Leaving the dashboard auto-locks Documents (names leave the DOM below). */
+ if(!dash&&typeof lockDocuments==="function")lockDocuments();
  document.querySelector(".hero").style.display=dash?"none":"";
  $("#tabs").style.display=dash?"none":"";
  $("#about").style.display=dash?"none":"";
@@ -858,6 +882,9 @@ function render(){
  if(dash){$("#featWrap").innerHTML="";$("#main").innerHTML="";
   const sd=$("#sponsorSection");if(sd)sd.style.display="none";
   renderDash();if(typeof updateSticky==="function")updateSticky();return}
+ /* Outside the dashboard the dashboard DOM is emptied, so document
+    names/metadata never sit hidden in the page while locked. */
+ $("#dashWrap").innerHTML="";
  const q=query.trim().toLowerCase();
  const showFeatured=(!q&&view==="home"&&activeCat==="all");
  $("#featWrap").innerHTML=showFeatured
@@ -951,6 +978,10 @@ const AUD_F=m=>F.file("audio/*",m,m?"Choose audio files in play order.":"Choose 
 const POS=[["br","Bottom right"],["bc","Bottom center"],["bl","Bottom left"],["tr","Top right"],["tc","Top center"],["tl","Top left"],["c","Center"]];
 
 function openTool(id){
+ /* Opening a tool leaves the documents area — auto-lock it first so
+    document names are not left in the dashboard behind the tool. */
+ if(typeof docsUnlocked!=="undefined"&&docsUnlocked){
+  lockDocuments();if(view==="dashboard")renderDash();}
  cur=byId(id);S={files:[],sample:null};
  recent=[id,...recent.filter(r=>r!==id)].slice(0,8);
  if(typeof usedTools!=="undefined")usedTools.add(id);
@@ -2205,6 +2236,28 @@ WIRE["qr-scan"]=()=>{
 /* ---------- premium shell: profile, dashboard, info, states ---------- */
 let profileName="",dashView="home",processedCount=0;
 const usedTools=new Set();let recentDocs=[];
+/* Documents gate: session-only unlock, separate from Owner Admin even
+   though both use the same owner key. Auto-locks on leaving the
+   dashboard, opening a tool, manual lock, or 5 minutes idle. */
+let docsUnlocked=false,docsIdleTimer=null,docsKeySuccess=false,lastDocsActivity=0;
+const DOCS_IDLE_MS=5*60*1000;
+function lockDocuments(){
+ docsUnlocked=false;docsKeySuccess=false;
+ if(docsIdleTimer){clearTimeout(docsIdleTimer);docsIdleTimer=null}
+}
+function armDocsIdle(){
+ if(docsIdleTimer)clearTimeout(docsIdleTimer);
+ lastDocsActivity=Date.now();
+ docsIdleTimer=setTimeout(()=>{
+  if(!docsUnlocked)return;
+  lockDocuments();
+  if(view==="dashboard"){renderDash();toast("Documents locked — 5 minutes idle 🔒")}
+ },DOCS_IDLE_MS);
+}
+["pointerdown","keydown","touchstart","wheel"].forEach(ev=>
+ document.addEventListener(ev,()=>{
+  if(docsUnlocked&&Date.now()-lastDocsActivity>10000)armDocsIdle();
+ },{passive:true}));
 if(TG)document.body.classList.add("tg");
 function recordDoc(name,size,tool,kind){
  recentDocs=[{name,size,tool,kind,when:new Date()},
@@ -2297,11 +2350,22 @@ function renderDash(){
   "<h3>Recently used tools</h3>"+
   (recent.length?'<div class="grid" style="margin-top:14px">'+recent.map(id=>cardHTML(byId(id))).join("")+"</div>"
    :'<div class="empty">No tools used yet this session.</div>')+
-  "<h3 style='margin-top:26px'>Recent documents</h3>"+docRows(recentDocs.slice(0,5));
+  "<div class='dochead' style='margin-top:26px'><h3 style='margin:0'>Recent documents</h3>"+
+  (docsUnlocked?'<button class="btn small" id="lockDocsBtn" type="button">🔒 Lock documents</button>':"")+"</div>"+
+  /* While locked the home screen shows a count only — no document
+     names or metadata are output at all. */
+  (docsUnlocked
+   ?(docsKeySuccess?keySuccessHTML():"")+'<div style="margin-top:12px">'+docRows(recentDocs.slice(0,5))+"</div>"
+   :'<div style="margin-top:12px">'+lockedDocsHTML(recentDocs.length)+"</div>");
  }else if(dashView==="recent"){
-  body="<h2>Recent Files</h2><p class='sub'>Inputs and results from this session — metadata only, files are not stored.</p>"+docRows(recentDocs);
+  body=docsUnlocked
+   ?unlockedDocsHTML("Recent Files","Inputs and results from this session — metadata only, files are not stored.",recentDocs)
+   :docsGateHTML("Recent Files",recentDocs.length);
  }else if(dashView==="docs"){
-  body="<h2>My Documents</h2><p class='sub'>Results you created this session. Download them from the tool — ToolKit keeps no copy.</p>"+docRows(recentDocs.filter(d=>d.kind==="Result"));
+  const results=recentDocs.filter(d=>d.kind==="Result");
+  body=docsUnlocked
+   ?unlockedDocsHTML("My Documents","Results you created this session. Download them from the tool — ToolKit keeps no copy.",results)
+   :docsGateHTML("My Documents",results.length);
  }else if(dashView==="favorites"){
   body="<h2>Favorites</h2><p class='sub'>Your starred tools.</p>"+
    (favorites.size?'<div class="grid">'+[...favorites].map(id=>cardHTML(byId(id))).join("")+"</div>"
@@ -2338,6 +2402,11 @@ function renderDash(){
   status("");renderDash();haptic("medium");toast("Local data cleared")};
  if(typeof bindSponsorStats==="function")bindSponsorStats();
  if(dashView==="admin"&&typeof bindAdmin==="function")bindAdmin();
+ const ldb=$("#lockDocsBtn");
+ if(ldb)ldb.onclick=()=>{lockDocuments();renderDash();haptic();toast("Documents locked 🔒")};
+ const udb=$("#unlockDocsBtn");
+ if(udb)udb.onclick=()=>{dashView="docs";haptic();renderDash()};
+ if((dashView==="recent"||dashView==="docs")&&!docsUnlocked&&typeof bindKeyGate==="function")bindKeyGate("docs");
  if(typeof bindSponsors==="function")bindSponsors(document);
  const as=$("#acctSave");if(as)as.onclick=()=>{profileName=$("#acctName").value.trim();
   $("#signInBtn").textContent=profileName||"Sign In";
@@ -2943,27 +3012,58 @@ function bindSponsorStats(){
  };
 }
 
-/* ---------- Owner Admin: key-gated sponsor manager (this device) ----------
-   Entry: Dashboard sidebar + footer "Owner Admin". First visit the owner
-   sets his own 8-12 character alphanumeric key (never hardcoded), stored
-   only as a SHA-256 hash in localStorage. The storage name keeps its
-   legacy "pin" wording so a PIN set earlier still unlocks via its hash.
-   Bookings saved here merge over SPONSOR_CONFIG defaults and change slot
-   rendering instantly on this device. Publishing for ALL visitors needs
-   the exported config pushed to GitHub (static site, no server) — the
-   Publish section in the panel explains this honestly. */
+/* ---------- Owner key gate: Documents + Owner Admin (this device) ----------
+   One owner key (8-16 printable characters, no spaces, never hardcoded) guards both
+   areas, but each unlocks separately for the session. The key is
+   stored only as a SHA-256 hash in localStorage; the storage name
+   keeps its legacy "pin" wording so a PIN set earlier still unlocks.
+   Wrong tries share one counter: 5 fails = 60s lockout. "Forgot key?"
+   reset clears only the hash + lockout (bookings/stats are kept) and
+   forces setting a new key. Bookings saved in Owner Admin merge over
+   SPONSOR_CONFIG defaults on this device; publishing for ALL visitors
+   needs the exported config pushed to GitHub (static site, no server). */
 let adminUnlocked=false,adminEditId=null,adminConfirmKey="",adminPinMode="";
+let adminKeySuccess=false,keyResetFor="",keyGateNotice=null;
 const ADMIN_GITHUB_EDIT="https://github.com/aicassaiin-create/pdf-kit-mini-app/edit/main/index.html";
-function adminPinHash(){return LS.get("toolkit_admin_pin_hash_v1","")}
-async function sha256Hex(text){
- if(window.crypto&&crypto.subtle&&window.TextEncoder){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
- }
- /* Non-secure contexts (file://) have no SubtleCrypto; still never store the key itself. */
+const KEY_DEVICE_NOTE="Your key is stored only on this device/browser — set it separately in the app and on the website link.";
+function adminPinHash(){const v=LS.get("toolkit_admin_pin_hash_v1","");return typeof v==="string"?v:""}
+/* Mobile keyboards add stray spaces — strip all whitespace before
+   validation/hashing so " ab12 cd34 " and "ab12cd34" are the same key. */
+function normalizeKey(v){return String(v||"").replace(/\s+/g,"")}
+/* 8-16 characters, any printable characters except spaces:
+   letters, digits and symbols (@ $ # etc.) are all allowed. */
+function validKeyFormat(pin){
+ const n=[...pin].length;
+ return n>=8&&n<=16&&!/[\s\p{Cc}\p{Cf}]/u.test(pin);
+}
+function fnvHex(text){
  let h1=0x811c9dc5,h2=0x01000193;
  for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31)}
  return "fnv:"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+async function sha256Hex(text){
+ try{
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+ }catch(e){/* SubtleCrypto can reject in some WebViews — fall through. */}
+ /* Non-secure contexts (file://) have no SubtleCrypto; still never store the key itself. */
+ return fnvHex(text);
+}
+/* Match either hash form: a key set where SubtleCrypto was unavailable
+   (fnv: hash) must still unlock where SHA-256 is available, and the
+   stored hash is then upgraded to SHA-256 on success. */
+async function keyMatches(pin){
+ const stored=adminPinHash();
+ if(!stored)return false;
+ const primary=await sha256Hex(pin);
+ if(primary===stored)return true;
+ if(fnvHex(pin)===stored){
+  if(primary.indexOf("fnv:")!==0)LS.set("toolkit_admin_pin_hash_v1",primary);
+  return true;
+ }
+ return false;
 }
 function adminLock(){const v=LS.get("toolkit_admin_lock_v1",{fails:0,until:0});return v&&typeof v==="object"?v:{fails:0,until:0}}
 function setAdminLock(v){LS.set("toolkit_admin_lock_v1",v)}
@@ -3002,27 +3102,85 @@ function slotAdminStatus(slot){
  if(expired)return{state:"expired",badge:"○ Expired",who:"House ad today",detail:"last booking ("+(expired.sponsor||expired.title)+") ended "+fmtDay(expired.endDate)};
  return{state:"house",badge:"○ Open",who:"House ad today",detail:"no booking — slot is open"};
 }
-function adminPinHTML(){
- const setting=!adminPinHash()||adminPinMode==="set";
+function keySuccessHTML(){
+ return '<p class="successbanner" role="status">✓ Key set and test-unlocked — it works on this device. '+
+  "The same key unlocks Documents and Owner Admin, each separately.</p>";
+}
+function lockedDocsHTML(count){
+ return '<div class="lockeddocs"><div class="lockicon" aria-hidden="true">🔒</div>'+
+  "<p><b>Documents are private.</b> "+count+(count===1?" document":" documents")+
+  " this session — names stay hidden until you unlock with your owner key.</p>"+
+  '<button class="btn" id="unlockDocsBtn" type="button">Unlock documents</button></div>';
+}
+function unlockedDocsHTML(title,sub,list){
+ return '<div class="dochead"><div><h2>'+esc(title)+'</h2><p class="sub" style="margin-bottom:0">'+esc(sub)+"</p></div>"+
+  '<button class="btn small" id="lockDocsBtn" type="button">🔒 Lock documents</button></div>'+
+  '<div style="margin-top:16px">'+(docsKeySuccess?keySuccessHTML():"")+docRows(list)+"</div>";
+}
+/* Shared lock-screen form for area "admin" | "docs". States are kept
+   distinct in words: key not set yet / wrong key (tries left) / locked. */
+function keyGateFormHTML(area){
+ const p=area; /* id prefix: adminPin… / docsPin… */
+ const hasKey=!!adminPinHash();
+ const setting=!hasKey||(area==="admin"&&adminPinMode==="set");
  const lock=adminLock(),locked=!setting&&lock.until>Date.now();
  const secs=locked?Math.ceil((lock.until-Date.now())/1000):0;
+ const triesLeft=Math.max(0,5-(lock.fails||0));
  const keyField=(id,label,dis)=>'<label class="f">'+label+'<span class="pinrow">'+
-  '<input class="in pininput" id="'+id+'" aria-label="'+label+'" type="password" maxlength="12" placeholder="8–12 letters/numbers" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '+(dis?"disabled":"")+">"+
+  '<input class="in pininput" id="'+id+'" aria-label="'+label+'" type="password" maxlength="32" placeholder="8–16 characters" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '+(dis?"disabled":"")+">"+
   '<button class="pintoggle" type="button" data-pintoggle="'+id+'" aria-label="Show or hide key" aria-pressed="false" '+(dis?"disabled":"")+">Show</button></span></label>";
+ const notice=(keyGateNotice&&keyGateNotice.area===area)
+  ?'<p class="gatenotice" role="status">'+esc(keyGateNotice.msg)+"</p>":"";
+ const initialErr=locked
+  ?"Locked — too many wrong tries. Wait "+secs+"s, then try again."
+  :(!setting&&lock.fails>0?triesLeft+(triesLeft===1?" try":" tries")+" left before a 60s lockout.":"");
+ const resetPanel=(hasKey&&keyResetFor===area)
+  ?'<div class="resetcard"><h4>Reset your owner key?</h4>'+
+   "<p>This clears <b>only</b> the stored key and lockout on this device — sponsor bookings and stats are kept. "+
+   "You will then create a new key before you can continue. Anyone holding this device can do this reset, so keep your device locked.</p>"+
+   '<label class="f">Type RESET to confirm<input class="in" id="'+p+'ResetText" aria-label="Type RESET to confirm" type="text" placeholder="RESET" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>'+
+   '<p class="adminerr" id="'+p+'ResetErr" role="alert"></p>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn danger" id="'+p+'ResetConfirm" type="button">Reset key</button>'+
+   '<button class="btn" id="'+p+'ResetCancel" type="button">Cancel</button></div></div>'
+  :"";
+ return notice+
+  '<form id="'+p+'PinForm" class="pinwrap" autocomplete="off">'+
+  keyField(p+"Pin",setting?"New key":"Owner key",locked)+
+  (setting?keyField(p+"Pin2","Confirm key",false):"")+
+  '<p class="keyhint">'+(setting
+   ?"Use 8–16 characters (letters, numbers, symbols ok) — keep it somewhere safe. Spaces are ignored."
+   :"Tap Show to check what you typed. Spaces are ignored.")+"</p>"+
+  '<p class="adminerr" id="'+p+'PinErr" role="alert">'+esc(initialErr)+"</p>"+
+  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+
+  (setting?(area==="admin"?"Set key & open admin":"Set key & unlock documents"):"Unlock")+"</button>"+
+  (area==="admin"&&adminPinMode==="set"?'<button class="btn" id="adminPinCancel" type="button">Cancel</button>':"")+"</div>"+
+  "</form>"+
+  (hasKey&&!(area==="admin"&&adminPinMode==="set")
+   ?'<div class="forgotrow"><button class="btn small" id="'+p+'Forgot" type="button" aria-expanded="'+(keyResetFor===area)+'">Forgot key?</button></div>'+resetPanel
+   :"")+
+  '<p class="keynote">'+KEY_DEVICE_NOTE+"</p>";
+}
+function adminPinHTML(){
+ const hasKey=!!adminPinHash(),setting=!hasKey||adminPinMode==="set";
  return "<h2>Owner Admin</h2>"+
   '<p class="sub">'+(setting
-   ?(adminPinMode==="set"?"Set a new owner key — 8–12 letters/numbers.":"First visit — set your owner key (8–12 letters/numbers) to protect sponsor management on this device.")
-   +" You choose the key yourself; it is stored only as a SHA-256 hash on this device and never shown."
+   ?(adminPinMode==="set"
+     ?"Set a new owner key — 8–16 characters (letters, numbers, symbols ok)."
+     :"<b>Key not set yet — create one.</b> Set your owner key (8–16 characters, symbols ok) to protect Owner Admin and your documents on this device.")
+    +" You choose the key yourself; it is stored only as a SHA-256 hash on this device and never shown."
    :"Enter your owner key to manage sponsors on this device.")+"</p>"+
-  '<form id="adminPinForm" class="pinwrap" autocomplete="off">'+
-  keyField("adminPin",setting?"New key":"Owner key",locked)+
-  (setting?keyField("adminPin2","Confirm key",false):"")+
-  '<p class="keyhint">'+(setting?"Use 8–12 letters/numbers — mix letters and digits, and keep it somewhere safe.":"Tap Show to check what you typed.")+"</p>"+
-  '<p class="adminerr" id="adminPinErr" role="alert">'+(locked?"Too many wrong tries — try again in "+secs+"s.":"")+"</p>"+
-  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+(setting?"Set key & open admin":"Unlock")+"</button>"+
-  (adminPinMode==="set"?'<button class="btn" id="adminPinCancel" type="button">Cancel</button>':"")+"</div>"+
-  (!setting?'<p class="sub" style="margin-top:14px">Forgot it? The key only guards this device — clearing this site’s browser data resets it (bookings saved here would also be cleared).</p>':"")+
-  "</form>";
+  keyGateFormHTML("admin");
+}
+function docsGateHTML(title,count){
+ const hasKey=!!adminPinHash();
+ return "<h2>"+esc(title)+"</h2>"+
+  '<p class="sub">'+count+(count===1?" document":" documents")+" this session — names and details stay hidden until you unlock.</p>"+
+  '<div class="lockcard"><div class="lockicon" aria-hidden="true">🔒</div>'+
+  "<h3>"+(hasKey?"Documents are private — enter your owner key":"Documents are private — set your owner key first")+"</h3>"+
+  '<p class="locksub">'+(hasKey
+   ?"Only you can open this area. The same key guards Owner Admin, unlocked separately."
+   :"<b>Key not set yet — create one.</b> This key will guard your documents and Owner Admin on this device, each unlocked separately.")+"</p>"+
+  keyGateFormHTML("docs")+"</div>";
 }
 function adminHTML(){
  if(!adminUnlocked)return adminPinHTML();
@@ -3057,6 +3215,7 @@ function adminHTML(){
  const fDays=editing?bookingDays(editing):7;
  return "<h2>Owner Admin</h2>"+
   '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; see Publish below to make them live for everyone.</p>'+
+  (adminKeySuccess?keySuccessHTML():"")+
   '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
   '<button class="btn small" id="adminChangePin" type="button">Change key</button></div>'+
   "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
@@ -3107,45 +3266,100 @@ function duplicateBooking(src){
  adminBookings.push(copy);adminConfirmKey="";
  applyAdminBookings("Duplicated — new run starts "+fmtDayShort(start)+" ✓");
 }
-function bindAdmin(){
- const pinForm=$("#adminPinForm");
- if(pinForm){
-  const lock=adminLock();
-  if(adminPinHash()&&adminPinMode!=="set"&&lock.until>Date.now())
-   setTimeout(()=>{if(dashView==="admin"&&!adminUnlocked)renderDash()},lock.until-Date.now()+150);
-  const cancel=$("#adminPinCancel");
-  if(cancel)cancel.onclick=()=>{adminPinMode="";adminUnlocked=true;renderDash()};
-  $$("[data-pintoggle]").forEach(t=>{t.onclick=()=>{const inp=$("#"+t.dataset.pintoggle);if(!inp)return;const show=inp.type==="password";inp.type=show?"text":"password";t.textContent=show?"Hide":"Show";t.setAttribute("aria-pressed",show?"true":"false");inp.focus()}});
-  pinForm.onsubmit=async e=>{
-   e.preventDefault();
-   const pin=$("#adminPin").value.trim(),err=$("#adminPinErr");
-   const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
-   const setting=!adminPinHash()||adminPinMode==="set";
-   if(setting&&!/^[A-Za-z0-9]{8,12}$/.test(pin))return fail("Use 8–12 letters/numbers");
-   if(!setting&&!pin)return fail("Enter your owner key.");
-   if(setting){
-    if(pin!==$("#adminPin2").value.trim())return fail("Keys don’t match — try again.");
-    LS.set("toolkit_admin_pin_hash_v1",await sha256Hex(pin));
-    setAdminLock({fails:0,until:0});adminPinMode="";adminUnlocked=true;
-    renderDash();toast("Key set — Owner Admin unlocked ✓");return;
+/* Binds the shared lock screen for "admin" | "docs". Returns true when
+   a gate was present (area locked), so bindAdmin can stop there. */
+function bindKeyGate(area){
+ const p=area,pinForm=$("#"+p+"PinForm");
+ if(!pinForm)return false;
+ const stillLocked=()=>area==="admin"
+  ?(dashView==="admin"&&!adminUnlocked)
+  :((dashView==="recent"||dashView==="docs")&&!docsUnlocked);
+ const lock=adminLock();
+ if(adminPinHash()&&!(area==="admin"&&adminPinMode==="set")&&lock.until>Date.now())
+  setTimeout(()=>{if(stillLocked())renderDash()},lock.until-Date.now()+150);
+ const cancel=$("#adminPinCancel");
+ if(cancel)cancel.onclick=()=>{adminPinMode="";adminUnlocked=true;renderDash()};
+ pinForm.querySelectorAll("[data-pintoggle]").forEach(t=>{t.onclick=()=>{
+  const inp=$("#"+t.dataset.pintoggle);if(!inp)return;
+  const show=inp.type==="password";inp.type=show?"text":"password";
+  t.textContent=show?"Hide":"Show";t.setAttribute("aria-pressed",show?"true":"false");inp.focus()}});
+ const forgot=$("#"+p+"Forgot");
+ if(forgot)forgot.onclick=()=>{
+  keyResetFor=keyResetFor===area?"":area;haptic();renderDash();
+  const rt=$("#"+p+"ResetText");if(rt)rt.focus();
+ };
+ const resetCancel=$("#"+p+"ResetCancel");
+ if(resetCancel)resetCancel.onclick=()=>{keyResetFor="";renderDash()};
+ const resetConfirm=$("#"+p+"ResetConfirm");
+ if(resetConfirm){
+  const doReset=()=>{
+   const typed=($("#"+p+"ResetText").value||"").trim().toUpperCase();
+   if(typed!=="RESET"){
+    $("#"+p+"ResetErr").textContent="Type RESET exactly to confirm the reset.";
+    haptic("heavy");$("#"+p+"ResetText").focus();return;
    }
-   const cur=adminLock();
-   if(cur.until>Date.now())return fail("Locked — try again in "+Math.ceil((cur.until-Date.now())/1000)+"s.");
-   if(await sha256Hex(pin)===adminPinHash()){
-    setAdminLock({fails:0,until:0});adminUnlocked=true;renderDash();toast("Welcome back, owner ✓");
-   }else{
-    const fails=(cur.fails||0)+1;
-    if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong tries — locked for 60s")}
-    else{setAdminLock({fails:fails,until:0});$("#adminPin").value="";
-     fail("Wrong key — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
-   }
+   /* Clear ONLY the key hash + lockout. Bookings and stats stay. */
+   LS.del("toolkit_admin_pin_hash_v1");
+   LS.del("toolkit_admin_lock_v1");
+   adminUnlocked=false;adminKeySuccess=false;adminPinMode="";
+   lockDocuments();keyResetFor="";
+   keyGateNotice={area:area,msg:"Key reset ✓ Bookings and stats were kept. Key not set yet — create a new owner key below."};
+   renderDash();haptic("medium");toast("Key reset — create a new key");
   };
-  return;
+  resetConfirm.onclick=doReset;
+  $("#"+p+"ResetText").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doReset()}});
  }
+ pinForm.onsubmit=async e=>{
+  e.preventDefault();
+  const pin=normalizeKey($("#"+p+"Pin").value),err=$("#"+p+"PinErr");
+  const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
+  const setting=!adminPinHash()||(area==="admin"&&adminPinMode==="set");
+  if(setting){
+   if(!validKeyFormat(pin))
+    return fail("Use 8–16 characters (letters, numbers, symbols ok). Spaces are ignored.");
+   if(pin!==normalizeKey($("#"+p+"Pin2").value))
+    return fail("Keys don’t match — check both fields and try again.");
+   LS.set("toolkit_admin_pin_hash_v1",await sha256Hex(pin));
+   setAdminLock({fails:0,until:0});
+   /* Immediately test-unlock with the just-set key in the same flow:
+      this also catches blocked browser storage, where the hash
+      silently fails to persist and the key would never work. */
+   if(!(await keyMatches(pin)))
+    return fail("Key could not be saved on this device — browser storage may be blocked (private mode?). Allow storage, then try again.");
+   keyGateNotice=null;keyResetFor="";
+   if(area==="admin"){
+    adminPinMode="";adminUnlocked=true;adminKeySuccess=true;
+    lockDocuments(); /* new key — documents must re-unlock with it */
+    renderDash();toast("Key set & test-unlocked ✓ Owner Admin open");
+   }else{
+    docsUnlocked=true;docsKeySuccess=true;armDocsIdle();
+    renderDash();toast("Key set & test-unlocked ✓ Documents open");
+   }
+   return;
+  }
+  if(!pin)return fail("Enter your owner key.");
+  const cur=adminLock();
+  if(cur.until>Date.now())
+   return fail("Locked — wait "+Math.ceil((cur.until-Date.now())/1000)+"s before trying again.");
+  if(await keyMatches(pin)){
+   setAdminLock({fails:0,until:0});keyGateNotice=null;keyResetFor="";
+   if(area==="admin"){adminUnlocked=true;renderDash();toast("Welcome back, owner ✓")}
+   else{docsUnlocked=true;armDocsIdle();renderDash();toast("Documents unlocked ✓")}
+  }else{
+   const fails=(cur.fails||0)+1;
+   if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong tries — locked for 60s")}
+   else{setAdminLock({fails:fails,until:0});$("#"+p+"Pin").value="";
+    fail("Wrong key — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
+  }
+ };
+ return true;
+}
+function bindAdmin(){
+ if(bindKeyGate("admin"))return;
  const lockBtn=$("#adminLockBtn");
- if(lockBtn)lockBtn.onclick=()=>{adminUnlocked=false;adminEditId=null;adminConfirmKey="";renderDash();toast("Owner Admin locked 🔒")};
+ if(lockBtn)lockBtn.onclick=()=>{adminUnlocked=false;adminKeySuccess=false;adminEditId=null;adminConfirmKey="";renderDash();toast("Owner Admin locked 🔒")};
  const changePin=$("#adminChangePin");
- if(changePin)changePin.onclick=()=>{adminPinMode="set";adminUnlocked=false;renderDash()};
+ if(changePin)changePin.onclick=()=>{adminPinMode="set";adminUnlocked=false;adminKeySuccess=false;renderDash()};
  const form=$("#adminForm");
  if(form){
   const summary=()=>{
