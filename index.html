@@ -652,11 +652,11 @@ body.dark .secrow .ok{color:#5FD69E}
      <button class="btn ghost" id="rewardAdBtn" type="button">Watch ad → Pro for 24h</button>
     </div>
     <div id="proBatch" style="display:none;margin-top:16px"><b>Batch shortcuts</b><div class="chips" style="justify-content:flex-start;margin-top:10px"><button class="chip" data-pro-open="pdf-merge" type="button">Merge PDF</button><button class="chip" data-pro-open="pdf-img2pdf" type="button">JPG to PDF</button><button class="chip" data-pro-open="aud-merge" type="button">Merge Audio</button><button class="chip" data-pro-open="qr-bulk" type="button">Bulk QR Sheet</button></div></div>
-    <p class="fine">Pro is verified through our Telegram bot when it launches. On this static page, Pro status is kept on your device (reward ads / bot deep link), so it cannot be treated as a server-verified entitlement.</p>
+    <p class="fine">Pro runs through our Telegram bot, <a href="https://t.me/DigitalToolKitAppBot" target="_blank" rel="noopener" style="color:#fff;font-weight:700">@DigitalToolKitAppBot</a> — tap Get Pro and pay with Telegram Stars in the bot. On this static page, Pro status is kept on your device (reward ads / bot deep link), so it cannot be treated as a server-verified entitlement.</p>
    </div>
    <div class="sharecard">
     <h3>Invite friends, earn rewards</h3>
-    <p>Share Digital Tool Kit with anyone who wrestles with PDFs, photos or QR codes. Referral rewards (free Pro days for invites) launch with the Telegram bot — share now so your friends are ready on day one.</p>
+    <p>Share Digital Tool Kit with anyone who wrestles with PDFs, photos or QR codes. Invite links open our Telegram bot, <a href="https://t.me/DigitalToolKitAppBot" target="_blank" rel="noopener"><b>@DigitalToolKitAppBot</b></a>, where the tools and Pro live.</p>
     <div class="btnrow">
      <button class="btn primary" id="shareTgBtn" type="button" style="flex:none">Share on Telegram</button>
     </div>
@@ -667,13 +667,15 @@ body.dark .secrow .ok{color:#5FD69E}
  <section class="monetize" id="launch" aria-labelledby="launchH">
   <span class="pill"><i></i>Launch checklist</span>
   <h2 id="launchH" style="margin-top:14px">Launch — what is required first</h2>
-  <p class="lead">The app itself is ready: 105 tools, downloads, sponsor slots ($0.40–$1/day), Advertise and Pro pages, and the pre-launch security fixes. These owner steps are what launch still needs, in order:</p>
-  <div class="checkcard"><h3>Owner actions before public launch</h3>
+  <p class="lead">The app itself is ready: 105 tools, downloads, sponsor slots ($0.40–$1/day), Advertise and Pro pages, and the pre-launch security fixes — and the Telegram bot is now live. These owner steps are what launch still needs, in order:</p>
+  <div class="checkcard"><h3>Done</h3>
+  <p style="margin:0 0 14px;color:var(--mut);line-height:1.7;font-size:14.5px">✅ <b style="color:var(--txt)">Telegram bot created:</b> <a href="https://t.me/DigitalToolKitAppBot" target="_blank" rel="noopener"><b>@DigitalToolKitAppBot</b></a> — menu button set to open this app, and the Pro/Stars and invite links now point to the bot. Sponsor bookings still go to <a href="https://t.me/siddharth_benagi" target="_blank" rel="noopener">@siddharth_benagi</a>.</p>
+  <h3>Owner actions before public launch</h3>
   <ol>
    <li><b>Change your owner key + regenerate the recovery code</b> (Dashboard → Owner Admin → Security) and save the code offline — this also lifts the recovery credential to 600,000 iterations.</li>
    <li><b>Turn on GitHub 2FA</b> — publishing trust for the whole site equals that account’s security.</li>
-   <li><b>Remove or replace the 6 Smart City Mall test banners</b> (running 20–26 Dec) so the public launch shows house ads or real sponsors, not test ads.</li>
-   <li><b>Create the Telegram bot</b> (BotFather): set its menu-button URL to this app, then add the bot username here for Telegram Stars Pro. Bot-verified Pro is the source of truth — link-granted Pro is only a labelled preview. Add AdsGram block IDs only if you want network ads.</li>
+   <li><b>Smart City Mall test banners stay for now</b> (running 20–26 Dec) — swap them for house ads or real sponsors when you are ready; not a launch blocker.</li>
+   <li><b>Test Pro inside the bot</b> — open <a href="https://t.me/DigitalToolKitAppBot" target="_blank" rel="noopener">@DigitalToolKitAppBot</a>, tap through to Pro, and confirm the Telegram Stars flow end to end. Bot-verified Pro is the source of truth — link-granted Pro is only a labelled preview. Add AdsGram block IDs only if you want network ads.</li>
    <li><b>Decide how you collect money</b> — sponsor bookings are by Telegram message (no online checkout), so confirm your UPI / payment details to share with sponsors.</li>
    <li><b>Replace the placeholder contact email</b> (hello@example.com in the footer) with your real email.</li>
    <li><b>Test on your iPhone inside Telegram</b> — one download, plus the video/voice tools that need a real device.</li>
@@ -775,14 +777,14 @@ const TEST_SPONSOR_URL="https://www.google.com/search?q=smart+cit+mall&ie=UTF-8&
 const SPONSOR_CONFIG={
  CONTACT_TELEGRAM:"siddharth_benagi",
  CONTACT_URL:"https://t.me/siddharth_benagi",
- BOT_USERNAME:"",
+ BOT_USERNAME:"DigitalToolKitAppBot",
  ADSGRAM_BLOCK_ID:"",
  ADSGRAM_REWARD_BLOCK_ID:"",
  SHARE_URL:"https://aicassaiin-create.github.io/pdf-kit-mini-app/",
  houseAds:[
   {title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers your customers, scores leads and books visits — message us to see it live.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
   {title:"Advertise your business here",text:"Ads from just $0.40/day — top spot only $1/day. Founding sponsors get their first 3 days free.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
-  {title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools with no sponsor cards. Message us on Telegram to go Pro.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"}
+  {title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools with no sponsor cards. Open our Telegram bot to go Pro with Stars.",cta:"Get Pro →",url:"https://t.me/DigitalToolKitAppBot?start=pro",imageEmoji:"★"}
  ],
  bookings:[
   /* Owner test banners (20–26 Dec 2026) — the SAME Smart City Mall
@@ -824,9 +826,9 @@ const SPONSOR_CONFIG={
  slots:[
   {id:"home-hero",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
   {id:"tool-workspace",enabled:true,type:"house",title:"Advertise your business here",text:"Ads from just $0.40/day — top spot only $1/day. First 3 days free for founding sponsors.",cta:"Message me →",url:"https://t.me/siddharth_benagi",imageEmoji:"📣"},
-  {id:"processing",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"processing",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/DigitalToolKitAppBot?start=pro",imageEmoji:"★"},
   {id:"post-download",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent that answers customers and books visits.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"},
-  {id:"section-divider",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/siddharth_benagi",imageEmoji:"★"},
+  {id:"section-divider",enabled:true,type:"house",title:"Digital Tool Kit Pro — sponsor-free tools",text:"All 105 tools, no sponsor cards.",cta:"Get Pro →",url:"https://t.me/DigitalToolKitAppBot?start=pro",imageEmoji:"★"},
   {id:"dashboard-sidebar",enabled:true,type:"house",title:"AI Agent for Your Business — chat with us",text:"An AI agent for your business — message us.",cta:"Chat with us →",url:"https://t.me/siddharth_benagi",imageEmoji:"🤖"}
  ]
 };
@@ -3143,6 +3145,9 @@ function showProcessingSponsor(){
  el.style.display=el.innerHTML?"block":"none";
  bindSponsors(el);
 }
+function botUsername(){return (SPONSOR_CONFIG.BOT_USERNAME||"").replace(/^@/,"").trim()}
+function botUrl(start){const b=botUsername();
+ return b?"https://t.me/"+encodeURIComponent(b)+(start?"?start="+encodeURIComponent(start):""):SPONSOR_CONFIG.SHARE_URL}
 function refreshMonetization(){
  const hero=$("#sponsorHero");
  if(hero)hero.innerHTML=sponsorCardHTML("home-hero");
@@ -3157,7 +3162,7 @@ function refreshMonetization(){
  if(stars)stars.textContent=isPro()?(isProPreview()?"★ Pro preview active":"★ Pro active"):(SPONSOR_CONFIG.BOT_USERNAME?"Get Pro with Telegram Stars":"Join the Pro waitlist");
  if(reward)reward.textContent=isPro()?(isProPreview()?"★ Pro preview active — enjoy":"★ Pro active — enjoy"):"Watch ad → Pro for 24h";
  const proBtnEl=$("#proBtn");if(proBtnEl)proBtnEl.textContent=isProPreview()?"★ Pro preview":"★ Pro";
- const su=$("#shareUrlText");if(su)su.textContent=SPONSOR_CONFIG.SHARE_URL;
+ const su=$("#shareUrlText");if(su)su.textContent=botUrl();
  const pb=$("#proBatch");if(pb)pb.style.display=isPro()?"":"none";
  bindSponsors(document);
 }
@@ -3292,9 +3297,8 @@ async function watchRewardAd(){
 /* ---------- Pro / Stars / share ---------- */
 function proStars(){
  if(isPro()){toast("★ Pro is already active on this device");return}
- const bot=(SPONSOR_CONFIG.BOT_USERNAME||"").replace(/^@/,"").trim();
- if(bot){
-  const url="https://t.me/"+encodeURIComponent(bot)+"?start=pro";
+ if(botUsername()){
+  const url=botUrl("pro");
   if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener");
   return;
  }
@@ -3304,7 +3308,7 @@ function proStars(){
   "<p><b>Owner setup:</b> set <code>BOT_USERNAME</code> in <code>SPONSOR_CONFIG</code> and this button opens <code>t.me/&lt;bot&gt;?start=pro</code>; after payment the bot reopens the app with a <code>pro</code> start parameter to activate Pro here.</p>");
 }
 function shareToolKit(){
- const url=SPONSOR_CONFIG.SHARE_URL;
+ const url=botUrl(); /* invite link = the bot (web URL only if no bot set) */
  const text="Digital Tool Kit — 105 free PDF, image, video, audio, text & QR tools. 100% on-device, no uploads:";
  const share="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text);
  if(TG&&TG.openTelegramLink)TG.openTelegramLink(share);
