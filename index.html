@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src blob: data:; connect-src 'self' https: blob: data:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="data:,">
 <title>ToolKit — Everything You Need to Work With PDF Files</title>
 <meta name="description" content="105 free on-device tools: PDF, image, video, audio, text and QR. Merge, split, compress and convert files privately — nothing is uploaded.">
@@ -21,14 +23,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.0/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gifshot@0.4.5/dist/gifshot.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.0/dist/pdf-lib.min.js" integrity="sha384-cF5yh/m+HBug+q5MOExTi+kLMTWTiVN4BGWsoHlEnUFU4CFjnXg75h6rNlL6CbNj" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" integrity="sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" integrity="sha384-Kk5SjBOKprEnGfyBWfD2zROFd1Cu8kwOXxG2GIhYPcoDL2rBJS9P8Ud1ZMy4412a" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gifshot@0.4.5/dist/gifshot.min.js" integrity="sha384-V+0dcwYUxDF6dZdGsICNmxiVAkizjkT3f8oYd9rsdW9GPw203B+8cIoGue1M72e/" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" integrity="sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#fff;--bg2:#F8F7FC;--purple:#7047EB;--purple-d:#5B35CF;--purple2:#A78BFA;--txt:#191827;--mut:#747386;--line:#EAE8F1;--hover:#F2EEFF;--ok:#16A36A;--err:#E5484D;--rad:16px;--shadow:0 2px 10px rgba(23,23,37,.05),0 10px 30px rgba(112,71,235,.06)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -452,6 +454,23 @@ body.dark .resetcard{background:#2B1722;border-color:#5B2A3A}
 .dochead h2{margin-bottom:0}
 @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
 .shake{animation:shake .45s}
+/* Security panel / recovery code */
+.secpanel{border:1.5px solid #DED2FF;background:linear-gradient(150deg,#F6F1FF,#fff 62%);border-radius:18px;padding:20px 22px;margin-top:22px;box-shadow:var(--shadow)}
+body.dark .secpanel{background:#211938;border-color:var(--line)}
+.secpanel h3{margin:0 0 4px;font-size:19px}
+.secpanel .secsub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 0 8px}
+.secrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+.secrow b{flex:none}
+.secrow span{color:var(--mut);text-align:right;line-height:1.55;overflow-wrap:anywhere}
+.secrow .ok{color:#0E7A4C;font-weight:700}
+body.dark .secrow .ok{color:#5FD69E}
+.secrow .bad{color:var(--err);font-weight:700}
+@media(max-width:560px){.secrow{flex-direction:column;gap:3px}.secrow span{text-align:left}}
+.recoverycode{font-family:"JetBrains Mono",monospace;font-size:clamp(19px,5.4vw,27px);font-weight:600;letter-spacing:.08em;text-align:center;background:var(--bg2);border:1.5px dashed #CDBFF5;border-radius:14px;padding:18px 10px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
+.checkrow{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.5;margin:14px 0;cursor:pointer}
+.checkrow input{width:21px;height:21px;flex:none;margin-top:1px;accent-color:var(--purple)}
+.btn:disabled{opacity:.5;cursor:default}
+.resetcard .in[id$="RecoveryCode"]{max-width:340px;width:100%;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -561,7 +580,7 @@ body.dark .resetcard{background:#2B1722;border-color:#5B2A3A}
  </section>
  <section class="about" id="about">
   <h2>Private by design</h2>
-  <p>ToolKit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Close the tab and everything is gone.</p>
+  <p>ToolKit runs entirely inside your browser or Telegram WebView. When you merge a PDF, compress a photo, trim a video or generate a UPI QR code, the work happens on your own device — your files are never uploaded to a server, never stored, and never seen by anyone else. Only document names/sizes can be kept on this device, encrypted behind your owner key.</p>
   <div class="cols">
    <div class="col"><b>🔒 On-device processing</b><span>PDF, image, video, audio, text and QR engines all run locally with WebAssembly-grade browser APIs.</span></div>
    <div class="col"><b>⚡ No queues, no limits</b><span>No upload wait, no file-size paywall, no account. Pick a tool, drop a file, download the result.</span></div>
@@ -635,7 +654,9 @@ body.dark .resetcard{background:#2B1722;border-color:#5B2A3A}
    BOT_USERNAME     : Telegram bot username without @, for Stars/Pro.
                       Empty = Pro shows the waitlist state.
    ADSGRAM_BLOCK_ID : AdsGram interstitial block id (Telegram Mini App).
-                      Empty = house ads only, AdsGram is never loaded.
+                      Empty = house ads only. The AdsGram SDK is intentionally NOT loaded:
+                      it is unpinned remote code, so it stays disabled until a
+                      pinned, integrity-checked build is added in a future edit.
    ADSGRAM_REWARD_BLOCK_ID : AdsGram reward block id for "Pro for 24h".
                       Falls back to ADSGRAM_BLOCK_ID if left empty.
    DAILY SPONSOR SYSTEM — how booking works:
@@ -871,8 +892,8 @@ function gridSection(title,sub,list,showSort){
 function render(){
  renderTabs();
  const dash=view==="dashboard";
- /* Leaving the dashboard auto-locks Documents (names leave the DOM below). */
- if(!dash&&typeof lockDocuments==="function")lockDocuments();
+ /* Leaving the dashboard auto-locks Documents + Owner Admin. */
+ if(!dash&&typeof lockOwnerAreas==="function")lockOwnerAreas();
  document.querySelector(".hero").style.display=dash?"none":"";
  $("#tabs").style.display=dash?"none":"";
  $("#about").style.display=dash?"none":"";
@@ -978,10 +999,11 @@ const AUD_F=m=>F.file("audio/*",m,m?"Choose audio files in play order.":"Choose 
 const POS=[["br","Bottom right"],["bc","Bottom center"],["bl","Bottom left"],["tr","Top right"],["tc","Top center"],["tl","Top left"],["c","Center"]];
 
 function openTool(id){
- /* Opening a tool leaves the documents area — auto-lock it first so
-    document names are not left in the dashboard behind the tool. */
- if(typeof docsUnlocked!=="undefined"&&docsUnlocked){
-  lockDocuments();if(view==="dashboard")renderDash();}
+ /* Opening a tool leaves the owner areas — auto-lock first so document
+    names / booking notes are not left in the dashboard behind the tool. */
+ if((typeof docsUnlocked!=="undefined"&&docsUnlocked)||
+    (typeof adminUnlocked!=="undefined"&&adminUnlocked)){
+  lockOwnerAreas();if(view==="dashboard")renderDash();}
  cur=byId(id);S={files:[],sample:null};
  recent=[id,...recent.filter(r=>r!==id)].slice(0,8);
  if(typeof usedTools!=="undefined")usedTools.add(id);
@@ -2235,13 +2257,14 @@ WIRE["qr-scan"]=()=>{
 
 /* ---------- premium shell: profile, dashboard, info, states ---------- */
 let profileName="",dashView="home",processedCount=0;
-const usedTools=new Set();let recentDocs=[];
+const usedTools=new Set();let recentDocs=[];let pendingDocs=[];
 /* Documents gate: session-only unlock, separate from Owner Admin even
    though both use the same owner key. Auto-locks on leaving the
    dashboard, opening a tool, manual lock, or 5 minutes idle. */
 let docsUnlocked=false,docsIdleTimer=null,docsKeySuccess=false,lastDocsActivity=0;
 const DOCS_IDLE_MS=5*60*1000;
 function lockDocuments(){
+ if(typeof vaultLockDocuments==="function"){vaultLockDocuments();return}
  docsUnlocked=false;docsKeySuccess=false;
  if(docsIdleTimer){clearTimeout(docsIdleTimer);docsIdleTimer=null}
 }
@@ -2260,8 +2283,9 @@ function armDocsIdle(){
  },{passive:true}));
 if(TG)document.body.classList.add("tg");
 function recordDoc(name,size,tool,kind){
- recentDocs=[{name,size,tool,kind,when:new Date()},
-  ...recentDocs.filter(d=>!(d.name===name&&d.kind===kind))].slice(0,20);
+ if(typeof vaultRecordDoc==="function"){vaultRecordDoc(name,size,tool,kind);return}
+ pendingDocs=[{name,size,tool,kind,when:new Date()},
+  ...pendingDocs.filter(d=>!(d.name===name&&d.kind===kind))].slice(0,20);
 }
 function setState(kind,text){
  const box=$("#stateBox");if(!box)return;
@@ -2315,7 +2339,7 @@ function profileInfo(){
 $("#signInBtn").onclick=profileInfo;
 $("#getStartedBtn").onclick=()=>{if(profileName){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}else profileInfo()};
 $("#headSearch").onclick=()=>{view="home";render();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#search").focus(),350)};
-const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Recent tools, favorites, your local profile name and document names/sizes shown in the dashboard live only in this app session on your device; the files themselves are not stored. Close the tab and they are gone.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p><p>Sponsored cards are clearly labelled. Impression/click counts for sponsor slots and any Pro status are kept only in this device\u2019s local storage; if the owner enables AdsGram inside Telegram, that ad network\u2019s own privacy terms apply to the ads it serves.</p>";
+const PRIVACY="<p><b>Your files never leave your device.</b> Every ToolKit tool — PDF, image, video, audio, text and QR — runs inside your browser or Telegram WebView. Files you open are processed in memory on your phone/computer and are never uploaded, stored on a server, or seen by us.</p><p>Document names/sizes and private sponsor notes are stored on this device only as AES-256-GCM ciphertext, unlocked with your owner key (PBKDF2-HMAC-SHA256, 150,000 iterations); the key itself is never stored. Recent tools, favorites and your local profile name live only in this session; the files themselves are never stored.</p><p>ToolKit loads open-source libraries and fonts from public CDNs to run; those requests do not include your files or document contents.</p><p>Sponsored cards are clearly labelled. Impression/click counts for sponsor slots and any Pro status are kept only in this device\u2019s local storage; if the owner enables AdsGram inside Telegram, that ad network\u2019s own privacy terms apply to the ads it serves.</p>";
 const TERMS="<p>ToolKit is provided free, as-is, for personal and business document tasks. Because processing happens on your device, you are responsible for keeping your original files and any passwords you set — a forgotten PDF password cannot be recovered by us.</p><p>Only process files you have the right to use, and check converted documents before relying on them for legal, financial or official purposes (PDF to Word, for example, is best for text-based PDFs).</p><p>© 2026 ToolKit by Siddarth Anand Benagi.</p>";
 $$("[data-footnav]").forEach(b=>b.onclick=()=>{
  const n=b.dataset.footnav;
@@ -2337,11 +2361,11 @@ function docRows(list){
  return list.map(d=>'<div class="docrow"><div><b>'+esc(d.name)+'</b><br><span>'+esc(d.kind)+" · "+esc(d.tool)+'</span></div><span>'+fmtB(d.size)+" · "+d.when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</span></div>").join("");
 }
 function renderDash(){
- const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["sponsors","◉ Sponsor Stats"],["admin","🔐 Owner Admin"],["settings","⚙ Settings"],["account","👤 Account"]];
+ const side=[["home","▦ Dashboard"],["recent","🔒 Recent Files"],["docs","🔒 My Documents"],["favorites","★ Favorites"],["sponsors","🔐 Sponsor Stats"],["admin","🔐 Owner Admin"],["settings","⚙ Settings"],["account","👤 Account"]];
  let body="";
  if(dashView==="home"){
   body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to ToolKit")+"</h2>"+
-  '<p class="sub">Your on-device dashboard. Files themselves are never stored — only names & sizes from this session.</p>'+
+  '<p class="sub">Your on-device dashboard. Files themselves are never stored — names & sizes stay encrypted behind your owner key.</p>'+
   '<div class="statgrid"><div class="stat"><b>'+usedTools.size+'</b><span>Tools used</span>'+ubars(usedTools.size)+'</div>'+
   '<div class="stat"><b>'+processedCount+'</b><span>Files processed</span>'+ubars(processedCount)+'</div>'+
   '<div class="stat"><b>'+favorites.size+'</b><span>Favorites</span>'+ubars(favorites.size)+'</div></div>'+
@@ -2352,39 +2376,40 @@ function renderDash(){
    :'<div class="empty">No tools used yet this session.</div>')+
   "<div class='dochead' style='margin-top:26px'><h3 style='margin:0'>Recent documents</h3>"+
   (docsUnlocked?'<button class="btn small" id="lockDocsBtn" type="button">🔒 Lock documents</button>':"")+"</div>"+
-  /* While locked the home screen shows a count only — no document
-     names or metadata are output at all. */
+  /* While locked, zero document metadata is output at all. */
   (docsUnlocked
    ?(docsKeySuccess?keySuccessHTML():"")+'<div style="margin-top:12px">'+docRows(recentDocs.slice(0,5))+"</div>"
-   :'<div style="margin-top:12px">'+lockedDocsHTML(recentDocs.length)+"</div>");
+   :'<div style="margin-top:12px">'+lockedDocsHTML()+"</div>");
  }else if(dashView==="recent"){
   body=docsUnlocked
-   ?unlockedDocsHTML("Recent Files","Inputs and results from this session — metadata only, files are not stored.",recentDocs)
-   :docsGateHTML("Recent Files",recentDocs.length);
+   ?unlockedDocsHTML("Recent Files","Inputs and results — names & sizes only, encrypted on this device. Files themselves are not stored.",recentDocs)
+   :docsGateHTML("Recent Files");
  }else if(dashView==="docs"){
   const results=recentDocs.filter(d=>d.kind==="Result");
   body=docsUnlocked
-   ?unlockedDocsHTML("My Documents","Results you created this session. Download them from the tool — ToolKit keeps no copy.",results)
-   :docsGateHTML("My Documents",results.length);
+   ?unlockedDocsHTML("My Documents","Results you created — names & sizes only, encrypted on this device. Download files from the tool; ToolKit keeps no copy.",results)
+   :docsGateHTML("My Documents");
  }else if(dashView==="favorites"){
   body="<h2>Favorites</h2><p class='sub'>Your starred tools.</p>"+
    (favorites.size?'<div class="grid">'+[...favorites].map(id=>cardHTML(byId(id))).join("")+"</div>"
     :'<div class="empty">No favorites yet — tap ☆ on any tool card.</div>');
  }else if(dashView==="sponsors"){
-  body=(typeof sponsorStatsHTML==="function")?sponsorStatsHTML():"<h2>Sponsor Stats</h2>";
+  body=(typeof adminUnlocked!=="undefined"&&adminUnlocked&&typeof sponsorStatsHTML==="function")
+   ?sponsorStatsHTML()
+   :(typeof adminPinHTML==="function"?adminPinHTML("Sponsor Stats"):"<h2>Sponsor Stats</h2>");
  }else if(dashView==="admin"){
   body=(typeof adminHTML==="function")?adminHTML():"<h2>Owner Admin</h2>";
  }else if(dashView==="settings"){
   body="<h2>Settings</h2><p class='sub'>Accent colour for this session, and local data controls.</p><h3>Theme accent</h3>"+
   '<div class="accentrow">'+[["#7047EB","#5B35CF","Purple"],["#2563EB","#1D4ED8","Blue"],["#0F766E","#115E59","Teal"],["#E11D63","#BE185D","Rose"]]
    .map(a=>'<button class="accent" data-accent="'+a[0]+"|"+a[1]+'" style="background:'+a[0]+'" aria-label="'+a[2]+' accent" title="'+a[2]+'"></button>').join("")+"</div>"+
-  "<h3 style='margin-top:28px'>Local data</h3><p class='sub'>Clears recent tools, favorites, document list, stats and your profile name from this session.</p>"+
+  "<h3 style='margin-top:28px'>Local data</h3><p class='sub'>Clears recent tools, favorites and your profile name from this session. Encrypted documents and private notes are erased only from Owner Admin → Security, behind your key.</p>"+
   '<button class="btn" id="clearData" type="button">Clear local data</button>';
  }else{
   body="<h2>Account</h2><p class='sub'>Local profile — no account needed, everything stays on your device.</p>"+
   '<label class="f">Profile name<input class="in" id="acctName" value="'+esc(profileName)+'" placeholder="Your name"></label>'+
   '<div class="btnrow"><button class="btn primary" id="acctSave" type="button">Save name</button></div>'+
-  "<p class='sub' style='margin-top:20px'>There is no password, email or server account. Your files are processed on this device and never uploaded.</p>";
+  "<p class='sub' style='margin-top:20px'>There is no email or server account. Your owner key lives only on this device/browser and guards Documents, Sponsor Stats and Owner Admin. Your files are processed on this device and never uploaded.</p>";
  }
  $("#dashWrap").innerHTML='<div class="dash"><aside class="dashside">'+
   side.map(([k,n])=>'<button data-dash="'+k+'" class="'+(dashView===k?"on":"")+'">'+n+"</button>").join("")+
@@ -2397,10 +2422,11 @@ function renderDash(){
  $$("[data-accent]").forEach(b=>b.onclick=()=>{const[a,d]=b.dataset.accent.split("|");
   document.documentElement.style.setProperty("--purple",a);
   document.documentElement.style.setProperty("--purple-d",d);haptic()});
- const cd=$("#clearData");if(cd)cd.onclick=()=>{recent=[];favorites.clear();recentDocs=[];usedTools.clear();
+ const cd=$("#clearData");if(cd)cd.onclick=()=>{recent=[];favorites.clear();usedTools.clear();
   processedCount=0;profileName="";$("#signInBtn").textContent="Sign In";$("#getStartedBtn").textContent="Get Started";
   status("");renderDash();haptic("medium");toast("Local data cleared")};
- if(typeof bindSponsorStats==="function")bindSponsorStats();
+ if(dashView==="sponsors"&&typeof adminUnlocked!=="undefined"&&adminUnlocked&&typeof bindSponsorStats==="function")bindSponsorStats();
+ if(dashView==="sponsors"&&!(typeof adminUnlocked!=="undefined"&&adminUnlocked)&&typeof bindKeyGate==="function")bindKeyGate("admin");
  if(dashView==="admin"&&typeof bindAdmin==="function")bindAdmin();
  const ldb=$("#lockDocsBtn");
  if(ldb)ldb.onclick=()=>{lockDocuments();renderDash();haptic();toast("Documents locked 🔒")};
@@ -2515,6 +2541,19 @@ let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});          /* all-time tot
 let sponsorDaily=LS.get("toolkit_sponsor_daily_v1",{});          /* per-day: {"YYYY-MM-DD":{slot:{impressions,clicks}}} */
 let adminBookings=LS.get("toolkit_admin_bookings_v1",[]);        /* Owner Admin bookings saved on this device */
 if(!Array.isArray(adminBookings))adminBookings=[];
+/* If a vault already exists, private notes/price must never sit in plain
+   storage: capture them in memory for the next unlock, then strip. */
+let legacyBookingPrivate={};
+try{
+ if(LS.get("toolkit_vault_v2",null)){
+  let stripped=false;
+  adminBookings.forEach(b=>{
+   if(b&&(b.notes||b.price)){legacyBookingPrivate[b.id]={notes:String(b.notes||""),price:+b.price||0};stripped=true}
+   if(b){delete b.notes;delete b.price}
+  });
+  if(stripped)LS.set("toolkit_admin_bookings_v1",adminBookings);
+ }
+}catch(e){}
 function bookingKey(b){return b&&b.id?("id:"+b.id):JSON.stringify([b&&b.slot,b&&b.sponsor,b&&b.startDate,b&&b.endDate,b&&b.title,b&&b.url])}
 /* Effective bookings = published SPONSOR_CONFIG defaults merged with this
    device's Owner Admin bookings (admin copy wins on the same id/key). */
@@ -2527,7 +2566,7 @@ function effectiveBookings(){
  return out;
 }
 let proUntil=+LS.get("toolkit_pro_until",0)||0;
-let sponsorRotation=0,interstitialShown=false,adsgramLoading=null,stickyDismissed=false;
+let sponsorRotation=0,interstitialShown=false,stickyDismissed=false;
 const countedThisSession=new Set();
 
 /* Pro entitlement: local timestamp, optionally granted via bot deep link
@@ -2840,24 +2879,13 @@ function renderAdvertise(){
  $$("[data-book-slot]").forEach(b=>b.onclick=()=>openBooking(b.dataset.bookSlot));
 }
 
-/* ---------- AdsGram (lazy, only when a block id is configured) ---------- */
-function loadAdsGram(){
- if(window.Adsgram)return Promise.resolve(window.Adsgram);
- if(adsgramLoading)return adsgramLoading;
- adsgramLoading=new Promise((resolve,reject)=>{
-  const sc=document.createElement("script");
-  sc.src="https://sad.adsgram.ai/js/sad.min.js";
-  sc.onload=()=>window.Adsgram?resolve(window.Adsgram):reject(new Error("AdsGram SDK unavailable"));
-  sc.onerror=()=>reject(new Error("AdsGram SDK failed to load"));
-  document.head.appendChild(sc);
- });
- return adsgramLoading;
-}
+/* ---------- AdsGram (disabled until a pinned SDK build exists) ----------
+   The AdsGram SDK is unpinned remote JavaScript; loading it would let a
+   third party run code in every visitor's browser next to the owner
+   vault. It stays off — house/sponsor cards only — until a pinned,
+   integrity-checked SDK build is added deliberately. */
 async function showAdsGram(blockId){
- const sdk=await loadAdsGram();
- const controller=sdk.init({blockId:String(blockId)});
- const result=await controller.show();
- return result;
+ throw new Error("AdsGram disabled until a pinned SDK build is added");
 }
 async function maybeInterstitial(){
  if(interstitialShown||isPro()||!SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)return;
@@ -2869,7 +2897,7 @@ async function watchRewardAd(){
  const blockId=SPONSOR_CONFIG.ADSGRAM_REWARD_BLOCK_ID||SPONSOR_CONFIG.ADSGRAM_BLOCK_ID;
  if(!blockId){
   openInfo("Watch ad → Pro for 24h","Reward ads launching with the Telegram bot",
-   "<p>Rewarded ads run through AdsGram inside Telegram. They switch on as soon as the owner adds an <code>ADSGRAM_BLOCK_ID</code> in <code>SPONSOR_CONFIG</code> — until then, every tool stays free with sponsor cards, and nothing is locked behind an ad.</p>"+
+   "<p>Rewarded ads run through AdsGram inside Telegram. They switch on once the owner adds an <code>ADSGRAM_BLOCK_ID</code> and a pinned, integrity-checked AdsGram SDK build — until then, every tool stays free with sponsor cards, and nothing is locked behind an ad.</p>"+
    '<div class="btnrow"><button class="btn primary" id="rewardWaitBtn" type="button">Join the Pro waitlist</button></div>');
   $("#rewardWaitBtn").onclick=()=>{LS.set("toolkit_pro_waitlist",true);closeInfo();toast("You're on the Pro waitlist ✓")};
   return;
@@ -3012,21 +3040,45 @@ function bindSponsorStats(){
  };
 }
 
-/* ---------- Owner key gate: Documents + Owner Admin (this device) ----------
-   One owner key (8-16 printable characters, no spaces, never hardcoded) guards both
-   areas, but each unlocks separately for the session. The key is
-   stored only as a SHA-256 hash in localStorage; the storage name
-   keeps its legacy "pin" wording so a PIN set earlier still unlocks.
-   Wrong tries share one counter: 5 fails = 60s lockout. "Forgot key?"
-   reset clears only the hash + lockout (bookings/stats are kept) and
-   forces setting a new key. Bookings saved in Owner Admin merge over
-   SPONSOR_CONFIG defaults on this device; publishing for ALL visitors
-   needs the exported config pushed to GitHub (static site, no server). */
-let adminUnlocked=false,adminEditId=null,adminConfirmKey="",adminPinMode="";
-let adminKeySuccess=false,keyResetFor="",keyGateNotice=null;
+/* ---------- Owner vault: Documents + Sponsor Stats + Owner Admin ----------
+   Hardened, device-local security (static site, no server):
+   - Owner key (8-16 chars, symbols ok, never hardcoded, never stored)
+     -> PBKDF2-HMAC-SHA256, 150,000 iterations, random 16-byte salt.
+     Only a verifier hash + the data key wrapped (AES-256-GCM) under a
+     separately derived key are stored. Constant-time comparison.
+   - Recovery code (XXXX-XXXX-XXXX-XXXX) shown ONCE at setup / key
+     change; only its PBKDF2 verifier + wrapped data key are stored.
+     There is NO unauthenticated reset: forgot key -> recovery code,
+     or erase private data (data loss, never a bypass).
+   - Documents metadata + booking private notes/price are AES-256-GCM
+     ciphertext in localStorage; decrypted only in memory after unlock
+     and wiped on lock. Public sponsor fields stay readable so ads run.
+   - Lockout: 5 wrong tries -> 60s, doubling (120/240/480, cap 15 min),
+     persisted across reloads. Auto-lock: 5 min idle, tab hidden >30s,
+     leaving the dashboard, opening a tool, page hide, Lock button.
+     Unlock state is memory-only, never persisted.
+   - Legacy SHA-256 key holders unlock once, then must upgrade
+     (PBKDF2 + recovery code + encrypt existing private data).
+   Honest limit: with no server, someone who copies this browser's
+   storage can attack the ciphertext offline — PBKDF2 slows that down,
+   so a long unique key + a locked device are what keep it safe. */
+let adminUnlocked=false,adminEditId=null,adminConfirmKey="";
+let adminKeySuccess=false,keyGateNotice=null,adminSecurityMode="",secNotice=null;
+let gateStep=null;            /* {area,step:"forgot"|"erase"|"upgrade"|"newkey"} */
+let recoveryAuth=null;        /* {area,dekRaw} after recovery code verified */
+let pendingRecovery=null;     /* {code,area,context,newKey} shown once, tick to finish */
+let gateBusy=false,gateCountdownTimer=null;
+let vaultDekRaw=null,vaultDekKey=null,privateData=null;
+let adminIdleTimer=null,lastAdminActivity=0,sessionPrevUnlock=0;
+let privatePersistChain=Promise.resolve();
 const ADMIN_GITHUB_EDIT="https://github.com/aicassaiin-create/pdf-kit-mini-app/edit/main/index.html";
-const KEY_DEVICE_NOTE="Your key is stored only on this device/browser — set it separately in the app and on the website link.";
+const KEY_DEVICE_NOTE="Your key and recovery code work only on this device/browser — set them separately in the app and on the website link. There is no server and no reset: keep the recovery code saved offline.";
+const VAULT_LS="toolkit_vault_v2",PRIVATE_LS="toolkit_private_v2",LOCK_LS="toolkit_admin_lock_v1";
+const PBKDF2_ITER=150000;
+const cryptoOK=()=>!!(window.crypto&&crypto.subtle&&crypto.getRandomValues&&window.TextEncoder);
 function adminPinHash(){const v=LS.get("toolkit_admin_pin_hash_v1","");return typeof v==="string"?v:""}
+function vaultRecord(){const v=LS.get(VAULT_LS,null);return v&&v.v===2&&v.key&&v.recovery?v:null}
+function hasOwnerKey(){return !!vaultRecord()||!!adminPinHash()}
 /* Mobile keyboards add stray spaces — strip all whitespace before
    validation/hashing so " ab12 cd34 " and "ab12cd34" are the same key. */
 function normalizeKey(v){return String(v||"").replace(/\s+/g,"")}
@@ -3036,37 +3088,277 @@ function validKeyFormat(pin){
  const n=[...pin].length;
  return n>=8&&n<=16&&!/[\s\p{Cc}\p{Cf}]/u.test(pin);
 }
+const b64enc=bytes=>{let s="";const b=new Uint8Array(bytes);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};
+const b64dec=str=>Uint8Array.from(atob(String(str||"")),c=>c.charCodeAt(0));
+function ctEq(a,b){
+ if(!a||!b||a.length!==b.length)return false;
+ let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];
+ return diff===0;
+}
+const randBytes=n=>crypto.getRandomValues(new Uint8Array(n));
+/* PBKDF2-HMAC-SHA256 -> 512 bits: first half wraps the data key,
+   second half is hashed into the stored verifier. */
+async function deriveCredential(secret,salt,iter){
+ const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveBits"]);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits(
+  {name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:iter||PBKDF2_ITER},base,512));
+ const kekRaw=bits.slice(0,32),verifierIn=bits.slice(32,64);bits.fill(0);
+ const verifier=new Uint8Array(await crypto.subtle.digest("SHA-256",verifierIn));verifierIn.fill(0);
+ const kek=await crypto.subtle.importKey("raw",kekRaw,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+ kekRaw.fill(0);
+ return{kek,verifier};
+}
+async function makeCredential(secret,dekRaw){
+ const salt=randBytes(16);
+ const{kek,verifier}=await deriveCredential(secret,salt,PBKDF2_ITER);
+ const iv=randBytes(12);
+ const wrapped=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},kek,dekRaw));
+ return{salt:b64enc(salt),verifier:b64enc(verifier),wrapIv:b64enc(iv),wrappedDek:b64enc(wrapped)};
+}
+/* Returns the unwrapped data key, or null on wrong secret / tampering. */
+async function verifyCredential(secret,cred,iter){
+ try{
+  const{kek,verifier}=await deriveCredential(secret,b64dec(cred.salt),iter);
+  if(!ctEq(verifier,b64dec(cred.verifier)))return null;
+  const dek=new Uint8Array(await crypto.subtle.decrypt(
+   {name:"AES-GCM",iv:b64dec(cred.wrapIv)},kek,b64dec(cred.wrappedDek)));
+  return dek.length===32?dek:null;
+ }catch(e){return null}
+}
+function generateRecoveryCode(){
+ const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; /* 31 unambiguous chars */
+ let out="";
+ while(out.length<16){
+  const b=randBytes(24);
+  for(let i=0;i<b.length&&out.length<16;i++)if(b[i]<248)out+=chars[b[i]%31];
+ }
+ return out.replace(/(.{4})(?=.)/g,"$1-");
+}
+const normalizeRecovery=v=>String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const validRecoveryFormat=v=>/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{16}$/.test(normalizeRecovery(v));
+/* Legacy (pre-vault) key check — used once, only to force the upgrade. */
 function fnvHex(text){
  let h1=0x811c9dc5,h2=0x01000193;
  for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31)}
  return "fnv:"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
 }
-async function sha256Hex(text){
+async function legacyKeyMatches(pin){
+ const stored=adminPinHash();if(!stored)return false;
+ let primary="";
  try{
-  if(window.crypto&&crypto.subtle&&window.TextEncoder){
-   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(cryptoOK()){
+   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin));
+   primary=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
   }
- }catch(e){/* SubtleCrypto can reject in some WebViews — fall through. */}
- /* Non-secure contexts (file://) have no SubtleCrypto; still never store the key itself. */
- return fnvHex(text);
+ }catch(e){}
+ const enc=new TextEncoder();
+ return ctEq(enc.encode(primary),enc.encode(stored))||ctEq(enc.encode(fnvHex(pin)),enc.encode(stored));
 }
-/* Match either hash form: a key set where SubtleCrypto was unavailable
-   (fnv: hash) must still unlock where SHA-256 is available, and the
-   stored hash is then upgraded to SHA-256 on success. */
-async function keyMatches(pin){
- const stored=adminPinHash();
- if(!stored)return false;
- const primary=await sha256Hex(pin);
- if(primary===stored)return true;
- if(fnvHex(pin)===stored){
-  if(primary.indexOf("fnv:")!==0)LS.set("toolkit_admin_pin_hash_v1",primary);
-  return true;
+/* ----- lockout: 5 fails -> 60s, doubling, cap 15 min, persisted ----- */
+function adminLock(){
+ const v=LS.get(LOCK_LS,{});
+ return{fails:+v.fails||0,until:+v.until||0,level:+v.level||0,totalFails:+v.totalFails||0};
+}
+function setAdminLock(v){LS.set(LOCK_LS,v)}
+function lockSecsLeft(){return Math.max(0,Math.ceil((adminLock().until-Date.now())/1000))}
+function registerFail(){
+ const cur=adminLock();cur.totalFails++;cur.fails++;
+ if(cur.fails>=5){
+  const secs=Math.min(900,60*Math.pow(2,cur.level));
+  cur.level++;cur.fails=0;cur.until=Date.now()+secs*1000;
+  setAdminLock(cur);return{lockedSecs:secs,triesLeft:0};
  }
- return false;
+ setAdminLock(cur);return{lockedSecs:0,triesLeft:5-cur.fails};
 }
-function adminLock(){const v=LS.get("toolkit_admin_lock_v1",{fails:0,until:0});return v&&typeof v==="object"?v:{fails:0,until:0}}
-function setAdminLock(v){LS.set("toolkit_admin_lock_v1",v)}
+function clearLockout(){const cur=adminLock();setAdminLock({fails:0,until:0,level:0,totalFails:cur.totalFails})}
+const fmtWait=s=>s>=120?Math.ceil(s/60)+" min":s+"s";
+/* ----- encrypted private data (docs metadata + booking notes/price) ----- */
+const defaultPrivate=()=>({docs:[],bookingPrivate:{},meta:{}});
+function serializeDocs(list){
+ return(list||[]).slice(0,20).map(d=>({name:String(d.name||"").slice(0,300),
+  size:+d.size||0,tool:String(d.tool||"").slice(0,80),kind:String(d.kind||"").slice(0,20),
+  when:(d.when instanceof Date?d.when:new Date(d.when||Date.now())).toISOString()}));
+}
+function deserializeDocs(list){
+ return(Array.isArray(list)?list:[]).slice(0,20).map(d=>({name:String(d.name||""),
+  size:+d.size||0,tool:String(d.tool||""),kind:String(d.kind||""),
+  when:new Date(d.when||Date.now())})).filter(d=>d.name);
+}
+async function setDek(dekRaw){
+ vaultDekRaw=dekRaw.slice();
+ vaultDekKey=await crypto.subtle.importKey("raw",vaultDekRaw,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+}
+function wipeSessionSecrets(){
+ if(vaultDekRaw)vaultDekRaw.fill(0);
+ vaultDekRaw=null;vaultDekKey=null;privateData=null;
+ if(recoveryAuth&&recoveryAuth.dekRaw)recoveryAuth.dekRaw.fill(0);
+ recoveryAuth=null;pendingRecovery=null;
+ if(gateStep&&(gateStep.step==="newkey"||gateStep.step==="upgrade"))gateStep=null;
+}
+function persistPrivate(){
+ if(!vaultDekKey||!privateData)return Promise.resolve(false);
+ const key=vaultDekKey,plain=new TextEncoder().encode(JSON.stringify(privateData));
+ privatePersistChain=privatePersistChain.then(async()=>{
+  try{
+   const iv=randBytes(12);
+   const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain));
+   const blob={v:2,iv:b64enc(iv),ct:b64enc(ct)};
+   LS.set(PRIVATE_LS,blob);
+   const back=LS.get(PRIVATE_LS,null);
+   return!!(back&&back.ct===blob.ct);
+  }catch(e){return false}
+ });
+ return privatePersistChain;
+}
+async function decryptPrivate(){
+ await privatePersistChain;
+ const blob=LS.get(PRIVATE_LS,null);
+ if(!blob)return defaultPrivate();
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64dec(blob.iv)},vaultDekKey,b64dec(blob.ct));
+ const data=JSON.parse(new TextDecoder().decode(plain));
+ if(!data||typeof data!=="object")throw new Error("bad private data");
+ return{docs:Array.isArray(data.docs)?data.docs:[],
+  bookingPrivate:data.bookingPrivate&&typeof data.bookingPrivate==="object"?data.bookingPrivate:{},
+  meta:data.meta&&typeof data.meta==="object"?data.meta:{}};
+}
+function stripBookingsStorage(){
+ LS.set("toolkit_admin_bookings_v1",adminBookings.map(b=>{
+  const copy=Object.assign({},b);delete copy.notes;delete copy.price;return copy;
+ }));
+}
+function mergePendingAndLegacy(){
+ const merged=[...serializeDocs(pendingDocs),...(privateData.docs||[])];
+ const seen=new Set();
+ privateData.docs=merged.filter(d=>{
+  const k=d.name+"|"+d.kind;if(seen.has(k))return false;seen.add(k);return true;
+ }).slice(0,20);
+ pendingDocs=[];
+ Object.entries(legacyBookingPrivate||{}).forEach(([id,p])=>{
+  if(!privateData.bookingPrivate[id])privateData.bookingPrivate[id]=p;
+ });
+ legacyBookingPrivate={};
+ adminBookings.forEach(b=>{
+  if(b&&(b.notes||b.price)&&!privateData.bookingPrivate[b.id])
+   privateData.bookingPrivate[b.id]={notes:String(b.notes||""),price:+b.price||0};
+  if(b){delete b.notes;delete b.price}
+ });
+ stripBookingsStorage();
+}
+function applyBookingPrivate(){
+ adminBookings.forEach(b=>{
+  const p=privateData&&privateData.bookingPrivate[b.id];
+  b.notes=p?String(p.notes||""):"";b.price=p?+p.price||0:0;
+ });
+}
+function syncBookingPrivate(){
+ if(!privateData)return;
+ privateData.bookingPrivate={};
+ adminBookings.forEach(b=>{
+  if(b.notes||b.price)privateData.bookingPrivate[b.id]={notes:String(b.notes||""),price:+b.price||0};
+ });
+}
+function vaultRecordDoc(name,size,tool,kind){
+ const entry={name:String(name||""),size:+size||0,tool:String(tool||""),kind:String(kind||""),when:new Date()};
+ if(docsUnlocked&&privateData){
+  recentDocs=[entry,...recentDocs.filter(d=>!(d.name===entry.name&&d.kind===entry.kind))].slice(0,20);
+  privateData.docs=serializeDocs(recentDocs);
+  persistPrivate();
+ }else{
+  /* Held in memory only until the owner unlocks, then saved encrypted. */
+  pendingDocs=[entry,...pendingDocs.filter(d=>!(d.name===entry.name&&d.kind===entry.kind))].slice(0,20);
+ }
+}
+/* Establish an unlocked session for one area (the other stays locked). */
+async function establishSession(area,dekRaw,freshPrivate){
+ await setDek(dekRaw);
+ try{
+  privateData=freshPrivate?defaultPrivate():await decryptPrivate();
+ }catch(e){
+  wipeSessionSecrets();
+  throw new Error("Encrypted private data could not be opened (storage may be corrupted or tampered with). The only way back is Erase private data below.");
+ }
+ mergePendingAndLegacy();
+ /* Unlocking a second area must not strip the first area's session. */
+ if(adminUnlocked)applyBookingPrivate();
+ if(docsUnlocked)recentDocs=deserializeDocs(privateData.docs);
+ sessionPrevUnlock=+privateData.meta.lastUnlockAt||0;
+ privateData.meta.lastUnlockAt=Date.now();
+ if(!(await persistPrivate())){
+  wipeSessionSecrets();
+  throw new Error("Private data could not be saved on this device — browser storage may be blocked (private mode?). Allow storage, then try again.");
+ }
+ clearLockout();gateStep=null;keyGateNotice=null;
+ if(area==="admin"){adminUnlocked=true;applyBookingPrivate();armAdminIdle()}
+ else{docsUnlocked=true;recentDocs=deserializeDocs(privateData.docs);armDocsIdle()}
+}
+function vaultLockDocuments(){
+ if(docsUnlocked&&privateData&&vaultDekKey){
+  privateData.docs=serializeDocs(recentDocs);persistPrivate();
+ }
+ docsUnlocked=false;docsKeySuccess=false;recentDocs=[];
+ if(docsIdleTimer){clearTimeout(docsIdleTimer);docsIdleTimer=null}
+ if(!adminUnlocked)wipeSessionSecrets();
+}
+function lockAdmin(){
+ adminBookings.forEach(b=>{if(b){delete b.notes;delete b.price}});
+ adminUnlocked=false;adminKeySuccess=false;adminEditId=null;adminConfirmKey="";
+ adminSecurityMode="";secNotice=null;
+ if(pendingRecovery&&(pendingRecovery.context==="change"||pendingRecovery.context==="regen"))
+  pendingRecovery=null;
+ if(adminIdleTimer){clearTimeout(adminIdleTimer);adminIdleTimer=null}
+ if(!docsUnlocked)wipeSessionSecrets();
+}
+function lockOwnerAreas(){
+ vaultLockDocuments();lockAdmin();wipeSessionSecrets();
+}
+function armAdminIdle(){
+ if(adminIdleTimer)clearTimeout(adminIdleTimer);
+ lastAdminActivity=Date.now();
+ adminIdleTimer=setTimeout(()=>{
+  if(!adminUnlocked)return;
+  lockAdmin();
+  if(view==="dashboard"){renderDash();toast("Owner Admin locked — 5 minutes idle 🔒")}
+ },DOCS_IDLE_MS);
+}
+["pointerdown","keydown","touchstart","wheel"].forEach(ev=>
+ document.addEventListener(ev,()=>{
+  if(adminUnlocked&&Date.now()-lastAdminActivity>10000)armAdminIdle();
+ },{passive:true}));
+/* Auto-lock when the tab/app is hidden for more than 30 seconds. */
+let hiddenAt=0,hiddenTimer=null;
+function lockForHidden(){
+ if(!docsUnlocked&&!adminUnlocked&&!pendingRecovery&&!recoveryAuth)return;
+ lockOwnerAreas();
+ if(view==="dashboard"){renderDash();toast("Locked — app was hidden 🔒")}
+}
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  hiddenAt=Date.now();
+  hiddenTimer=setTimeout(lockForHidden,30000);
+ }else{
+  if(hiddenTimer){clearTimeout(hiddenTimer);hiddenTimer=null}
+  if(hiddenAt&&Date.now()-hiddenAt>30000)lockForHidden();
+  hiddenAt=0;
+ }
+});
+window.addEventListener("pagehide",()=>{
+ lockOwnerAreas();
+ if(view==="dashboard")renderDash();
+});
+/* Erase = data loss, never a bypass. Public sponsor config/bookings stay. */
+function erasePrivateData(area){
+ LS.del(VAULT_LS);LS.del(PRIVATE_LS);LS.del("toolkit_admin_pin_hash_v1");LS.del(LOCK_LS);
+ LS.del("toolkit_sponsor_stats_v1");LS.del("toolkit_sponsor_daily_v1");
+ sponsorStats={};sponsorDaily={};countedThisSession.clear();
+ pendingDocs=[];recentDocs=[];legacyBookingPrivate={};
+ adminBookings.forEach(b=>{if(b){delete b.notes;delete b.price}});
+ stripBookingsStorage();
+ docsUnlocked=false;adminUnlocked=false;docsKeySuccess=false;adminKeySuccess=false;
+ adminEditId=null;adminConfirmKey="";adminSecurityMode="";secNotice=null;gateStep=null;
+ wipeSessionSecrets();
+ keyGateNotice={area:area,msg:"Private data erased ✓ Documents list, private notes/prices, sponsor counters, key and recovery code are gone from this device. Public sponsor bookings were kept. Create a new owner key below."};
+ renderDash();haptic("medium");toast("Private data erased");
+}
 function bookingDays(b){
  const p=s=>String(s||"").split("-").map(Number),a=p(b.startDate),c=p(b.endDate);
  if(a.length!==3||c.length!==3||!a[0]||!c[0])return 1;
@@ -3087,7 +3379,11 @@ function cleanBooking(raw){
   imageEmoji:String(raw.imageEmoji||"📣").slice(0,4)};
 }
 function applyAdminBookings(msg){
- LS.set("toolkit_admin_bookings_v1",adminBookings);
+ /* Public fields in plain storage (ads must render); notes/price only
+    inside the encrypted private blob. */
+ syncBookingPrivate();
+ stripBookingsStorage();
+ persistPrivate();
  const res=$("#sponsorResult");if(res)res.innerHTML="";
  refreshMonetization();
  if($("#sheet")&&$("#sheet").classList.contains("open"))showToolSponsor();
@@ -3103,13 +3399,12 @@ function slotAdminStatus(slot){
  return{state:"house",badge:"○ Open",who:"House ad today",detail:"no booking — slot is open"};
 }
 function keySuccessHTML(){
- return '<p class="successbanner" role="status">✓ Key set and test-unlocked — it works on this device. '+
-  "The same key unlocks Documents and Owner Admin, each separately.</p>";
+ return '<p class="successbanner" role="status">✓ Key set, recovery code saved, private data encrypted — it works on this device. '+
+  "The same key unlocks Documents, Sponsor Stats and Owner Admin, each separately.</p>";
 }
-function lockedDocsHTML(count){
+function lockedDocsHTML(){
  return '<div class="lockeddocs"><div class="lockicon" aria-hidden="true">🔒</div>'+
-  "<p><b>Documents are private.</b> "+count+(count===1?" document":" documents")+
-  " this session — names stay hidden until you unlock with your owner key.</p>"+
+  "<p><b>Documents are private and encrypted.</b> Names stay hidden — in the page and in storage — until you unlock with your owner key.</p>"+
   '<button class="btn" id="unlockDocsBtn" type="button">Unlock documents</button></div>';
 }
 function unlockedDocsHTML(title,sub,list){
@@ -3117,69 +3412,239 @@ function unlockedDocsHTML(title,sub,list){
   '<button class="btn small" id="lockDocsBtn" type="button">🔒 Lock documents</button></div>'+
   '<div style="margin-top:16px">'+(docsKeySuccess?keySuccessHTML():"")+docRows(list)+"</div>";
 }
-/* Shared lock-screen form for area "admin" | "docs". States are kept
-   distinct in words: key not set yet / wrong key (tries left) / locked. */
-function keyGateFormHTML(area){
- const p=area; /* id prefix: adminPin… / docsPin… */
- const hasKey=!!adminPinHash();
- const setting=!hasKey||(area==="admin"&&adminPinMode==="set");
- const lock=adminLock(),locked=!setting&&lock.until>Date.now();
- const secs=locked?Math.ceil((lock.until-Date.now())/1000):0;
- const triesLeft=Math.max(0,5-(lock.fails||0));
- const keyField=(id,label,dis)=>'<label class="f">'+label+'<span class="pinrow">'+
+/* ----- recovery code display (shown once, tick before finishing) ----- */
+function recoveryDisplayHTML(prefix){
+ const ctx=pendingRecovery.context;
+ return '<div class="lockcard" style="max-width:560px"><div class="lockicon" aria-hidden="true">🗝️</div>'+
+  "<h3>Save your recovery code</h3>"+
+  '<p class="locksub"><b>Save this offline — it is the only way back if you forget your key.</b> '+
+  "Write it on paper or keep it in a password manager. It is shown only once, it replaces any older recovery code, and there is no reset without it."+
+  (ctx==="setup"||ctx==="upgrade"?" If you leave this screen for more than 30 seconds, setup restarts and a new code is generated.":"")+"</p>"+
+  '<div class="recoverycode" aria-label="Recovery code">'+esc(pendingRecovery.code)+"</div>"+
+  '<div class="btnrow" style="margin-top:0"><button class="btn small" type="button" id="'+prefix+'RecoveryCopy">Copy code</button></div>'+
+  '<label class="checkrow"><input type="checkbox" id="'+prefix+'RecoverySaved" aria-label="I saved my recovery code offline"> I saved it offline, somewhere only I can reach.</label>'+
+  '<p class="adminerr" id="'+prefix+'RecoveryErr" role="alert"></p>'+
+  '<div class="btnrow"><button class="btn primary" type="button" id="'+prefix+'RecoveryFinish" disabled>'+
+  (ctx==="regen"?"Finish — new recovery code active":ctx==="change"?"Finish — new key active":"Finish setup & unlock")+"</button>"+
+  '<button class="btn" type="button" id="'+prefix+'RecoveryCancel">Cancel</button></div></div>';
+}
+async function commitPendingRecovery(){
+ const p=pendingRecovery;if(!p)return;
+ const now=Date.now();
+ if(p.context==="regen"){
+  const vault=vaultRecord();if(!vault||!vaultDekRaw)throw new Error("Session expired — unlock again.");
+  vault.recovery=Object.assign(await makeCredential(normalizeRecovery(p.code),vaultDekRaw),{savedAt:now});
+  vault.updatedAt=now;LS.set(VAULT_LS,vault);
+  if(!vaultRecord())throw new Error("Could not save on this device — browser storage may be blocked.");
+  if(privateData){privateData.meta.recoverySavedAt=now;await persistPrivate()}
+  pendingRecovery=null;adminSecurityMode="";
+  secNotice="New recovery code saved ✓ The old code no longer works.";
+  renderDash();toast("Recovery code regenerated ✓");return;
+ }
+ const dekRaw=p.context==="reset"?(recoveryAuth&&recoveryAuth.dekRaw)
+  :p.context==="change"?vaultDekRaw:randBytes(32);
+ if(!dekRaw)throw new Error("Session expired — start again.");
+ const old=vaultRecord();
+ const vault={v:2,iter:PBKDF2_ITER,
+  key:await makeCredential(p.newKey,dekRaw),
+  recovery:Object.assign(await makeCredential(normalizeRecovery(p.code),dekRaw),{savedAt:now}),
+  createdAt:old?old.createdAt||now:now,updatedAt:now};
+ LS.set(VAULT_LS,vault);
+ const back=vaultRecord();
+ if(!back||back.key.verifier!==vault.key.verifier)
+  throw new Error("Key could not be saved on this device — browser storage may be blocked (private mode?). Allow storage, then tap Finish again.");
+ LS.del("toolkit_admin_pin_hash_v1");
+ const area=p.area,context=p.context;
+ pendingRecovery=null;
+ if(context==="change"){
+  if(privateData){privateData.meta.recoverySavedAt=now;privateData.meta.keySetAt=now;await persistPrivate()}
+  adminSecurityMode="";secNotice="Key changed ✓ New recovery code saved; old key and old code no longer work.";
+  renderDash();toast("Owner key changed ✓");return;
+ }
+ await establishSession(area,dekRaw,context!=="reset");
+ if(privateData){privateData.meta.recoverySavedAt=now;privateData.meta.keySetAt=now;await persistPrivate()}
+ if(area==="admin")adminKeySuccess=true;else docsKeySuccess=true;
+ renderDash();
+ toast(context==="upgrade"?"Security upgraded ✓ PBKDF2 + encryption on"
+  :context==="reset"?"New key set ✓ Recovery code rotated":"Key set & encrypted ✓");
+}
+function bindRecoveryDisplay(prefix){
+ if(!pendingRecovery)return false;
+ const saved=$("#"+prefix+"RecoverySaved"),finish=$("#"+prefix+"RecoveryFinish");
+ if(!saved||!finish)return false;
+ saved.onchange=()=>{finish.disabled=!saved.checked};
+ const copy=$("#"+prefix+"RecoveryCopy");
+ if(copy)copy.onclick=()=>copyText(pendingRecovery.code,"Recovery code copied — save it offline ✓");
+ const cancel=$("#"+prefix+"RecoveryCancel");
+ if(cancel)cancel.onclick=()=>{
+  const ctx=pendingRecovery.context;pendingRecovery=null;
+  if(ctx==="change"||ctx==="regen")adminSecurityMode="";
+  renderDash();
+ };
+ finish.onclick=async()=>{
+  if(gateBusy||!saved.checked)return;
+  gateBusy=true;finish.disabled=true;finish.textContent="Securing…";
+  try{await commitPendingRecovery()}
+  catch(e){
+   const err=$("#"+prefix+"RecoveryErr");
+   if(err)err.textContent=e.message||"Something went wrong — try again.";
+   finish.disabled=false;finish.textContent="Finish";
+  }
+  gateBusy=false;
+ };
+ return true;
+}
+/* ----- security panel (Owner Admin) ----- */
+function securityPanelHTML(){
+ const vault=vaultRecord(),lock=adminLock(),secs=lockSecsLeft();
+ const savedAt=(vault&&vault.recovery&&vault.recovery.savedAt)||
+  (privateData&&privateData.meta.recoverySavedAt)||0;
+ const lastUnlock=sessionPrevUnlock||(privateData&&privateData.meta.lastUnlockAt)||0;
+ const row=(label,value,ok)=>'<div class="secrow"><b>'+label+'</b><span class="'+(ok===true?"ok":ok===false?"bad":"")+'">'+value+"</span></div>";
+ let form="";
+ if(pendingRecovery&&(pendingRecovery.context==="change"||pendingRecovery.context==="regen")){
+  form='<div style="margin-top:16px">'+recoveryDisplayHTML("sec")+"</div>";
+ }else if(adminSecurityMode==="change"){
+  form='<form id="secChangeForm" class="pinwrap" autocomplete="off" style="margin-top:8px">'+
+   keyFieldHTML("secCurrent","Current key",false)+
+   keyFieldHTML("secNew","New key (8–16 characters)",false)+
+   keyFieldHTML("secNew2","Confirm new key",false)+
+   '<p class="keyhint">Changing the key also generates a fresh recovery code — the old key and old code stop working.</p>'+
+   '<p class="adminerr" id="secErr" role="alert"></p>'+
+   '<div class="btnrow"><button class="btn primary" type="submit">Continue — get new recovery code</button>'+
+   '<button class="btn" type="button" data-sec-cancel>Cancel</button></div></form>';
+ }else if(adminSecurityMode==="regen"){
+  form='<form id="secRegenForm" class="pinwrap" autocomplete="off" style="margin-top:8px">'+
+   keyFieldHTML("secRegenCurrent","Current key",false)+
+   '<p class="keyhint">A fresh recovery code replaces the old one immediately when you finish.</p>'+
+   '<p class="adminerr" id="secErr" role="alert"></p>'+
+   '<div class="btnrow"><button class="btn primary" type="submit">Continue — get new recovery code</button>'+
+   '<button class="btn" type="button" data-sec-cancel>Cancel</button></div></form>';
+ }else if(adminSecurityMode==="erase"){
+  form=eraseFormHTML("sec");
+ }
+ return '<section class="secpanel" id="securityPanel"><h3>🔐 Security</h3>'+
+  '<p class="secsub">Device-local vault — no server, no key in public code. '+
+  "If this browser’s storage is copied, PBKDF2 (150,000 iterations) is what slows an offline attack, so keep a long unique key and your device locked.</p>"+
+  (secNotice?'<p class="successbanner" role="status" style="margin-top:10px">'+esc(secNotice)+"</p>":"")+
+  row("Owner key",vault?"✓ Set — PBKDF2-HMAC-SHA256 · 150,000 iterations · random salt":"✗ Not set",!!vault)+
+  row("Recovery code",savedAt?"✓ Saved "+new Date(savedAt).toLocaleDateString([],{day:"numeric",month:"short",year:"numeric"}):"✗ Not saved",!!savedAt)+
+  row("Encryption at rest","✓ AES-256-GCM — document names & booking notes/prices are ciphertext in storage",true)+
+  row("Auto-lock","✓ 5 min idle · tab hidden &gt;30s · leaving dashboard · opening a tool",true)+
+  row("Lockout",secs>0?"🔒 Locked — wait "+fmtWait(secs):"✓ Armed — 5 wrong tries, then 60s doubling to 15 min",secs<=0)+
+  row("Failed attempts",String(lock.totalFails||0)+" total on this device")+
+  row("Last unlock",lastUnlock?new Date(lastUnlock).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"This session")+
+  '<div class="btnrow"><button class="btn small" type="button" data-sec-mode="change">Change key</button>'+
+  '<button class="btn small" type="button" data-sec-mode="regen">Regenerate recovery code</button>'+
+  '<button class="btn small danger" type="button" data-sec-mode="erase">Erase private data</button></div>'+
+  form+"</section>";
+}
+function eraseFormHTML(prefix){
+ return '<div class="resetcard"><h4>Erase private data?</h4>'+
+  "<p>This permanently deletes the <b>documents list, booking private notes/prices, sponsor counters, owner key and recovery code</b> on this device. "+
+  "Public sponsor bookings and the published config are kept. This is the only option if key <b>and</b> recovery code are both lost — it never unlocks anything.</p>"+
+  '<label class="f">Type ERASE to confirm<input class="in" id="'+prefix+'EraseText" aria-label="Type ERASE to confirm" type="text" placeholder="ERASE" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>'+
+  '<p class="adminerr" id="'+prefix+'EraseErr" role="alert"></p>'+
+  '<div class="btnrow" style="margin-top:12px"><button class="btn danger" id="'+prefix+'EraseConfirm" type="button">Erase private data</button>'+
+  '<button class="btn" id="'+prefix+'EraseCancel" type="button">Cancel</button></div></div>';
+}
+function bindEraseForm(prefix,area,onCancel){
+ const confirm=$("#"+prefix+"EraseConfirm");if(!confirm)return;
+ const cancel=$("#"+prefix+"EraseCancel");
+ if(cancel)cancel.onclick=onCancel;
+ const doErase=()=>{
+  const typed=($("#"+prefix+"EraseText").value||"").trim().toUpperCase();
+  if(typed!=="ERASE"){
+   $("#"+prefix+"EraseErr").textContent="Type ERASE exactly to confirm.";
+   haptic("heavy");$("#"+prefix+"EraseText").focus();return;
+  }
+  erasePrivateData(area);
+ };
+ confirm.onclick=doErase;
+ $("#"+prefix+"EraseText").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();doErase()}
+ });
+}
+function keyFieldHTML(id,label,dis){
+ return '<label class="f">'+label+'<span class="pinrow">'+
   '<input class="in pininput" id="'+id+'" aria-label="'+label+'" type="password" maxlength="32" placeholder="8–16 characters" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '+(dis?"disabled":"")+">"+
   '<button class="pintoggle" type="button" data-pintoggle="'+id+'" aria-label="Show or hide key" aria-pressed="false" '+(dis?"disabled":"")+">Show</button></span></label>";
+}
+function bindPinToggles(root){
+ (root||document).querySelectorAll("[data-pintoggle]").forEach(t=>{t.onclick=()=>{
+  const inp=$("#"+t.dataset.pintoggle);if(!inp)return;
+  const show=inp.type==="password";inp.type=show?"text":"password";
+  t.textContent=show?"Hide":"Show";t.setAttribute("aria-pressed",show?"true":"false");inp.focus();
+ }});
+}
+/* ----- shared lock screen for area "admin" | "docs" ----- */
+function keyGateFormHTML(area){
+ const p=area;
+ if(pendingRecovery&&pendingRecovery.area===area&&
+    ["setup","upgrade","reset"].includes(pendingRecovery.context))
+  return recoveryDisplayHTML(p);
+ const vault=vaultRecord(),legacy=!vault&&!!adminPinHash();
+ const step=gateStep&&gateStep.area===area?gateStep.step:"";
+ const setting=!hasOwnerKey()||step==="upgrade"||step==="newkey";
+ const secs=lockSecsLeft(),locked=!setting&&secs>0;
+ const lock=adminLock();
  const notice=(keyGateNotice&&keyGateNotice.area===area)
   ?'<p class="gatenotice" role="status">'+esc(keyGateNotice.msg)+"</p>":"";
+ if(!cryptoOK())
+  return notice+'<p class="gatenotice" role="alert">Secure crypto is unavailable here, so a key cannot be set or checked safely. Open ToolKit over HTTPS (or localhost) and try again.</p>';
  const initialErr=locked
-  ?"Locked — too many wrong tries. Wait "+secs+"s, then try again."
-  :(!setting&&lock.fails>0?triesLeft+(triesLeft===1?" try":" tries")+" left before a 60s lockout.":"");
- const resetPanel=(hasKey&&keyResetFor===area)
-  ?'<div class="resetcard"><h4>Reset your owner key?</h4>'+
-   "<p>This clears <b>only</b> the stored key and lockout on this device — sponsor bookings and stats are kept. "+
-   "You will then create a new key before you can continue. Anyone holding this device can do this reset, so keep your device locked.</p>"+
-   '<label class="f">Type RESET to confirm<input class="in" id="'+p+'ResetText" aria-label="Type RESET to confirm" type="text" placeholder="RESET" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>'+
-   '<p class="adminerr" id="'+p+'ResetErr" role="alert"></p>'+
-   '<div class="btnrow" style="margin-top:12px"><button class="btn danger" id="'+p+'ResetConfirm" type="button">Reset key</button>'+
-   '<button class="btn" id="'+p+'ResetCancel" type="button">Cancel</button></div></div>'
-  :"";
+  ?"Locked — too many wrong tries. Wait "+fmtWait(secs)+", then try again."
+  :(!setting&&lock.fails>0?(5-lock.fails)+((5-lock.fails)===1?" try":" tries")+" left before lockout.":"");
+ let forgot="";
+ if(!setting&&step==="forgot"){
+  forgot='<div class="resetcard" style="border-color:#DED2FF;background:var(--hover)">'+
+   "<h4>Forgot your key?</h4>"+
+   "<p>There is <b>no reset button</b> — nobody holding this device can bypass the key. "+
+   "Enter your recovery code to set a new key. Lost both? Erase private data (it deletes, never unlocks).</p>"+
+   '<form id="'+p+'RecoveryForm" autocomplete="off">'+
+   '<label class="f">Recovery code<input class="in" id="'+p+'RecoveryCode" aria-label="Recovery code" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" '+(locked?"disabled":"")+"></label>"+
+   '<p class="adminerr" id="'+p+'RecoveryErr" role="alert">'+(locked?esc(initialErr):"")+"</p>"+
+   '<div class="btnrow" style="margin-top:10px"><button class="btn primary" type="submit" id="'+p+'RecoverySubmit" '+(locked?"disabled":"")+">Use recovery code</button>"+
+   '<button class="btn" type="button" id="'+p+'ForgotCancel">Cancel</button></div></form>'+
+   '<div class="forgotrow"><button class="btn small danger" type="button" id="'+p+'EraseOpen">Lost key and recovery code — erase private data</button></div></div>';
+ }else if(!setting&&step==="erase"){
+  forgot=eraseFormHTML(p);
+ }
  return notice+
+  (legacy?'<p class="gatenotice" role="status">Old-style key found. Unlock once to upgrade to PBKDF2 + recovery code + encryption — your bookings and documents list are kept and encrypted.</p>':"")+
+  (step==="upgrade"?'<p class="gatenotice" role="status">✓ Old key verified. Now set your upgraded key (the same key is fine) — next you will get a one-time recovery code.</p>':"")+
+  (step==="newkey"?'<p class="gatenotice" role="status">✓ Recovery code verified. Set a new owner key — next you will get a fresh recovery code and the old one stops working.</p>':"")+
   '<form id="'+p+'PinForm" class="pinwrap" autocomplete="off">'+
-  keyField(p+"Pin",setting?"New key":"Owner key",locked)+
-  (setting?keyField(p+"Pin2","Confirm key",false):"")+
+  keyFieldHTML(p+"Pin",setting?"New key":"Owner key",locked)+
+  (setting?keyFieldHTML(p+"Pin2","Confirm key",false):"")+
   '<p class="keyhint">'+(setting
-   ?"Use 8–16 characters (letters, numbers, symbols ok) — keep it somewhere safe. Spaces are ignored."
+   ?"Use 8–16 characters (letters, numbers, symbols ok) — longer is stronger. Spaces are ignored. Next: a one-time recovery code to save offline."
    :"Tap Show to check what you typed. Spaces are ignored.")+"</p>"+
   '<p class="adminerr" id="'+p+'PinErr" role="alert">'+esc(initialErr)+"</p>"+
-  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+
-  (setting?(area==="admin"?"Set key & open admin":"Set key & unlock documents"):"Unlock")+"</button>"+
-  (area==="admin"&&adminPinMode==="set"?'<button class="btn" id="adminPinCancel" type="button">Cancel</button>':"")+"</div>"+
-  "</form>"+
-  (hasKey&&!(area==="admin"&&adminPinMode==="set")
-   ?'<div class="forgotrow"><button class="btn small" id="'+p+'Forgot" type="button" aria-expanded="'+(keyResetFor===area)+'">Forgot key?</button></div>'+resetPanel
-   :"")+
+  '<div class="btnrow"><button class="btn primary" type="submit" id="'+p+'PinSubmit" '+(locked?"disabled":"")+">"+
+  (setting?"Continue — get recovery code":"Unlock")+"</button>"+
+  (step==="newkey"||step==="upgrade"?'<button class="btn" type="button" id="'+p+'StepCancel">Cancel</button>':"")+
+  "</div></form>"+
+  (!setting?'<div class="forgotrow"><button class="btn small" id="'+p+'Forgot" type="button" aria-expanded="'+(step==="forgot"||step==="erase")+'">Forgot key?</button></div>'+forgot:"")+
   '<p class="keynote">'+KEY_DEVICE_NOTE+"</p>";
 }
-function adminPinHTML(){
- const hasKey=!!adminPinHash(),setting=!hasKey||adminPinMode==="set";
- return "<h2>Owner Admin</h2>"+
+function adminPinHTML(title){
+ const setting=!hasOwnerKey()||(gateStep&&gateStep.area==="admin"&&(gateStep.step==="upgrade"||gateStep.step==="newkey"));
+ return "<h2>"+esc(title||"Owner Admin")+"</h2>"+
   '<p class="sub">'+(setting
-   ?(adminPinMode==="set"
-     ?"Set a new owner key — 8–16 characters (letters, numbers, symbols ok)."
-     :"<b>Key not set yet — create one.</b> Set your owner key (8–16 characters, symbols ok) to protect Owner Admin and your documents on this device.")
-    +" You choose the key yourself; it is stored only as a SHA-256 hash on this device and never shown."
-   :"Enter your owner key to manage sponsors on this device.")+"</p>"+
+   ?"<b>Key not set yet — create one.</b> Your owner key guards Owner Admin, Sponsor Stats and Documents on this device, each unlocked separately. It is never stored — only a PBKDF2 verifier and encrypted private data stay on this device."
+   :"Enter your owner key. "+(title==="Sponsor Stats"?"Sponsor stats and counters are owner-only.":"Manage sponsors and security on this device."))+"</p>"+
   keyGateFormHTML("admin");
 }
-function docsGateHTML(title,count){
- const hasKey=!!adminPinHash();
+function docsGateHTML(title){
+ const hasKey=hasOwnerKey();
  return "<h2>"+esc(title)+"</h2>"+
-  '<p class="sub">'+count+(count===1?" document":" documents")+" this session — names and details stay hidden until you unlock.</p>"+
+  '<p class="sub">Document names and details stay hidden — in the page and in storage — until you unlock.</p>'+
   '<div class="lockcard"><div class="lockicon" aria-hidden="true">🔒</div>'+
   "<h3>"+(hasKey?"Documents are private — enter your owner key":"Documents are private — set your owner key first")+"</h3>"+
   '<p class="locksub">'+(hasKey
-   ?"Only you can open this area. The same key guards Owner Admin, unlocked separately."
-   :"<b>Key not set yet — create one.</b> This key will guard your documents and Owner Admin on this device, each unlocked separately.")+"</p>"+
+   ?"Only you can open this area. The same key guards Owner Admin and Sponsor Stats, unlocked separately. Files processed before unlocking are held in memory only, then saved encrypted."
+   :"<b>Key not set yet — create one.</b> This key will guard your documents, Sponsor Stats and Owner Admin on this device, each unlocked separately.")+"</p>"+
   keyGateFormHTML("docs")+"</div>";
 }
 function adminHTML(){
@@ -3214,10 +3679,11 @@ function adminHTML(){
  const f=editing||{slot:"home-hero",sponsor:"",title:"",text:"",cta:"Visit website →",url:"",startDate:todayKey(),price:"",notes:"",imageEmoji:"📣"};
  const fDays=editing?bookingDays(editing):7;
  return "<h2>Owner Admin</h2>"+
-  '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; see Publish below to make them live for everyone.</p>'+
+  '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; private notes/prices stay encrypted. See Publish below to make them live for everyone.</p>'+
   (adminKeySuccess?keySuccessHTML():"")+
   '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
   '<button class="btn small" id="adminChangePin" type="button">Change key</button></div>'+
+  securityPanelHTML()+
   "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
   "<h3 style='margin-top:30px' id='adminFormTitle'>"+(editing?"Edit booking":"Add a booking")+"</h3>"+
   '<form id="adminForm" autocomplete="off"><div class="adminform">'+
@@ -3231,7 +3697,7 @@ function adminHTML(){
   '<label class="f">Start date<input class="in" id="adStart" aria-label="Start date" type="date" value="'+esc(f.startDate||todayKey())+'"></label>'+
   '<label class="f">Days<input class="in" id="adDays" aria-label="Days" type="number" min="1" max="365" value="'+fDays+'" inputmode="numeric"></label>'+
   '<label class="f">Price paid (₹)<input class="in" id="adPrice" aria-label="Price paid in rupees" type="number" min="0" value="'+esc(f.price)+'" placeholder="0" inputmode="numeric"></label>'+
-  '<label class="f">Notes (private, this device only)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="UPI txn, contact…"></label>'+
+  '<label class="f">Notes (private, encrypted on this device)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="UPI txn, contact…"></label>'+
   "</div>"+
   '<div class="booktotal" id="adSummary" aria-live="polite"></div>'+
   '<p class="adminerr" id="adErr" role="alert"></p>'+
@@ -3242,7 +3708,7 @@ function adminHTML(){
   '<div class="checkcard"><h3>How publishing works — honestly</h3><ol>'+
   "<li><b>This device:</b> bookings you add here are saved in this browser and change the slots <b>instantly on this device only</b>.</li>"+
   "<li><b>Everyone:</b> ToolKit is a static site with no server, so other visitors still see the published config until it is updated.</li>"+
-  "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are left out of the export.</li>"+
+  "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are encrypted on this device and left out of the export.</li>"+
   "</ol></div>"+
   '<div class="btnrow"><button class="btn primary" id="adminExportCopy" type="button">Export config (copy JSON)</button>'+
   '<button class="btn" id="adminExportDl" type="button">Download JSON</button>'+
@@ -3266,100 +3732,184 @@ function duplicateBooking(src){
  adminBookings.push(copy);adminConfirmKey="";
  applyAdminBookings("Duplicated — new run starts "+fmtDayShort(start)+" ✓");
 }
-/* Binds the shared lock screen for "admin" | "docs". Returns true when
-   a gate was present (area locked), so bindAdmin can stop there. */
+/* Binds the shared lock screen for "admin" | "docs". */
 function bindKeyGate(area){
- const p=area,pinForm=$("#"+p+"PinForm");
+ const p=area;
+ if(gateCountdownTimer){clearInterval(gateCountdownTimer);gateCountdownTimer=null}
+ bindPinToggles(document);
+ if(bindRecoveryDisplay(p))return true;
+ const pinForm=$("#"+p+"PinForm");
  if(!pinForm)return false;
  const stillLocked=()=>area==="admin"
-  ?(dashView==="admin"&&!adminUnlocked)
+  ?((dashView==="admin"||dashView==="sponsors")&&!adminUnlocked)
   :((dashView==="recent"||dashView==="docs")&&!docsUnlocked);
- const lock=adminLock();
- if(adminPinHash()&&!(area==="admin"&&adminPinMode==="set")&&lock.until>Date.now())
-  setTimeout(()=>{if(stillLocked())renderDash()},lock.until-Date.now()+150);
- const cancel=$("#adminPinCancel");
- if(cancel)cancel.onclick=()=>{adminPinMode="";adminUnlocked=true;renderDash()};
- pinForm.querySelectorAll("[data-pintoggle]").forEach(t=>{t.onclick=()=>{
-  const inp=$("#"+t.dataset.pintoggle);if(!inp)return;
-  const show=inp.type==="password";inp.type=show?"text":"password";
-  t.textContent=show?"Hide":"Show";t.setAttribute("aria-pressed",show?"true":"false");inp.focus()}});
+ if(lockSecsLeft()>0){
+  gateCountdownTimer=setInterval(()=>{
+   if(!stillLocked()){clearInterval(gateCountdownTimer);gateCountdownTimer=null;return}
+   const secs=lockSecsLeft();
+   if(secs<=0){clearInterval(gateCountdownTimer);gateCountdownTimer=null;renderDash();return}
+   [p+"PinErr",p+"RecoveryErr"].forEach(id=>{
+    const el=$("#"+id);if(el)el.textContent="Locked — too many wrong tries. Wait "+fmtWait(secs)+", then try again.";
+   });
+  },500);
+ }
  const forgot=$("#"+p+"Forgot");
  if(forgot)forgot.onclick=()=>{
-  keyResetFor=keyResetFor===area?"":area;haptic();renderDash();
-  const rt=$("#"+p+"ResetText");if(rt)rt.focus();
+  gateStep=gateStep&&gateStep.area===area?null:{area:area,step:"forgot"};
+  haptic();renderDash();
+  const rc=$("#"+p+"RecoveryCode");if(rc)rc.focus();
  };
- const resetCancel=$("#"+p+"ResetCancel");
- if(resetCancel)resetCancel.onclick=()=>{keyResetFor="";renderDash()};
- const resetConfirm=$("#"+p+"ResetConfirm");
- if(resetConfirm){
-  const doReset=()=>{
-   const typed=($("#"+p+"ResetText").value||"").trim().toUpperCase();
-   if(typed!=="RESET"){
-    $("#"+p+"ResetErr").textContent="Type RESET exactly to confirm the reset.";
-    haptic("heavy");$("#"+p+"ResetText").focus();return;
-   }
-   /* Clear ONLY the key hash + lockout. Bookings and stats stay. */
-   LS.del("toolkit_admin_pin_hash_v1");
-   LS.del("toolkit_admin_lock_v1");
-   adminUnlocked=false;adminKeySuccess=false;adminPinMode="";
-   lockDocuments();keyResetFor="";
-   keyGateNotice={area:area,msg:"Key reset ✓ Bookings and stats were kept. Key not set yet — create a new owner key below."};
-   renderDash();haptic("medium");toast("Key reset — create a new key");
-  };
-  resetConfirm.onclick=doReset;
-  $("#"+p+"ResetText").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doReset()}});
- }
+ const forgotCancel=$("#"+p+"ForgotCancel");
+ if(forgotCancel)forgotCancel.onclick=()=>{gateStep=null;renderDash()};
+ const eraseOpen=$("#"+p+"EraseOpen");
+ if(eraseOpen)eraseOpen.onclick=()=>{gateStep={area:area,step:"erase"};renderDash();
+  const et=$("#"+p+"EraseText");if(et)et.focus()};
+ bindEraseForm(p,area,()=>{gateStep={area:area,step:"forgot"};renderDash()});
+ const stepCancel=$("#"+p+"StepCancel");
+ if(stepCancel)stepCancel.onclick=()=>{gateStep=null;wipeSessionSecrets();renderDash()};
+ const recoveryForm=$("#"+p+"RecoveryForm");
+ if(recoveryForm)recoveryForm.onsubmit=async e=>{
+  e.preventDefault();if(gateBusy)return;
+  const input=$("#"+p+"RecoveryCode"),err=$("#"+p+"RecoveryErr");
+  const code=normalizeRecovery(input.value);input.value="";
+  const fail=msg=>{err.textContent=msg;recoveryForm.classList.remove("shake");
+   void recoveryForm.offsetWidth;recoveryForm.classList.add("shake");haptic("heavy")};
+  if(lockSecsLeft()>0)return fail("Locked — wait "+fmtWait(lockSecsLeft())+" before trying again.");
+  if(!validRecoveryFormat(code))return fail("That code format looks wrong — 16 characters, like XXXX-XXXX-XXXX-XXXX.");
+  const vault=vaultRecord();
+  if(!vault)return fail("No recovery code exists on this device yet — set a key first.");
+  gateBusy=true;
+  const btn=$("#"+p+"RecoverySubmit");btn.disabled=true;btn.textContent="Checking…";
+  const dekRaw=await verifyCredential(code,vault.recovery,vault.iter);
+  gateBusy=false;
+  if(dekRaw){
+   recoveryAuth={area:area,dekRaw:dekRaw};
+   gateStep={area:area,step:"newkey"};keyGateNotice=null;
+   renderDash();toast("Recovery code verified ✓ Set a new key");
+   const inp=$("#"+p+"Pin");if(inp)inp.focus();
+  }else{
+   const r=registerFail();
+   if(r.lockedSecs){renderDash();toast("Too many wrong tries — locked for "+fmtWait(r.lockedSecs))}
+   else{btn.disabled=false;btn.textContent="Use recovery code";
+    fail("Wrong recovery code — "+r.triesLeft+(r.triesLeft===1?" try":" tries")+" left before lockout.")}
+  }
+ };
  pinForm.onsubmit=async e=>{
-  e.preventDefault();
-  const pin=normalizeKey($("#"+p+"Pin").value),err=$("#"+p+"PinErr");
-  const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
-  const setting=!adminPinHash()||(area==="admin"&&adminPinMode==="set");
+  e.preventDefault();if(gateBusy)return;
+  const pinInput=$("#"+p+"Pin"),pin2Input=$("#"+p+"Pin2"),err=$("#"+p+"PinErr");
+  const pin=normalizeKey(pinInput.value);
+  const pin2=pin2Input?normalizeKey(pin2Input.value):"";
+  pinInput.value="";if(pin2Input)pin2Input.value=""; /* key leaves the DOM immediately */
+  const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");
+   void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
+  const step=gateStep&&gateStep.area===area?gateStep.step:"";
+  const setting=!hasOwnerKey()||step==="upgrade"||step==="newkey";
   if(setting){
    if(!validKeyFormat(pin))
     return fail("Use 8–16 characters (letters, numbers, symbols ok). Spaces are ignored.");
-   if(pin!==normalizeKey($("#"+p+"Pin2").value))
+   if(pin!==pin2)
     return fail("Keys don’t match — check both fields and try again.");
-   LS.set("toolkit_admin_pin_hash_v1",await sha256Hex(pin));
-   setAdminLock({fails:0,until:0});
-   /* Immediately test-unlock with the just-set key in the same flow:
-      this also catches blocked browser storage, where the hash
-      silently fails to persist and the key would never work. */
-   if(!(await keyMatches(pin)))
-    return fail("Key could not be saved on this device — browser storage may be blocked (private mode?). Allow storage, then try again.");
-   keyGateNotice=null;keyResetFor="";
-   if(area==="admin"){
-    adminPinMode="";adminUnlocked=true;adminKeySuccess=true;
-    lockDocuments(); /* new key — documents must re-unlock with it */
-    renderDash();toast("Key set & test-unlocked ✓ Owner Admin open");
-   }else{
-    docsUnlocked=true;docsKeySuccess=true;armDocsIdle();
-    renderDash();toast("Key set & test-unlocked ✓ Documents open");
-   }
+   pendingRecovery={code:generateRecoveryCode(),area:area,
+    context:step==="upgrade"?"upgrade":step==="newkey"?"reset":"setup",newKey:pin};
+   renderDash();haptic();
+   const saved=$("#"+p+"RecoverySaved");if(saved)saved.focus();
    return;
   }
   if(!pin)return fail("Enter your owner key.");
-  const cur=adminLock();
-  if(cur.until>Date.now())
-   return fail("Locked — wait "+Math.ceil((cur.until-Date.now())/1000)+"s before trying again.");
-  if(await keyMatches(pin)){
-   setAdminLock({fails:0,until:0});keyGateNotice=null;keyResetFor="";
-   if(area==="admin"){adminUnlocked=true;renderDash();toast("Welcome back, owner ✓")}
-   else{docsUnlocked=true;armDocsIdle();renderDash();toast("Documents unlocked ✓")}
-  }else{
-   const fails=(cur.fails||0)+1;
-   if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong tries — locked for 60s")}
-   else{setAdminLock({fails:fails,until:0});$("#"+p+"Pin").value="";
-    fail("Wrong key — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
+  if(lockSecsLeft()>0)
+   return fail("Locked — wait "+fmtWait(lockSecsLeft())+" before trying again.");
+  gateBusy=true;
+  const btn=$("#"+p+"PinSubmit");btn.disabled=true;btn.textContent="Checking…";
+  const vault=vaultRecord();
+  let dekRaw=null,legacyOK=false;
+  if(vault)dekRaw=await verifyCredential(pin,vault.key,vault.iter);
+  else legacyOK=await legacyKeyMatches(pin);
+  if(dekRaw){
+   try{
+    await establishSession(area,dekRaw,false);
+    gateBusy=false;renderDash();
+    toast(area==="admin"?"Welcome back, owner ✓":"Documents unlocked ✓");
+   }catch(ex){
+    gateBusy=false;btn.disabled=false;btn.textContent="Unlock";
+    fail(ex.message||"Could not unlock — try again.");
+   }
+   return;
   }
+  gateBusy=false;
+  if(legacyOK){
+   clearLockout();gateStep={area:area,step:"upgrade"};keyGateNotice=null;
+   renderDash();toast("Old key verified — upgrade your security");
+   const inp=$("#"+p+"Pin");if(inp)inp.focus();
+   return;
+  }
+  const r=registerFail();
+  if(r.lockedSecs){renderDash();toast("Too many wrong tries — locked for "+fmtWait(r.lockedSecs))}
+  else{btn.disabled=false;btn.textContent="Unlock";
+   fail("Wrong key — "+r.triesLeft+(r.triesLeft===1?" try":" tries")+" left before lockout.")}
  };
  return true;
+}
+/* Security panel forms (change key / regenerate recovery / erase). */
+function bindSecurity(){
+ bindPinToggles(document);
+ if(bindRecoveryDisplay("sec"))return;
+ $$("[data-sec-mode]").forEach(b=>b.onclick=()=>{
+  adminSecurityMode=b.dataset.secMode;secNotice=null;haptic();renderDash();
+  const panel=$("#securityPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ $$("[data-sec-cancel]").forEach(b=>b.onclick=()=>{adminSecurityMode="";renderDash()});
+ bindEraseForm("sec","admin",()=>{adminSecurityMode="";renderDash()});
+ const verifyCurrent=async(current,err)=>{
+  if(lockSecsLeft()>0){err.textContent="Locked — wait "+fmtWait(lockSecsLeft())+" before trying again.";return false}
+  const vault=vaultRecord();
+  const dekRaw=vault?await verifyCredential(current,vault.key,vault.iter):null;
+  const ok=!!(dekRaw&&vaultDekRaw&&ctEq(dekRaw,vaultDekRaw));
+  if(dekRaw)dekRaw.fill(0);
+  if(ok){clearLockout();return true}
+  const r=registerFail();
+  if(r.lockedSecs){lockOwnerAreas();renderDash();toast("Too many wrong tries — locked for "+fmtWait(r.lockedSecs))}
+  else err.textContent="Wrong current key — "+r.triesLeft+(r.triesLeft===1?" try":" tries")+" left before lockout.";
+  return false;
+ };
+ const changeForm=$("#secChangeForm");
+ if(changeForm)changeForm.onsubmit=async e=>{
+  e.preventDefault();if(gateBusy)return;
+  const cur=normalizeKey($("#secCurrent").value);
+  const next=normalizeKey($("#secNew").value),next2=normalizeKey($("#secNew2").value);
+  $("#secCurrent").value="";$("#secNew").value="";$("#secNew2").value="";
+  const err=$("#secErr");
+  if(!validKeyFormat(next))return err.textContent="New key: use 8–16 characters (letters, numbers, symbols ok).";
+  if(next!==next2)return err.textContent="New keys don’t match — check both fields.";
+  if(next===cur)return err.textContent="New key must be different from the current key.";
+  gateBusy=true;
+  const ok=await verifyCurrent(cur,err);
+  gateBusy=false;
+  if(!ok||!adminUnlocked)return;
+  pendingRecovery={code:generateRecoveryCode(),area:"admin",context:"change",newKey:next};
+  renderDash();
+  const saved=$("#secRecoverySaved");if(saved)saved.focus();
+ };
+ const regenForm=$("#secRegenForm");
+ if(regenForm)regenForm.onsubmit=async e=>{
+  e.preventDefault();if(gateBusy)return;
+  const cur=normalizeKey($("#secRegenCurrent").value);
+  $("#secRegenCurrent").value="";
+  const err=$("#secErr");
+  gateBusy=true;
+  const ok=await verifyCurrent(cur,err);
+  gateBusy=false;
+  if(!ok||!adminUnlocked)return;
+  pendingRecovery={code:generateRecoveryCode(),area:"admin",context:"regen",newKey:null};
+  renderDash();
+  const saved=$("#secRecoverySaved");if(saved)saved.focus();
+ };
 }
 function bindAdmin(){
  if(bindKeyGate("admin"))return;
  const lockBtn=$("#adminLockBtn");
- if(lockBtn)lockBtn.onclick=()=>{adminUnlocked=false;adminKeySuccess=false;adminEditId=null;adminConfirmKey="";renderDash();toast("Owner Admin locked 🔒")};
+ if(lockBtn)lockBtn.onclick=()=>{lockAdmin();renderDash();toast("Owner Admin locked 🔒")};
  const changePin=$("#adminChangePin");
- if(changePin)changePin.onclick=()=>{adminPinMode="set";adminUnlocked=false;adminKeySuccess=false;renderDash()};
+ if(changePin)changePin.onclick=()=>{adminSecurityMode="change";secNotice=null;renderDash();const panel=$("#securityPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"})};
  const form=$("#adminForm");
  if(form){
   const summary=()=>{
@@ -3447,10 +3997,9 @@ function bindAdmin(){
  if(resetBtn)resetBtn.onclick=()=>{
   if(adminConfirmKey!=="reset"){adminConfirmKey="reset";renderDash();return}
   adminBookings=[];adminEditId=null;adminConfirmKey="";
-  LS.del("toolkit_admin_bookings_v1");
-  const res=$("#sponsorResult");if(res)res.innerHTML="";
-  refreshMonetization();renderDash();toast("Reset done — published defaults restored ✓");
+  applyAdminBookings("Reset done — published defaults restored ✓");
  };
+ bindSecurity();
 }
 
 /* ---------- wire monetization UI ---------- */
