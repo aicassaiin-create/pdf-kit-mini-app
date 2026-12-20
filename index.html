@@ -292,15 +292,52 @@ body.dark .drop{background:var(--bg2)}
 .sponsor .adcta{display:inline-flex;margin-top:10px;background:var(--purple);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:9px 15px;border-radius:10px;min-height:38px;align-items:center}
 .sponsor .adcta:hover{background:var(--purple-d)}
 #sponsorHero{max-width:680px;margin:20px auto 0;position:relative;z-index:2}
-.sponsor-grid{display:flex;flex-direction:column}
-.sponsor-grid .sponsor-in{flex-direction:column;align-items:flex-start;flex:1}
-.sponsor-grid .adcta{margin-top:auto}
 #sponsorResult{margin-top:18px}
+#sponsorTool{margin:0 0 16px}
+#sponsorTool .sponsor{padding:13px 16px}
+#sponsorTool .adicon{width:42px;height:42px;font-size:20px;border-radius:12px}
+#sponsorTool h3{font-size:15px}
+#sponsorProcessing{margin-top:14px;display:none}
+#sponsorSection{margin-top:44px}
+#sponsorFooter{margin-bottom:30px}
+.sponsor-slim{padding:10px 14px;border-radius:14px}
+.sponsor-slim .sponsor-in{gap:11px}
+.sponsor-slim .adicon{width:36px;height:36px;font-size:17px;border-radius:10px}
+.sponsor-slim h3{font-size:13.5px;margin:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sponsor-slim p{display:none}
+.sponsor-slim .adcta{margin-top:0;padding:7px 12px;min-height:34px;font-size:12.5px;white-space:nowrap}
+.sponsor-slim .adlabel{position:static;display:inline-block;margin-bottom:2px;padding:1px 7px;font-size:9.5px}
+.sponsor-slim .adtext{flex:1;min-width:0}
+.sponsor-side{padding:14px;margin-top:14px}
+.sponsor-side .sponsor-in{flex-direction:column;align-items:flex-start;gap:10px}
+.sponsor-side .adicon{width:40px;height:40px;font-size:19px;border-radius:12px}
+.sponsor-side h3{font-size:14.5px;margin-right:0}
+.sponsor-side p{font-size:12.5px}
+#sponsorSticky{position:fixed;left:10px;right:10px;z-index:70;display:none;
+ bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ max-width:680px;margin:0 auto;box-shadow:0 18px 40px -16px rgba(84,38,200,.55)}
+#sponsorSticky .sponsor{border-radius:16px;background:linear-gradient(120deg,#F6F1FF,#fff 58%,#F2EEFF)}
+body.dark #sponsorSticky .sponsor{background:#211938}
+.stickyclose{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #DED2FF;background:#fff;color:var(--purple-d);font-size:14px;line-height:1}
+body.dark .stickyclose{background:#2B2149;border-color:var(--line);color:#CDBBFF}
+body.sticky-on{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.sticky-on .panel{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* Banner is visible from first paint on mobile: slim it to one title
+   line and tighten the hero top so first-screen controls (Popular
+   chips) sit clear above it instead of underneath. */
+@media(max-width:760px){
+ body.sticky-on .hero{padding-top:30px}
+ body.sticky-on .float-chip{display:none}
+ #sponsorSticky .sponsor-slim{padding:8px 12px}
+ #sponsorSticky .sponsor-slim h3{-webkit-line-clamp:1}
+}
+@media(max-width:760px){.sponsor-side{margin-top:0;flex:1 1 100%}}
 .monetize{margin-top:54px}
 .monetize h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px;letter-spacing:-.02em}
 .monetize .lead{color:var(--mut);max-width:760px;line-height:1.7;margin:0}
 .pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-@media(max-width:860px){.pricegrid{grid-template-columns:1fr}}
+@media(max-width:1020px){.pricegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pricegrid{grid-template-columns:1fr}}
 .pricecard{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;box-shadow:var(--shadow);position:relative}
 .pricecard.featured{border-color:var(--purple2);background:linear-gradient(165deg,#F6F1FF,#fff 62%)}
 .pricecard .tag{display:inline-block;background:var(--hover);color:var(--purple-d);font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
@@ -358,6 +395,33 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
 .checkcard ol{margin:0;padding-left:21px;line-height:1.85;color:var(--mut);font-size:14.5px}
 .checkcard ol b{color:var(--txt)}
 @media(max-width:560px){.statstable td{gap:16px}.statstable td:first-child{display:block}.statstable td:first-child::before{display:block;margin-bottom:4px}}
+/* Owner Admin */
+.adminslot,.adminbooking{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px;background:#fff}
+body.dark .adminslot,body.dark .adminbooking{background:#211938}
+.adminslot-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.adminslot-main span{color:var(--mut);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.adminstats b{color:var(--purple-d)}
+.adminbadge{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--hover);color:var(--purple-d)}
+.adminbadge.live{background:#E5F6EE;color:#0E7A4C}
+.adminbadge.upcoming{background:#FFF3D6;color:#8A6100}
+.adminbadge.expired{background:#F3F3F7;color:var(--mut)}
+body.dark .adminbadge.live{background:#123528;color:#5FD69E}
+body.dark .adminbadge.upcoming{background:#3A2E12;color:#F2C94C}
+body.dark .adminbadge.expired{background:#2B2149}
+.adminform{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.adminform .wide{grid-column:1/-1}
+@media(max-width:640px){.adminform{grid-template-columns:1fr}.adminslot,.adminbooking{flex-direction:column}}
+.adminacts{display:flex;gap:8px;flex-wrap:wrap;flex:none;align-items:center}
+.btn.small{padding:8px 13px;font-size:13.5px;border-radius:10px;min-height:38px}
+.btn.danger{color:var(--err);border-color:#F3C2C4}
+.btn.danger:hover{background:#FEF2F2}
+body.dark .btn.danger:hover{background:#3A1D2B}
+a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;color:var(--txt)}
+.adminerr{color:var(--err);font-size:13.5px;font-weight:600;min-height:18px;margin:10px 0 0}
+.pinwrap{max-width:360px}
+.pininput{font-size:22px;letter-spacing:.35em;text-align:center}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.shake{animation:shake .45s}
 </style>
 </head>
 <body>
@@ -410,23 +474,24 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
  </section>
  <nav class="tabs" id="tabs" aria-label="Tool categories"></nav>
  <div id="featWrap"></div>
+ <div id="sponsorSection" aria-label="Sponsored"></div>
  <div id="main"></div>
  <div id="dashWrap" style="display:none"></div>
 
  <section class="monetize" id="advertise" aria-labelledby="advertiseH">
-  <span class="pill"><i></i>Daily sponsor slots open — from ₹49/day</span>
+  <span class="pill"><i></i>Daily sponsor slots open — from ₹29/day</span>
   <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit — by the day</h2>
   <p class="lead"><b>Sponsor by the day — start tomorrow.</b> Reach people while they merge PDFs, make UPI QR codes, compress photos and edit documents: high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. No long contract — book 1 day to test, a week to grow, or a month for the best rate. <b>Founding sponsors get their first 3 days free.</b></p>
   <div class="pricegrid" id="priceGrid"></div>
   <h3 style="margin:30px 0 4px;font-size:20px">How it works</h3>
   <div class="steps">
-   <div class="step"><b>1</b><strong>Pick a slot &amp; days</strong><span>Home banner, post-download card, or native grid card — for 1 day, a week, or a month. Founding sponsors: first 3 days free.</span></div>
+   <div class="step"><b>1</b><strong>Pick a slot &amp; days</strong><span>8 placements: home banner, tool workspace, processing, post-download, sticky bottom, section divider, dashboard sidebar or footer — for 1 day, a week, or a month. Founding sponsors: first 3 days free.</span></div>
    <div class="step"><b>2</b><strong>Pay via UPI</strong><span>Your total is calculated for you. We confirm your dates on Telegram, then you pay by UPI and send the screenshot.</span></div>
    <div class="step"><b>3</b><strong>Send creative + redirect link</strong><span>Title, one-line text, button label and your website link — the button redirects visitors straight to your site.</span></div>
    <div class="step"><b>4</b><strong>Live on your start date</strong><span>Your card runs for exactly the days you booked, with a daily impression &amp; click report while it runs.</span></div>
   </div>
   <div class="btnrow">
-   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Book a slot — from ₹49/day</button>
+   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Book a slot — from ₹29/day</button>
    <button class="btn" id="advertiseCopy" type="button">Copy enquiry template</button>
   </div>
   <p class="lead" style="font-size:13px;margin-top:14px"><b>Owner note:</b> to book a sponsor, add one entry to <code>SPONSOR_CONFIG.bookings</code> at the top of the script with the slot, <code>startDate</code>/<code>endDate</code> and the sponsor’s creative + website redirect link, then redeploy. The card shows only on those dates; expired or unsold days automatically fall back to house ads, and you can queue the next sponsor behind the current one. The same slots render identically on the web and inside the Telegram Mini App.</p>
@@ -474,6 +539,7 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
   </div>
  </section>
  <footer>
+  <div id="sponsorFooter" aria-label="Sponsored"></div>
   <div class="cols">
    <div class="footbrand"><a class="logo" href="#" id="footLogo"><span class="mark">▦</span>Tool<span>Kit</span></a>
    <p>Everything you need to work with PDF files — and images, video, audio, text &amp; QR — privately, on your own device.</p></div>
@@ -486,6 +552,7 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
     <button data-footnav="pro">Go Pro</button>
     <button data-footnav="privacy">Privacy Policy</button>
     <button data-footnav="terms">Terms</button>
+    <button data-footnav="admin">Owner Admin</button>
     <a href="mailto:hello@example.com?subject=ToolKit%20feedback" style="display:block;padding:4px 0;font-size:13.5px;text-decoration:none">Contact</a>
    </div>
   </div>
@@ -501,8 +568,10 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
    <div><h3 id="pTitle">Tool</h3><p id="pDesc"></p></div>
    <button class="x" id="pClose" aria-label="Close">✕</button>
   </div>
+  <div id="sponsorTool" aria-label="Sponsored"></div>
   <div class="state" id="stateBox"><span class="dot" id="stateDot">1</span><span id="stateText">Choose a file or fill in the settings to begin.</span></div>
   <div class="progress" id="progress"><i></i></div>
+  <div id="sponsorProcessing" aria-label="Sponsored"></div>
   <form id="pForm" autocomplete="off"></form>
   <div class="preview" id="preview"></div>
   <div class="btnrow">
@@ -516,6 +585,7 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
  </div>
 </div>
 
+<div id="sponsorSticky" aria-label="Sponsored"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="infoSheet" role="dialog" aria-modal="true">
  <div class="panel" style="max-width:620px">
@@ -540,7 +610,9 @@ body.dark .checkcard{background:#211938;border-color:var(--line)}
                       Falls back to ADSGRAM_BLOCK_ID if left empty.
    DAILY SPONSOR SYSTEM — how booking works:
    Add one entry per paid booking to `bookings` below with the slot id
-   ("home-hero" | "post-download" | "grid-native"), startDate/endDate
+   ("home-hero" | "tool-workspace" | "processing" | "post-download" |
+   "sticky-bottom" | "section-divider" | "dashboard-sidebar" |
+   "footer-banner"), startDate/endDate
    (YYYY-MM-DD, inclusive) and the sponsor's title/text/cta/url.
    `url` is the sponsor's website REDIRECT LINK: tapping the button
    sends the visitor straight there (Telegram openLink in the Mini
@@ -566,7 +638,7 @@ const SPONSOR_CONFIG={
   {title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits for your listings.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
   {title:"Excel Dashboards & Financial Sheets — from $25",text:"Clean dashboards, trackers and financial models built for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
   {title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
-  {title:"Advertise your business here →",text:"Sponsor by the day from ₹49/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+  {title:"Advertise your business here →",text:"Sponsor by the day from ₹29/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
  ],
  bookings:[
   /* Example booking — copy this shape, remove the comment marks, edit, redeploy:
@@ -577,8 +649,13 @@ const SPONSOR_CONFIG={
  ],
  slots:[
   {id:"home-hero",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
+  {id:"tool-workspace",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards, trackers and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
+  {id:"processing",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
   {id:"post-download",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards, trackers and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
-  {id:"grid-native",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"}
+  {id:"sticky-bottom",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"AI that answers buyers and books site visits.",cta:"See it →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
+  {id:"section-divider",enabled:true,type:"house",title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
+  {id:"dashboard-sidebar",enabled:true,type:"house",title:"Excel Dashboards & Financial Sheets — from $25",text:"Dashboards and financial models for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
+  {id:"footer-banner",enabled:true,type:"house",title:"Advertise your business here →",text:"Sponsor by the day from ₹29/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
  ]
 };
 
@@ -754,12 +831,8 @@ function renderTabs(){
  $$("#tabs .tab").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;view="home";haptic();renderTabs();skeletonThenRender();
   $("#main").scrollIntoView({behavior:"smooth",block:"start"})});
 }
-function gridSection(title,sub,list,showSort,withSponsor){
+function gridSection(title,sub,list,showSort){
  const cards=list.map(cardHTML);
- if(withSponsor&&list.length>7&&typeof sponsorCardHTML==="function"){
-  const ad=sponsorCardHTML("grid-native","grid");
-  if(ad)cards.splice(7,0,ad);
- }
  return `<div class="secHead"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
  ${showSort?`<label class="sortbox">Sort <select id="sortSel"><option value="popular" ${sortMode==="popular"?"selected":""}>Popular</option><option value="az" ${sortMode==="az"?"selected":""}>A–Z</option></select></label>`:""}
  </div>`+(list.length?`<div class="grid">${cards.join("")}</div>`
@@ -774,10 +847,14 @@ function render(){
  $("#advertise").style.display=dash?"none":"";
  $("#pro").style.display=dash?"none":"";
  $("#dashWrap").style.display=dash?"":"none";
- if(dash){$("#featWrap").innerHTML="";$("#main").innerHTML="";renderDash();return}
+ if(dash){$("#featWrap").innerHTML="";$("#main").innerHTML="";
+  const sd=$("#sponsorSection");if(sd)sd.style.display="none";
+  renderDash();if(typeof updateSticky==="function")updateSticky();return}
  const q=query.trim().toLowerCase();
- $("#featWrap").innerHTML=(!q&&view==="home"&&activeCat==="all")
+ const showFeatured=(!q&&view==="home"&&activeCat==="all");
+ $("#featWrap").innerHTML=showFeatured
   ?gridSection("Featured PDF tools","Merge, split, compress, convert, protect and sign — the essentials, one tap away.",FEATURED.map(byId),false):"";
+ const sdEl=$("#sponsorSection");if(sdEl)sdEl.style.display=showFeatured?"":"none";
  let html="";
  if(view==="recent"){
   html=gridSection("Recently used","Tools you opened in this session.",recent.map(byId),false);
@@ -787,13 +864,13 @@ function render(){
   if(!favorites.size)html=`<div class="secHead"><div><h2>Favorites</h2><p>Tap the ☆ on any tool to star it.</p></div></div><div class="empty">No favorites yet — tap ☆ on a tool card.</div>`;
  }else if(q){
   const list=sortTools(TOOLS.filter(t=>(t.name+" "+t.desc+" "+SUITES[t.suite].name).toLowerCase().includes(q)));
-  html=gridSection(`Results for “${query}”`,list.length+" tool(s) found across all suites.",list,true,true);
+  html=gridSection(`Results for “${query}”`,list.length+" tool(s) found across all suites.",list,true);
  }else{
   const cat=CATS.find(c=>c[0]===activeCat);
   const list=sortTools(cat[2].map(byId));
   html=gridSection(activeCat==="all"?"All tools":cat[1]+" tools",
    activeCat==="all"?TOOLS.length+" tools across PDF, image, video, audio, text & QR — all on-device, no uploads."
-   :list.length+" tools in "+cat[1]+".",list,true,true);
+   :list.length+" tools in "+cat[1]+".",list,true);
  }
  $("#main").innerHTML=html;
  [$("#main"),$("#featWrap")].forEach(el=>{el.classList.remove("view-in");void el.offsetWidth;el.classList.add("view-in")});
@@ -803,6 +880,7 @@ function render(){
   const added=!favorites.has(id);added?favorites.add(id):favorites.delete(id);haptic();render();
   toast(added?"★ Added to favorites":"Removed from favorites")});
  if(typeof bindSponsors==="function")bindSponsors(document);
+ if(typeof updateSticky==="function")updateSticky();
 }
 $("#chips").innerHTML="<span>Popular:</span>"+POPULAR.map(id=>`<button class="chip" data-chip="${id}">${esc(byId(id).name)}</button>`).join("");
 $$("[data-chip]").forEach(b=>b.onclick=()=>openTool(b.dataset.chip));
@@ -876,8 +954,11 @@ function openTool(id){
  $("#pForm").innerHTML=(FORMS[id]||(()=>F.note("Ready.")))();
  status("");outEl().innerHTML="";$("#anotherBtn").style.display="none";
  const sr=$("#sponsorResult");if(sr)sr.innerHTML="";
+ const sp=$("#sponsorProcessing");if(sp){sp.innerHTML="";sp.style.display="none"}
+ if(typeof showToolSponsor==="function")showToolSponsor();
  $("#sampleBtn").style.display=["pdf","image","video","audio"].includes(cur.suite)?"":"none";
  $("#sheet").classList.add("open");$("#panel").scrollTop=0;haptic();
+ if(typeof updateSticky==="function")updateSticky();
  const drop=$("#drop"),fi=$("#fileIn");
  if(drop&&fi){
   drop.onclick=()=>fi.click();
@@ -924,6 +1005,7 @@ async function renderPreview(files){
 }
 function closeTool(){
  $("#sheet").classList.remove("open");stopStreams();render();
+ if(typeof updateSticky==="function")updateSticky();
  if(TG&&TG.BackButton)TG.BackButton.hide();
  if(TG&&TG.MainButton)TG.MainButton.hide();
 }
@@ -938,6 +1020,7 @@ async function runTool(){
  if(!cur)return;
  const btn=$("#runBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Processing…';
  $("#progress").style.display="block";setState("processing","Processing on your device — no upload, please keep this tab open…");
+ if(typeof showProcessingSponsor==="function")showProcessingSponsor();
  status("Working on your device…");outEl().innerHTML="";$("#anotherBtn").style.display="none";
  try{await RUN[cur.id]();haptic("medium");processedCount++;
   if(!$("#status").className)status("Done ✓","ok");
@@ -946,6 +1029,7 @@ async function runTool(){
  catch(e){console.error(e);status("⚠ "+(e&&e.message?e.message:e),"err");
   setState("err","Something went wrong: "+(e&&e.message?e.message:e)+" — check the file/settings and tap the button to retry.")}
  $("#progress").style.display="none";
+ const spEl=$("#sponsorProcessing");if(spEl)spEl.style.display="none";
  btn.disabled=false;btn.textContent=actionLabel(cur);
 }
 $("#runBtn").onclick=runTool;
@@ -2142,8 +2226,10 @@ function actionLabel(t){
 function openInfo(title,sub,html){
  $("#infoTitle").textContent=title;$("#infoSub").textContent=sub||"";
  $("#infoBody").innerHTML=html;$("#infoSheet").classList.add("open");
+ if(typeof updateSticky==="function")updateSticky();
 }
-function closeInfo(){$("#infoSheet").classList.remove("open")}
+function closeInfo(){$("#infoSheet").classList.remove("open");
+ if(typeof updateSticky==="function")updateSticky()}
 $("#infoClose").onclick=closeInfo;
 $("#infoSheet").addEventListener("click",e=>{if(e.target.id==="infoSheet")closeInfo()});
 function cloudInfo(service){
@@ -2177,6 +2263,7 @@ $$("[data-footnav]").forEach(b=>b.onclick=()=>{
  else if(n==="about"){view="home";render();$("#about").scrollIntoView({behavior:"smooth"})}
  else if(n==="dashboard"){view="dashboard";render();window.scrollTo({top:0,behavior:"smooth"})}
  else if(n==="advertise"||n==="pro"){view="home";render();$("#"+n).scrollIntoView({behavior:"smooth"})}
+ else if(n==="admin"){view="dashboard";dashView="admin";render();window.scrollTo({top:0,behavior:"smooth"})}
  else{view="home";activeCat="all";render();$("#tabs").scrollIntoView({behavior:"smooth"})}
 });
 $("#footLogo").onclick=e=>{e.preventDefault();view="home";activeCat="all";render();window.scrollTo({top:0,behavior:"smooth"})};
@@ -2189,7 +2276,7 @@ function docRows(list){
  return list.map(d=>'<div class="docrow"><div><b>'+esc(d.name)+'</b><br><span>'+esc(d.kind)+" · "+esc(d.tool)+'</span></div><span>'+fmtB(d.size)+" · "+d.when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"</span></div>").join("");
 }
 function renderDash(){
- const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["sponsors","◉ Sponsor Stats"],["settings","⚙ Settings"],["account","👤 Account"]];
+ const side=[["home","▦ Dashboard"],["recent","◷ Recent Files"],["docs","▤ My Documents"],["favorites","★ Favorites"],["sponsors","◉ Sponsor Stats"],["admin","🔐 Owner Admin"],["settings","⚙ Settings"],["account","👤 Account"]];
  let body="";
  if(dashView==="home"){
   body="<h2>"+(profileName?"Welcome, "+esc(profileName):"Welcome to ToolKit")+"</h2>"+
@@ -2213,6 +2300,8 @@ function renderDash(){
     :'<div class="empty">No favorites yet — tap ☆ on any tool card.</div>');
  }else if(dashView==="sponsors"){
   body=(typeof sponsorStatsHTML==="function")?sponsorStatsHTML():"<h2>Sponsor Stats</h2>";
+ }else if(dashView==="admin"){
+  body=(typeof adminHTML==="function")?adminHTML():"<h2>Owner Admin</h2>";
  }else if(dashView==="settings"){
   body="<h2>Settings</h2><p class='sub'>Accent colour for this session, and local data controls.</p><h3>Theme accent</h3>"+
   '<div class="accentrow">'+[["#7047EB","#5B35CF","Purple"],["#2563EB","#1D4ED8","Blue"],["#0F766E","#115E59","Teal"],["#E11D63","#BE185D","Rose"]]
@@ -2227,6 +2316,7 @@ function renderDash(){
  }
  $("#dashWrap").innerHTML='<div class="dash"><aside class="dashside">'+
   side.map(([k,n])=>'<button data-dash="'+k+'" class="'+(dashView===k?"on":"")+'">'+n+"</button>").join("")+
+  (typeof sponsorCardHTML==="function"?sponsorCardHTML("dashboard-sidebar","side"):"")+
   '</aside><div class="dashmain">'+body+"</div></div>";
  $$("[data-dash]").forEach(b=>b.onclick=()=>{dashView=b.dataset.dash;haptic();renderDash()});
  $$("#dashWrap [data-open]").forEach(b=>b.onclick=()=>openTool(b.dataset.open));
@@ -2239,6 +2329,8 @@ function renderDash(){
   processedCount=0;profileName="";$("#signInBtn").textContent="Sign In";$("#getStartedBtn").textContent="Get Started";
   status("");renderDash();haptic("medium");toast("Local data cleared")};
  if(typeof bindSponsorStats==="function")bindSponsorStats();
+ if(dashView==="admin"&&typeof bindAdmin==="function")bindAdmin();
+ if(typeof bindSponsors==="function")bindSponsors(document);
  const as=$("#acctSave");if(as)as.onclick=()=>{profileName=$("#acctName").value.trim();
   $("#signInBtn").textContent=profileName||"Sign In";
   $("#getStartedBtn").textContent=profileName?"Dashboard":"Get Started";renderDash();haptic()};
@@ -2307,6 +2399,7 @@ $("#darkBtn").onclick=()=>{const d=document.body.classList.toggle("dark");
 })();
 function skeletonThenRender(){
  $("#featWrap").innerHTML="";
+ const sd=$("#sponsorSection");if(sd)sd.style.display="none";
  $("#main").innerHTML='<div class="grid" style="margin-top:38px">'+
   Array.from({length:8},()=>'<div class="skel"><i style="width:48px;height:48px"></i><i style="height:17px;margin-top:16px;width:72%"></i><i style="height:13px;margin-top:10px"></i><i style="height:13px;margin-top:7px;width:55%"></i></div>').join("")+"</div>";
  setTimeout(render,230);
@@ -2343,8 +2436,21 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
  del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});          /* all-time totals per slot */
 let sponsorDaily=LS.get("toolkit_sponsor_daily_v1",{});          /* per-day: {"YYYY-MM-DD":{slot:{impressions,clicks}}} */
+let adminBookings=LS.get("toolkit_admin_bookings_v1",[]);        /* Owner Admin bookings saved on this device */
+if(!Array.isArray(adminBookings))adminBookings=[];
+function bookingKey(b){return b&&b.id?("id:"+b.id):JSON.stringify([b&&b.slot,b&&b.sponsor,b&&b.startDate,b&&b.endDate,b&&b.title,b&&b.url])}
+/* Effective bookings = published SPONSOR_CONFIG defaults merged with this
+   device's Owner Admin bookings (admin copy wins on the same id/key). */
+function effectiveBookings(){
+ const out=[];
+ (SPONSOR_CONFIG.bookings||[]).forEach(b=>{if(!out.some(x=>bookingKey(x)===bookingKey(b)))out.push(Object.assign({},b,{_src:"published"}))});
+ adminBookings.forEach(b=>{const copy=Object.assign({},b,{_src:"admin"});
+  const i=out.findIndex(x=>bookingKey(x)===bookingKey(b));
+  if(i>=0)out[i]=copy;else out.push(copy)});
+ return out;
+}
 let proUntil=+LS.get("toolkit_pro_until",0)||0;
-let sponsorRotation=0,interstitialShown=false,adsgramLoading=null;
+let sponsorRotation=0,interstitialShown=false,adsgramLoading=null,stickyDismissed=false;
 const countedThisSession=new Set();
 
 /* Pro entitlement: local timestamp, optionally granted via bot deep link
@@ -2381,7 +2487,7 @@ function bookingState(b){const t=todayKey();
  if(b.endDate&&b.endDate<t)return "expired";
  if(b.startDate&&b.startDate>t)return "upcoming";
  return "live"}
-function bookingsFor(slotId){return (SPONSOR_CONFIG.bookings||[])
+function bookingsFor(slotId){return effectiveBookings()
  .filter(b=>b.slot===slotId&&b.enabled!==false)
  .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")))}
 function liveBooking(slotId){return bookingsFor(slotId).find(b=>bookingState(b)==="live")}
@@ -2408,14 +2514,19 @@ function sponsorCardHTML(slotId,variant){
  const slot=slotById(slotId);
  if(!slot||!slot.enabled||isPro())return "";
  const c=creativeFor(slot);
+ const cta='<a class="adcta" href="'+esc(c.url)+'" data-sponsor-click="'+slot.id+'" '+
+  (c.url.startsWith("#")?'':'target="_blank" rel="sponsored noopener"')+'>'+esc(c.cta)+'</a>';
+ if(variant==="slim"){
+  return '<div class="sponsor sponsor-slim" data-sponsor-slot="'+slot.id+'"><div class="sponsor-in">'+
+   '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+'</div>'+
+   '<div class="adtext"><span class="adlabel">Sponsored</span><h3>'+esc(c.title)+'</h3></div>'+cta+
+   (slot.id==="sticky-bottom"?'<button type="button" class="stickyclose" data-sticky-close aria-label="Dismiss sponsored banner">✕</button>':"")+
+   "</div></div>";
+ }
  const inner='<span class="adlabel">Sponsored</span><div class="sponsor-in">'+
   '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+'</div>'+
-  '<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+
-  '<a class="adcta" href="'+esc(c.url)+'" data-sponsor-click="'+slot.id+'" '+
-  (c.url.startsWith("#")?'':'target="_blank" rel="sponsored noopener"')+'>'+esc(c.cta)+'</a></div></div>';
- return variant==="grid"
-  ? '<article class="card sponsor sponsor-grid" data-sponsor-slot="'+slot.id+'">'+inner+'</article>'
-  : '<div class="sponsor" data-sponsor-slot="'+slot.id+'">'+inner+'</div>';
+  '<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+cta+"</div></div>";
+ return '<div class="sponsor'+(variant==="side"?" sponsor-side":"")+'" data-sponsor-slot="'+slot.id+'">'+inner+"</div>";
 }
 function bumpStat(slotId,field){
  if(!sponsorStats[slotId])sponsorStats[slotId]={impressions:0,clicks:0};
@@ -2439,6 +2550,10 @@ const sponsorObserver=("IntersectionObserver" in window)?new IntersectionObserve
 },{threshold:.35}):null;
 function bindSponsors(root){
  $$("[data-sponsor-slot]").forEach(el=>{if(sponsorObserver)sponsorObserver.observe(el)});
+ $$("[data-sticky-close]").forEach(b=>{
+  if(b.dataset.bound)return;b.dataset.bound="1";
+  b.onclick=()=>{stickyDismissed=true;haptic();updateSticky()};
+ });
  $$("[data-sponsor-click]").forEach(a=>{
   if(a.dataset.bound)return;a.dataset.bound="1";
   a.addEventListener("click",e=>{
@@ -2462,14 +2577,54 @@ function bindSponsors(root){
 function closeToolSafe(){const sh=$("#sheet");if(sh&&sh.classList.contains("open"))closeTool()}
 function showResultSponsor(){
  const el=$("#sponsorResult");if(!el||el.innerHTML)return;
- sponsorRotation++;
+ sponsorRotation++;countedThisSession.delete("post-download");
  el.innerHTML=sponsorCardHTML("post-download");
  bindSponsors(el);
 }
+/* Tool workspace banner: visible the moment any tool is selected. */
+function showToolSponsor(){
+ const el=$("#sponsorTool");if(!el)return;
+ sponsorRotation++;countedThisSession.delete("tool-workspace");
+ el.innerHTML=sponsorCardHTML("tool-workspace");
+ bindSponsors(el);updateSticky();
+}
+/* Processing card: shown while the tool runs, hidden when it finishes. */
+function showProcessingSponsor(){
+ const el=$("#sponsorProcessing");if(!el)return;
+ sponsorRotation++;countedThisSession.delete("processing");
+ el.innerHTML=sponsorCardHTML("processing");
+ el.style.display=el.innerHTML?"block":"none";
+ bindSponsors(el);
+}
+/* Sticky bottom banner: home + tool screens only, dismissible for the
+   session, never in Pro, hidden behind info sheets and on the dashboard.
+   Body/panel bottom padding grows while it is visible so no action or
+   download button is ever covered (incl. Telegram MainButton area). */
+function updateSticky(){
+ const el=$("#sponsorSticky");if(!el)return;
+ const infoOpen=$("#infoSheet")&&$("#infoSheet").classList.contains("open");
+ /* Mobile + Telegram only; shown immediately at initial load on home
+    and tool screens (no scroll gate). */
+ const mobileOrTg=!!TG||window.matchMedia("(max-width:760px)").matches;
+ const show=!stickyDismissed&&!isPro()&&!infoOpen&&view!=="dashboard"&&!!el.innerHTML
+  &&mobileOrTg;
+ el.style.display=show?"block":"none";
+ document.body.classList.toggle("sticky-on",show);
+}
+window.addEventListener("scroll",()=>updateSticky(),{passive:true});
+window.addEventListener("resize",()=>updateSticky());
 function refreshMonetization(){
  const hero=$("#sponsorHero");
  if(hero)hero.innerHTML=sponsorCardHTML("home-hero");
- const res=$("#sponsorResult");if(res&&isPro())res.innerHTML="";
+ const sec=$("#sponsorSection");
+ if(sec)sec.innerHTML=sponsorCardHTML("section-divider");
+ const foot=$("#sponsorFooter");
+ if(foot)foot.innerHTML=sponsorCardHTML("footer-banner","slim");
+ const sticky=$("#sponsorSticky");
+ if(sticky)sticky.innerHTML=sponsorCardHTML("sticky-bottom","slim");
+ if(isPro())["#sponsorResult","#sponsorTool","#sponsorProcessing"].forEach(sel=>{
+  const el=$(sel);if(el){el.innerHTML="";if(sel==="#sponsorProcessing")el.style.display="none"}});
+ updateSticky();
  const st=$("#proStatus"),stars=$("#proStarsBtn"),reward=$("#rewardAdBtn");
  if(st)st.textContent=isPro()
   ? "★ Pro is active on this device until "+new Date(proUntil).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" — sponsor cards are off."
@@ -2483,9 +2638,14 @@ function refreshMonetization(){
 
 /* ---------- Advertise page (daily-based sponsor system) ---------- */
 const AD_PLANS=[
- {slot:"home-hero",name:"Home Hero Banner",day:99,week:599,month:1999,size:"Under the search bar · first thing every visitor sees",points:["Highest-visibility placement","Button redirects straight to your website","Daily impression & click report"]},
+ {slot:"home-hero",name:"Home Hero Banner",day:99,week:599,month:1999,size:"Under the search bar · first thing every visitor sees",points:["Flagship, highest-visibility placement","Button redirects straight to your website","Daily impression & click report"]},
+ {slot:"tool-workspace",name:"Tool Workspace Banner",day:79,week:479,month:1599,size:"Top of every tool screen, above the upload area",points:["Seen the moment any tool is selected","Across all 105 tools","Daily impression & click report"]},
+ {slot:"processing",name:"Processing Sponsor Card",day:69,week:399,month:1299,size:"Under the progress bar while a file is processing",points:["High-attention waiting moment","Across all 105 tools","Daily impression & click report"]},
  {slot:"post-download",name:"Post-Download Card",day:69,week:399,month:1299,size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Daily impression & click report"]},
- {slot:"grid-native",name:"Native Grid Card",day:49,week:299,month:999,size:"Inside the tool grid, styled like a tool card",points:["Clearly labelled Sponsored","Browsing-intent audience","Daily impression & click report"]}
+ {slot:"sticky-bottom",name:"Sticky Bottom Banner",day:59,week:349,month:1149,size:"Slim bar fixed at the bottom of home + tool screens",points:["Always in view, dismissible by the visitor","Mobile + Telegram Mini App","Daily impression & click report"]},
+ {slot:"section-divider",name:"Section Divider Banner",day:49,week:299,month:999,size:"Between Featured Tools and All Tools on the home page",points:["Seen by everyone browsing tools","Wide banner format","Daily impression & click report"]},
+ {slot:"dashboard-sidebar",name:"Dashboard Sidebar Card",day:39,week:229,month:749,size:"In the dashboard sidebar, under the navigation",points:["Reaches returning power users","Clearly labelled Sponsored","Daily impression & click report"]},
+ {slot:"footer-banner",name:"Footer Banner",day:29,week:169,month:549,size:"Slim banner above the footer links on every page",points:["Most affordable daily slot","Site-wide visibility","Daily impression & click report"]}
 ];
 const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 function planBySlot(id){return AD_PLANS.find(p=>p.slot===id)||AD_PLANS[0]}
@@ -2576,9 +2736,16 @@ function openBooking(slotId){
 }
 function contactAdvertise(slotId){openBooking(slotId)}
 function slotPreview(slot){
- if(slot==="home-hero")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><div class="pvbar">⌕ Search all tools…</div><div class="pvcell ad" style="height:52px">Sponsored · your banner here</div></div>';
- if(slot==="post-download")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><span class="pvdl">⬇ Download result</span><div class="pvcell ad" style="height:52px">Sponsored · your card here</div></div>';
- return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><div class="pvrow"><div class="pvcell">Merge PDF</div><div class="pvcell">Compress</div><div class="pvcell ad">Sponsored · you</div></div></div>';
+ const wrap=inner=>'<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div>'+inner+"</div>";
+ const ad=(t,h)=>'<div class="pvcell ad" style="height:'+(h||52)+'px">Sponsored · '+t+"</div>";
+ if(slot==="home-hero")return wrap('<div class="pvbar">⌕ Search all tools…</div>'+ad("your banner here"));
+ if(slot==="tool-workspace")return wrap('<div class="pvbar">← Home / PDF / Merge PDF</div>'+ad("your banner here")+'<div class="pvcell" style="height:44px;margin-top:8px">⇪ Drop files here</div>');
+ if(slot==="processing")return wrap('<div class="pvbar">Processing… ▓▓▓▓▓░░░</div>'+ad("your card here"));
+ if(slot==="post-download")return wrap('<span class="pvdl">⬇ Download result</span>'+ad("your card here"));
+ if(slot==="sticky-bottom")return wrap('<div class="pvrow"><div class="pvcell">Merge PDF</div><div class="pvcell">Compress</div><div class="pvcell">PDF to JPG</div></div>'+ad("your slim bar here ✕",38));
+ if(slot==="section-divider")return wrap('<div class="pvbar">Featured PDF tools</div>'+ad("your banner here")+'<div class="pvbar" style="margin-top:8px">All tools</div>');
+ if(slot==="dashboard-sidebar")return wrap('<div class="pvrow"><div class="pvcell" style="height:64px">▦ Dashboard<br>◷ Recent<br>★ Favorites</div><div class="pvcell ad" style="height:64px">Sponsored · your card here</div><div class="pvcell" style="height:64px">Stats</div></div>');
+ return wrap(ad("your footer banner here",40)+'<div class="pvbar" style="margin-top:8px">About · All Tools · Privacy · Terms</div>');
 }
 function renderAdvertise(){
  const g=$("#priceGrid");if(!g)return;
@@ -2665,9 +2832,9 @@ function shareToolKit(){
 function ctrText(i,c){return i?((c/i)*100).toFixed(1)+"%":"—"}
 function rangeKeys(n,offset){const out=[];for(let i=offset||0;i<(offset||0)+n;i++)out.push(addDaysKey(todayKey(),-i));return out}
 function sumDayKeys(keys){let i=0,c=0;keys.forEach(k=>{const d=sponsorDaily[k]||{};
- Object.values(d).forEach(st=>{i+=st.impressions||0;c+=st.clicks||0})});return{i,c}}
-function allTimeTotals(){return Object.values(sponsorStats)
- .reduce((a,x)=>({i:a.i+(x.impressions||0),c:a.c+(x.clicks||0)}),{i:0,c:0})}
+ AD_PLANS.forEach(p=>{const st=d[p.slot];if(st){i+=st.impressions||0;c+=st.clicks||0}})});return{i,c}}
+function allTimeTotals(){return AD_PLANS.reduce((a,p)=>{const x=sponsorStats[p.slot]||{};
+ return{i:a.i+(x.impressions||0),c:a.c+(x.clicks||0)}},{i:0,c:0})}
 /* WhatsApp-ready daily report for one date (default: today). */
 function dailyReportText(key){
  key=key||todayKey();
@@ -2706,7 +2873,7 @@ function sponsorStatsHTML(){
    "<td data-l='Impressions'><b>"+t.i+"</b></td><td data-l='Clicks'><b>"+t.c+"</b></td>"+
    "<td data-l='CTR'><b>"+ctrText(t.i,t.c)+"</b></td></tr>";
  }).join("");
- const queue=(SPONSOR_CONFIG.bookings||[]).slice()
+ const queue=effectiveBookings().slice()
   .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")));
  const queueHTML=queue.length?queue.map(b=>{
    const state=bookingState(b);
@@ -2714,7 +2881,7 @@ function sponsorStatsHTML(){
    return "<div class='docrow'><div><b>"+esc(b.sponsor||b.title||"Sponsor")+"</b> · "+esc(planBySlot(b.slot).name)+
     "<br><span>"+fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+"</span></div><span>"+esc(badge)+"</span></div>";
   }).join("")
-  :"<p class='sub'>No paid bookings yet — house ads are filling every slot. When a sponsor pays, add their entry with dates to <code>SPONSOR_CONFIG.bookings</code> and redeploy; they go live on their start date automatically.</p>";
+  :"<p class='sub'>No paid bookings yet — house ads are filling every slot. When a sponsor pays, add them in <b>Owner Admin</b> (dashboard sidebar) with their dates; they go live on their start date automatically.</p>";
  const cfg=(label,ok)=>"<div class='docrow'><div><b>"+label+"</b></div><span>"+(ok?"✓ Set":"Not set — house ads / waitlist mode")+"</span></div>";
  return "<h2>Sponsor Stats — Daily</h2>"+
   "<p class='sub'>Owner view · "+fmtDay(todayKey())+". Counters are stored per day on this device.</p>"+
@@ -2765,6 +2932,293 @@ function bindSponsorStats(){
   LS.set("toolkit_sponsor_stats_v1",sponsorStats);
   LS.set("toolkit_sponsor_daily_v1",sponsorDaily);
   countedThisSession.clear();renderDash();toast("Sponsor counters reset");
+ };
+}
+
+/* ---------- Owner Admin: PIN-gated sponsor manager (this device) ----------
+   Entry: Dashboard sidebar + footer "Owner Admin". First visit sets a
+   4-6 digit PIN, stored only as a SHA-256 hash in localStorage.
+   Bookings saved here merge over SPONSOR_CONFIG defaults and change slot
+   rendering instantly on this device. Publishing for ALL visitors needs
+   the exported config pushed to GitHub (static site, no server) — the
+   Publish section in the panel explains this honestly. */
+let adminUnlocked=false,adminEditId=null,adminConfirmKey="",adminPinMode="";
+const ADMIN_GITHUB_EDIT="https://github.com/aicassaiin-create/pdf-kit-mini-app/edit/main/index.html";
+function adminPinHash(){return LS.get("toolkit_admin_pin_hash_v1","")}
+async function sha256Hex(text){
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ }
+ /* Non-secure contexts (file://) have no SubtleCrypto; still never store the PIN itself. */
+ let h1=0x811c9dc5,h2=0x01000193;
+ for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31)}
+ return "fnv:"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+function adminLock(){const v=LS.get("toolkit_admin_lock_v1",{fails:0,until:0});return v&&typeof v==="object"?v:{fails:0,until:0}}
+function setAdminLock(v){LS.set("toolkit_admin_lock_v1",v)}
+function bookingDays(b){
+ const p=s=>String(s||"").split("-").map(Number),a=p(b.startDate),c=p(b.endDate);
+ if(a.length!==3||c.length!==3||!a[0]||!c[0])return 1;
+ return Math.max(1,Math.round((new Date(c[0],c[1]-1,c[2])-new Date(a[0],a[1]-1,a[2]))/86400000)+1);
+}
+function cleanBooking(raw){
+ if(!raw||typeof raw!=="object")return null;
+ const slot=String(raw.slot||"");if(!slotById(slot))return null;
+ const isDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||""));
+ const start=isDate(raw.startDate)?raw.startDate:todayKey();
+ let end=isDate(raw.endDate)?raw.endDate:addDaysKey(start,Math.max(1,Math.min(365,+raw.days||7))-1);
+ if(end<start)end=start;
+ return{id:raw.id?String(raw.id):"bk_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  slot:slot,sponsor:String(raw.sponsor||"").slice(0,80),title:String(raw.title||"").slice(0,120),
+  text:String(raw.text||"").slice(0,200),cta:String(raw.cta||"Visit website →").slice(0,40),
+  url:String(raw.url||"").trim(),startDate:start,endDate:end,
+  price:Math.max(0,+raw.price||0),notes:String(raw.notes||"").slice(0,200),
+  imageEmoji:String(raw.imageEmoji||"📣").slice(0,4)};
+}
+function applyAdminBookings(msg){
+ LS.set("toolkit_admin_bookings_v1",adminBookings);
+ const res=$("#sponsorResult");if(res)res.innerHTML="";
+ refreshMonetization();
+ if($("#sheet")&&$("#sheet").classList.contains("open"))showToolSponsor();
+ renderDash();
+ if(msg)toast(msg);
+}
+function slotAdminStatus(slot){
+ const all=bookingsFor(slot.id),live=liveBooking(slot.id),next=nextBooking(slot.id);
+ const expired=all.filter(b=>bookingState(b)==="expired").slice(-1)[0];
+ if(live)return{state:"live",badge:"● Live",who:live.sponsor||live.title,detail:"ends "+fmtDay(live.endDate)};
+ if(next)return{state:"upcoming",badge:"◷ Upcoming",who:"House ad today",detail:(next.sponsor||next.title)+" starts "+fmtDay(next.startDate)};
+ if(expired)return{state:"expired",badge:"○ Expired",who:"House ad today",detail:"last booking ("+(expired.sponsor||expired.title)+") ended "+fmtDay(expired.endDate)};
+ return{state:"house",badge:"○ Open",who:"House ad today",detail:"no booking — slot is open"};
+}
+function adminPinHTML(){
+ const setting=!adminPinHash()||adminPinMode==="set";
+ const lock=adminLock(),locked=!setting&&lock.until>Date.now();
+ const secs=locked?Math.ceil((lock.until-Date.now())/1000):0;
+ return "<h2>Owner Admin</h2>"+
+  '<p class="sub">'+(setting
+   ?(adminPinMode==="set"?"Set a new 4–6 digit PIN.":"First visit — set a 4–6 digit PIN to protect sponsor management on this device.")
+   +" It is stored only as a SHA-256 hash on this device and never shown."
+   :"Enter your PIN to manage sponsors on this device.")+"</p>"+
+  '<form id="adminPinForm" class="pinwrap" autocomplete="off">'+
+  '<label class="f">'+(setting?"New PIN":"PIN")+'<input class="in pininput" id="adminPin" aria-label="PIN" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off" '+(locked?"disabled":"")+"></label>"+
+  (setting?'<label class="f">Confirm PIN<input class="in pininput" id="adminPin2" aria-label="Confirm PIN" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off"></label>':"")+
+  '<p class="adminerr" id="adminPinErr" role="alert">'+(locked?"Too many wrong tries — try again in "+secs+"s.":"")+"</p>"+
+  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+(setting?"Set PIN & open admin":"Unlock")+"</button>"+
+  (adminPinMode==="set"?'<button class="btn" id="adminPinCancel" type="button">Cancel</button>':"")+"</div>"+
+  (!setting?'<p class="sub" style="margin-top:14px">Forgot it? The PIN only guards this device — clearing this site’s browser data resets it (bookings saved here would also be cleared).</p>':"")+
+  "</form>";
+}
+function adminHTML(){
+ if(!adminUnlocked)return adminPinHTML();
+ const today=sponsorDaily[todayKey()]||{};
+ const slotRows=SPONSOR_CONFIG.slots.map(slot=>{
+  const st=slotAdminStatus(slot),s=today[slot.id]||{impressions:0,clicks:0};
+  return '<div class="adminslot"><div class="adminslot-main"><b>'+esc(planBySlot(slot.id).name)+"</b>"+
+   "<span>"+esc(st.who)+" · "+esc(st.detail)+"</span>"+
+   '<span class="adminstats">Today: <b>'+s.impressions+"</b> impressions · <b>"+s.clicks+"</b> clicks · CTR "+ctrText(s.impressions,s.clicks)+"</span></div>"+
+   '<span class="adminbadge '+st.state+'">'+st.badge+"</span></div>";
+ }).join("");
+ const bookings=effectiveBookings().slice()
+  .sort((a,b)=>String(a.startDate).localeCompare(String(b.startDate)));
+ const bookingRows=bookings.length?bookings.map(b=>{
+  const state=bookingState(b),days=bookingDays(b);
+  const acts=b._src==="admin"
+   ?'<button class="btn small" data-admin-edit="'+esc(b.id)+'" type="button">Edit</button>'+
+    '<button class="btn small" data-admin-dup="'+esc(b.id)+'" type="button">Duplicate</button>'+
+    '<button class="btn small danger" data-admin-del="'+esc(b.id)+'" type="button">'+(adminConfirmKey==="del:"+b.id?"Tap again to delete":"Delete")+"</button>"
+   :'<span class="adminbadge house">Published</span>'+
+    '<button class="btn small" data-admin-duppub="'+esc(bookingKey(b))+'" type="button">Duplicate</button>';
+  return '<div class="adminbooking"><div class="adminslot-main"><b>'+esc(b.sponsor||b.title||"Sponsor")+"</b>"+
+   '<span><span class="adminbadge '+state+'">'+state+"</span> "+esc(planBySlot(b.slot).name)+" · "+
+   fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+" ("+days+(days===1?" day":" days")+")"+
+   (b.price?" · "+inr(b.price)+" paid":"")+"</span>"+
+   "<span>“"+esc(b.title)+"” → "+esc(b.url)+"</span>"+
+   (b.notes?"<span>Note: "+esc(b.notes)+"</span>":"")+
+   '</div><div class="adminacts">'+acts+"</div></div>";
+ }).join(""):'<div class="empty">No bookings yet — house ads fill every slot. Add your first sponsor below.</div>';
+ const editing=adminEditId?adminBookings.find(b=>b.id===adminEditId):null;
+ const f=editing||{slot:"home-hero",sponsor:"",title:"",text:"",cta:"Visit website →",url:"",startDate:todayKey(),price:"",notes:"",imageEmoji:"📣"};
+ const fDays=editing?bookingDays(editing):7;
+ return "<h2>Owner Admin</h2>"+
+  '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; see Publish below to make them live for everyone.</p>'+
+  '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
+  '<button class="btn small" id="adminChangePin" type="button">Change PIN</button></div>'+
+  "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
+  "<h3 style='margin-top:30px' id='adminFormTitle'>"+(editing?"Edit booking":"Add a booking")+"</h3>"+
+  '<form id="adminForm" autocomplete="off"><div class="adminform">'+
+  '<label class="f">Slot<select class="in" id="adSlot" aria-label="Slot">'+AD_PLANS.map(p=>'<option value="'+p.slot+'"'+(p.slot===f.slot?" selected":"")+">"+esc(p.name)+" — "+inr(p.day)+"/day</option>").join("")+"</select></label>"+
+  '<label class="f">Sponsor name<input class="in" id="adSponsor" aria-label="Sponsor name" value="'+esc(f.sponsor)+'" placeholder="e.g. Sharma Electronics"></label>'+
+  '<label class="f">Headline<input class="in" id="adTitle" aria-label="Headline" value="'+esc(f.title)+'" placeholder="e.g. Festive Sale — up to 40% off"></label>'+
+  '<label class="f">Icon emoji<input class="in" id="adEmoji" aria-label="Icon emoji" value="'+esc(f.imageEmoji||"📣")+'" maxlength="4"></label>'+
+  '<label class="f wide">Description<input class="in" id="adText" aria-label="Description" value="'+esc(f.text)+'" placeholder="One line about the offer"></label>'+
+  '<label class="f">Button text<input class="in" id="adCta" aria-label="Button text" value="'+esc(f.cta)+'" placeholder="Visit website →"></label>'+
+  '<label class="f">Redirect URL<input class="in" id="adUrl" aria-label="Redirect URL" value="'+esc(f.url)+'" placeholder="https://…" inputmode="url"></label>'+
+  '<label class="f">Start date<input class="in" id="adStart" aria-label="Start date" type="date" value="'+esc(f.startDate||todayKey())+'"></label>'+
+  '<label class="f">Days<input class="in" id="adDays" aria-label="Days" type="number" min="1" max="365" value="'+fDays+'" inputmode="numeric"></label>'+
+  '<label class="f">Price paid (₹)<input class="in" id="adPrice" aria-label="Price paid in rupees" type="number" min="0" value="'+esc(f.price)+'" placeholder="0" inputmode="numeric"></label>'+
+  '<label class="f">Notes (private, this device only)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="UPI txn, contact…"></label>'+
+  "</div>"+
+  '<div class="booktotal" id="adSummary" aria-live="polite"></div>'+
+  '<p class="adminerr" id="adErr" role="alert"></p>'+
+  '<div class="btnrow"><button class="btn primary" type="submit">'+(editing?"Save changes":"Add booking")+"</button>"+
+  (editing?'<button class="btn" id="adCancelEdit" type="button">Cancel edit</button>':"")+"</div></form>"+
+  "<h3 style='margin-top:30px'>Bookings ("+bookings.length+")</h3>"+bookingRows+
+  "<h3 style='margin-top:30px'>Publish for all visitors</h3>"+
+  '<div class="checkcard"><h3>How publishing works — honestly</h3><ol>'+
+  "<li><b>This device:</b> bookings you add here are saved in this browser and change the slots <b>instantly on this device only</b>.</li>"+
+  "<li><b>Everyone:</b> ToolKit is a static site with no server, so other visitors still see the published config until it is updated.</li>"+
+  "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are left out of the export.</li>"+
+  "</ol></div>"+
+  '<div class="btnrow"><button class="btn primary" id="adminExportCopy" type="button">Export config (copy JSON)</button>'+
+  '<button class="btn" id="adminExportDl" type="button">Download JSON</button>'+
+  '<a class="btn adminlink" href="'+ADMIN_GITHUB_EDIT+'" target="_blank" rel="noopener">Edit on GitHub ↗</a></div>'+
+  '<label class="f">Import config — paste exported JSON<textarea class="in" id="adminImportText" aria-label="Import config JSON" placeholder=\'{"bookings":[…]}\'></textarea></label>'+
+  '<p class="adminerr" id="adminImportErr" role="alert"></p>'+
+  '<div class="btnrow"><button class="btn" id="adminImportBtn" type="button">'+(adminConfirmKey==="import"?"Tap again — replace this device’s bookings":"Import config")+"</button>"+
+  '<button class="btn danger" id="adminResetBtn" type="button">'+(adminConfirmKey==="reset"?"Tap again — remove this device’s bookings":"Reset to defaults")+"</button></div>"+
+  '<p class="sub" style="margin-top:12px">Reset removes only bookings saved on this device; the published config and your PIN stay untouched.</p>';
+}
+function exportConfigJSON(){
+ const cfg=Object.assign({},SPONSOR_CONFIG,{bookings:effectiveBookings().map(b=>{
+  const copy=Object.assign({},b);delete copy._src;delete copy.notes;delete copy.price;return copy;
+ })});
+ return JSON.stringify(cfg,null,2);
+}
+function duplicateBooking(src){
+ const days=bookingDays(src),start=addDaysKey(src.endDate||todayKey(),1);
+ const copy=cleanBooking(Object.assign({},src,{id:"",startDate:start,endDate:addDaysKey(start,days-1)}));
+ if(!copy)return;
+ adminBookings.push(copy);adminConfirmKey="";
+ applyAdminBookings("Duplicated — new run starts "+fmtDayShort(start)+" ✓");
+}
+function bindAdmin(){
+ const pinForm=$("#adminPinForm");
+ if(pinForm){
+  const lock=adminLock();
+  if(adminPinHash()&&adminPinMode!=="set"&&lock.until>Date.now())
+   setTimeout(()=>{if(dashView==="admin"&&!adminUnlocked)renderDash()},lock.until-Date.now()+150);
+  const cancel=$("#adminPinCancel");
+  if(cancel)cancel.onclick=()=>{adminPinMode="";adminUnlocked=true;renderDash()};
+  pinForm.onsubmit=async e=>{
+   e.preventDefault();
+   const pin=$("#adminPin").value.trim(),err=$("#adminPinErr");
+   const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
+   if(!/^\d{4,6}$/.test(pin))return fail("PIN must be 4–6 digits.");
+   if(!adminPinHash()||adminPinMode==="set"){
+    if(pin!==$("#adminPin2").value.trim())return fail("PINs don’t match — try again.");
+    LS.set("toolkit_admin_pin_hash_v1",await sha256Hex(pin));
+    setAdminLock({fails:0,until:0});adminPinMode="";adminUnlocked=true;
+    renderDash();toast("PIN set — Owner Admin unlocked ✓");return;
+   }
+   const cur=adminLock();
+   if(cur.until>Date.now())return fail("Locked — try again in "+Math.ceil((cur.until-Date.now())/1000)+"s.");
+   if(await sha256Hex(pin)===adminPinHash()){
+    setAdminLock({fails:0,until:0});adminUnlocked=true;renderDash();toast("Welcome back, owner ✓");
+   }else{
+    const fails=(cur.fails||0)+1;
+    if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong PINs — locked for 60s")}
+    else{setAdminLock({fails:fails,until:0});$("#adminPin").value="";
+     fail("Wrong PIN — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
+   }
+  };
+  return;
+ }
+ const lockBtn=$("#adminLockBtn");
+ if(lockBtn)lockBtn.onclick=()=>{adminUnlocked=false;adminEditId=null;adminConfirmKey="";renderDash();toast("Owner Admin locked 🔒")};
+ const changePin=$("#adminChangePin");
+ if(changePin)changePin.onclick=()=>{adminPinMode="set";adminUnlocked=false;renderDash()};
+ const form=$("#adminForm");
+ if(form){
+  const summary=()=>{
+   const slot=$("#adSlot").value,start=$("#adStart").value||todayKey();
+   const days=Math.min(365,Math.max(1,+$("#adDays").value||1));
+   const end=addDaysKey(start,days-1),plan=planBySlot(slot);
+   const state=bookingState({startDate:start,endDate:end});
+   const overlap=effectiveBookings().find(b=>b.slot===slot&&b.id!==adminEditId&&
+    b.startDate<=end&&b.endDate>=start);
+   $("#adSummary").innerHTML="<b>"+fmtDayShort(start)+" → "+fmtDayShort(end)+"</b> · "+days+(days===1?" day":" days")+
+    "<span>"+esc(plan.name)+" · list price "+inr(priceFor(plan,days).total)+" · goes "+state+
+    (state==="live"?" (visible today)":state==="upcoming"?" (house ad until then)":" (already ended)")+
+    (overlap?"<br>⚠ Overlaps "+esc(overlap.sponsor||overlap.title)+" ("+fmtDayShort(overlap.startDate)+" → "+fmtDayShort(overlap.endDate)+") — on shared days the earliest start wins.":"")+
+    "</span>";
+  };
+  ["adSlot","adStart","adDays"].forEach(id=>{$("#"+id).addEventListener("input",summary);$("#"+id).addEventListener("change",summary)});
+  summary();
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const err=$("#adErr");
+   const raw={id:adminEditId||"",slot:$("#adSlot").value,sponsor:$("#adSponsor").value.trim(),
+    title:$("#adTitle").value.trim(),text:$("#adText").value.trim(),cta:$("#adCta").value.trim(),
+    url:$("#adUrl").value.trim(),startDate:$("#adStart").value,
+    days:Math.min(365,Math.max(1,+$("#adDays").value||1)),
+    price:$("#adPrice").value,notes:$("#adNotes").value.trim(),imageEmoji:$("#adEmoji").value.trim()||"📣"};
+   if(!raw.sponsor)return err.textContent="Add the sponsor’s name.";
+   if(!raw.title)return err.textContent="Add a headline for the card.";
+   if(!/^https?:\/\/\S+$/i.test(raw.url)&&raw.url!=="#advertise")
+    return err.textContent="Redirect URL must start with https:// (the sponsor’s website).";
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate))return err.textContent="Pick a start date.";
+   const booking=cleanBooking(raw);
+   if(adminEditId){
+    const i=adminBookings.findIndex(b=>b.id===adminEditId);
+    if(i>=0)adminBookings[i]=booking;else adminBookings.push(booking);
+    adminEditId=null;applyAdminBookings("Booking updated — slots refreshed ✓");
+   }else{
+    adminBookings.push(booking);
+    applyAdminBookings("Booking added — "+booking.sponsor+" on "+planBySlot(booking.slot).name+" ✓");
+   }
+  };
+  const cancelEdit=$("#adCancelEdit");
+  if(cancelEdit)cancelEdit.onclick=()=>{adminEditId=null;renderDash()};
+ }
+ $$("[data-admin-edit]").forEach(b=>b.onclick=()=>{
+  adminEditId=b.dataset.adminEdit;adminConfirmKey="";renderDash();
+  const t=$("#adminFormTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ $$("[data-admin-dup]").forEach(b=>b.onclick=()=>{
+  const src=adminBookings.find(x=>x.id===b.dataset.adminDup);if(src)duplicateBooking(src);
+ });
+ $$("[data-admin-duppub]").forEach(b=>b.onclick=()=>{
+  const src=effectiveBookings().find(x=>bookingKey(x)===b.dataset.adminDuppub);if(src)duplicateBooking(src);
+ });
+ $$("[data-admin-del]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.adminDel;
+  if(adminConfirmKey!=="del:"+id){adminConfirmKey="del:"+id;renderDash();return}
+  adminBookings=adminBookings.filter(x=>x.id!==id);
+  if(adminEditId===id)adminEditId=null;
+  adminConfirmKey="";applyAdminBookings("Booking deleted — house ad fills the slot ✓");
+ });
+ const expCopy=$("#adminExportCopy");
+ if(expCopy)expCopy.onclick=()=>copyText(exportConfigJSON(),"Config copied — send it to Muse to publish ✓");
+ const expDl=$("#adminExportDl");
+ if(expDl)expDl.onclick=()=>{
+  const blob=new Blob([exportConfigJSON()],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="toolkit-sponsor-config.json";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400);
+  toast("Config downloaded — send it to Muse to publish ✓");
+ };
+ const impBtn=$("#adminImportBtn");
+ if(impBtn)impBtn.onclick=()=>{
+  const err=$("#adminImportErr");let parsed;
+  try{parsed=JSON.parse($("#adminImportText").value)}catch(e){err.textContent="That is not valid JSON — paste the full exported config.";return}
+  const list=Array.isArray(parsed)?parsed:parsed&&parsed.bookings;
+  if(!Array.isArray(list)){err.textContent="No bookings array found in that JSON.";return}
+  const cleaned=list.map(cleanBooking).filter(b=>b&&b.title&&(/^https?:\/\//i.test(b.url)||b.url==="#advertise"));
+  if(list.length&&!cleaned.length){err.textContent="No valid bookings in that JSON (check slot ids, headlines and URLs).";return}
+  if(adminBookings.length&&adminConfirmKey!=="import"){adminConfirmKey="import";renderDash();
+   const t=$("#adminImportText");if(t)t.value=JSON.stringify(parsed);return}
+  adminBookings=cleaned;adminEditId=null;adminConfirmKey="";
+  applyAdminBookings("Config imported — "+cleaned.length+" booking(s) live on this device ✓");
+ };
+ const resetBtn=$("#adminResetBtn");
+ if(resetBtn)resetBtn.onclick=()=>{
+  if(adminConfirmKey!=="reset"){adminConfirmKey="reset";renderDash();return}
+  adminBookings=[];adminEditId=null;adminConfirmKey="";
+  LS.del("toolkit_admin_bookings_v1");
+  const res=$("#sponsorResult");if(res)res.innerHTML="";
+  refreshMonetization();renderDash();toast("Reset done — published defaults restored ✓");
  };
 }
 
