@@ -418,8 +418,16 @@ body.dark .adminbadge.expired{background:#2B2149}
 body.dark .btn.danger:hover{background:#3A1D2B}
 a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;color:var(--txt)}
 .adminerr{color:var(--err);font-size:13.5px;font-weight:600;min-height:18px;margin:10px 0 0}
-.pinwrap{max-width:360px}
-.pininput{font-size:22px;letter-spacing:.35em;text-align:center}
+.pinwrap{max-width:400px}
+.pinrow{position:relative;display:block;margin-top:7px}
+.pinrow .pininput{margin-top:0}
+.pininput{font-size:18px;letter-spacing:.14em;text-align:center;padding-right:78px}
+.pininput::placeholder{font-size:13.5px;letter-spacing:.02em;color:var(--mut)}
+.pintoggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:var(--hover);color:var(--purple-d);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;min-height:36px;cursor:pointer}
+.pintoggle:hover{border-color:#DED2FF}
+.pintoggle:disabled{opacity:.55;cursor:default}
+body.dark .pintoggle{background:#2B2149;color:#C4B5FD}
+.keyhint{color:var(--mut);font-size:13px;margin:10px 0 0;line-height:1.55}
 @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
 .shake{animation:shake .45s}
 </style>
@@ -2935,9 +2943,11 @@ function bindSponsorStats(){
  };
 }
 
-/* ---------- Owner Admin: PIN-gated sponsor manager (this device) ----------
-   Entry: Dashboard sidebar + footer "Owner Admin". First visit sets a
-   4-6 digit PIN, stored only as a SHA-256 hash in localStorage.
+/* ---------- Owner Admin: key-gated sponsor manager (this device) ----------
+   Entry: Dashboard sidebar + footer "Owner Admin". First visit the owner
+   sets his own 8-12 character alphanumeric key (never hardcoded), stored
+   only as a SHA-256 hash in localStorage. The storage name keeps its
+   legacy "pin" wording so a PIN set earlier still unlocks via its hash.
    Bookings saved here merge over SPONSOR_CONFIG defaults and change slot
    rendering instantly on this device. Publishing for ALL visitors needs
    the exported config pushed to GitHub (static site, no server) — the
@@ -2950,7 +2960,7 @@ async function sha256Hex(text){
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
  }
- /* Non-secure contexts (file://) have no SubtleCrypto; still never store the PIN itself. */
+ /* Non-secure contexts (file://) have no SubtleCrypto; still never store the key itself. */
  let h1=0x811c9dc5,h2=0x01000193;
  for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2+text.charCodeAt(i),31)}
  return "fnv:"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
@@ -2996,18 +3006,22 @@ function adminPinHTML(){
  const setting=!adminPinHash()||adminPinMode==="set";
  const lock=adminLock(),locked=!setting&&lock.until>Date.now();
  const secs=locked?Math.ceil((lock.until-Date.now())/1000):0;
+ const keyField=(id,label,dis)=>'<label class="f">'+label+'<span class="pinrow">'+
+  '<input class="in pininput" id="'+id+'" aria-label="'+label+'" type="password" maxlength="12" placeholder="8–12 letters/numbers" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '+(dis?"disabled":"")+">"+
+  '<button class="pintoggle" type="button" data-pintoggle="'+id+'" aria-label="Show or hide key" aria-pressed="false" '+(dis?"disabled":"")+">Show</button></span></label>";
  return "<h2>Owner Admin</h2>"+
   '<p class="sub">'+(setting
-   ?(adminPinMode==="set"?"Set a new 4–6 digit PIN.":"First visit — set a 4–6 digit PIN to protect sponsor management on this device.")
-   +" It is stored only as a SHA-256 hash on this device and never shown."
-   :"Enter your PIN to manage sponsors on this device.")+"</p>"+
+   ?(adminPinMode==="set"?"Set a new owner key — 8–12 letters/numbers.":"First visit — set your owner key (8–12 letters/numbers) to protect sponsor management on this device.")
+   +" You choose the key yourself; it is stored only as a SHA-256 hash on this device and never shown."
+   :"Enter your owner key to manage sponsors on this device.")+"</p>"+
   '<form id="adminPinForm" class="pinwrap" autocomplete="off">'+
-  '<label class="f">'+(setting?"New PIN":"PIN")+'<input class="in pininput" id="adminPin" aria-label="PIN" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off" '+(locked?"disabled":"")+"></label>"+
-  (setting?'<label class="f">Confirm PIN<input class="in pininput" id="adminPin2" aria-label="Confirm PIN" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off"></label>':"")+
+  keyField("adminPin",setting?"New key":"Owner key",locked)+
+  (setting?keyField("adminPin2","Confirm key",false):"")+
+  '<p class="keyhint">'+(setting?"Use 8–12 letters/numbers — mix letters and digits, and keep it somewhere safe.":"Tap Show to check what you typed.")+"</p>"+
   '<p class="adminerr" id="adminPinErr" role="alert">'+(locked?"Too many wrong tries — try again in "+secs+"s.":"")+"</p>"+
-  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+(setting?"Set PIN & open admin":"Unlock")+"</button>"+
+  '<div class="btnrow"><button class="btn primary" type="submit" '+(locked?"disabled":"")+">"+(setting?"Set key & open admin":"Unlock")+"</button>"+
   (adminPinMode==="set"?'<button class="btn" id="adminPinCancel" type="button">Cancel</button>':"")+"</div>"+
-  (!setting?'<p class="sub" style="margin-top:14px">Forgot it? The PIN only guards this device — clearing this site’s browser data resets it (bookings saved here would also be cleared).</p>':"")+
+  (!setting?'<p class="sub" style="margin-top:14px">Forgot it? The key only guards this device — clearing this site’s browser data resets it (bookings saved here would also be cleared).</p>':"")+
   "</form>";
 }
 function adminHTML(){
@@ -3044,7 +3058,7 @@ function adminHTML(){
  return "<h2>Owner Admin</h2>"+
   '<p class="sub">Add or remove sponsors yourself — no code. Changes apply instantly on this device; see Publish below to make them live for everyone.</p>'+
   '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
-  '<button class="btn small" id="adminChangePin" type="button">Change PIN</button></div>'+
+  '<button class="btn small" id="adminChangePin" type="button">Change key</button></div>'+
   "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
   "<h3 style='margin-top:30px' id='adminFormTitle'>"+(editing?"Edit booking":"Add a booking")+"</h3>"+
   '<form id="adminForm" autocomplete="off"><div class="adminform">'+
@@ -3078,7 +3092,7 @@ function adminHTML(){
   '<p class="adminerr" id="adminImportErr" role="alert"></p>'+
   '<div class="btnrow"><button class="btn" id="adminImportBtn" type="button">'+(adminConfirmKey==="import"?"Tap again — replace this device’s bookings":"Import config")+"</button>"+
   '<button class="btn danger" id="adminResetBtn" type="button">'+(adminConfirmKey==="reset"?"Tap again — remove this device’s bookings":"Reset to defaults")+"</button></div>"+
-  '<p class="sub" style="margin-top:12px">Reset removes only bookings saved on this device; the published config and your PIN stay untouched.</p>';
+  '<p class="sub" style="margin-top:12px">Reset removes only bookings saved on this device; the published config and your key stay untouched.</p>';
 }
 function exportConfigJSON(){
  const cfg=Object.assign({},SPONSOR_CONFIG,{bookings:effectiveBookings().map(b=>{
@@ -3101,16 +3115,19 @@ function bindAdmin(){
    setTimeout(()=>{if(dashView==="admin"&&!adminUnlocked)renderDash()},lock.until-Date.now()+150);
   const cancel=$("#adminPinCancel");
   if(cancel)cancel.onclick=()=>{adminPinMode="";adminUnlocked=true;renderDash()};
+  $$("[data-pintoggle]").forEach(t=>{t.onclick=()=>{const inp=$("#"+t.dataset.pintoggle);if(!inp)return;const show=inp.type==="password";inp.type=show?"text":"password";t.textContent=show?"Hide":"Show";t.setAttribute("aria-pressed",show?"true":"false");inp.focus()}});
   pinForm.onsubmit=async e=>{
    e.preventDefault();
    const pin=$("#adminPin").value.trim(),err=$("#adminPinErr");
    const fail=msg=>{err.textContent=msg;pinForm.classList.remove("shake");void pinForm.offsetWidth;pinForm.classList.add("shake");haptic("heavy")};
-   if(!/^\d{4,6}$/.test(pin))return fail("PIN must be 4–6 digits.");
-   if(!adminPinHash()||adminPinMode==="set"){
-    if(pin!==$("#adminPin2").value.trim())return fail("PINs don’t match — try again.");
+   const setting=!adminPinHash()||adminPinMode==="set";
+   if(setting&&!/^[A-Za-z0-9]{8,12}$/.test(pin))return fail("Use 8–12 letters/numbers");
+   if(!setting&&!pin)return fail("Enter your owner key.");
+   if(setting){
+    if(pin!==$("#adminPin2").value.trim())return fail("Keys don’t match — try again.");
     LS.set("toolkit_admin_pin_hash_v1",await sha256Hex(pin));
     setAdminLock({fails:0,until:0});adminPinMode="";adminUnlocked=true;
-    renderDash();toast("PIN set — Owner Admin unlocked ✓");return;
+    renderDash();toast("Key set — Owner Admin unlocked ✓");return;
    }
    const cur=adminLock();
    if(cur.until>Date.now())return fail("Locked — try again in "+Math.ceil((cur.until-Date.now())/1000)+"s.");
@@ -3118,9 +3135,9 @@ function bindAdmin(){
     setAdminLock({fails:0,until:0});adminUnlocked=true;renderDash();toast("Welcome back, owner ✓");
    }else{
     const fails=(cur.fails||0)+1;
-    if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong PINs — locked for 60s")}
+    if(fails>=5){setAdminLock({fails:0,until:Date.now()+60000});renderDash();toast("Too many wrong tries — locked for 60s")}
     else{setAdminLock({fails:fails,until:0});$("#adminPin").value="";
-     fail("Wrong PIN — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
+     fail("Wrong key — "+(5-fails)+(5-fails===1?" try":" tries")+" left before a 60s lockout.")}
    }
   };
   return;
