@@ -342,6 +342,21 @@ body.dark .sponsor .adlabel{background:#2B2149;color:#CDBBFF;border-color:var(--
 .slotpreview .pvcell.ad{border-color:var(--purple2);background:var(--hover);color:var(--purple-d);font-weight:700}
 .slotpreview .pvdl{display:inline-flex;background:var(--purple);color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;margin-bottom:8px}
 body.dark .slotpreview .pvbar,body.dark .slotpreview .pvcell{background:#211938}
+.pricecard .per{font-weight:600;color:var(--purple-d);margin:2px 0 0;font-size:13.5px}
+.daypick{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.daypick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:42px;color:var(--txt)}
+.daypick button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+body.dark .daypick button{background:#211938}
+body.dark .daypick button.on{background:var(--purple)}
+.booktotal{margin-top:18px;border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 60%);border-radius:14px;padding:15px 17px;font-size:16px}
+.booktotal b{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.02em}
+.booktotal span{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.55}
+body.dark .booktotal{background:#211938;border-color:var(--line)}
+.checkcard{border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 62%);border-radius:16px;padding:17px 19px;margin:16px 0 4px}
+body.dark .checkcard{background:#211938;border-color:var(--line)}
+.checkcard h3{margin:0 0 9px;font-size:17px}
+.checkcard ol{margin:0;padding-left:21px;line-height:1.85;color:var(--mut);font-size:14.5px}
+.checkcard ol b{color:var(--txt)}
 @media(max-width:560px){.statstable td{gap:16px}.statstable td:first-child{display:block}.statstable td:first-child::before{display:block;margin-bottom:4px}}
 </style>
 </head>
@@ -399,23 +414,23 @@ body.dark .slotpreview .pvbar,body.dark .slotpreview .pvcell{background:#211938}
  <div id="dashWrap" style="display:none"></div>
 
  <section class="monetize" id="advertise" aria-labelledby="advertiseH">
-  <span class="pill"><i></i>Sponsored slots now open</span>
-  <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit</h2>
-  <p class="lead">Reach people while they merge PDFs, make UPI QR codes, compress photos and edit documents — high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. Founding sponsors get <b>50% off the first month</b>.</p>
+  <span class="pill"><i></i>Daily sponsor slots open — from ₹49/day</span>
+  <h2 id="advertiseH" style="margin-top:14px">Advertise on ToolKit — by the day</h2>
+  <p class="lead"><b>Sponsor by the day — start tomorrow.</b> Reach people while they merge PDFs, make UPI QR codes, compress photos and edit documents: high-intent moments, clearly labelled sponsored placements, and your ad never blocks a tool. No long contract — book 1 day to test, a week to grow, or a month for the best rate. <b>Founding sponsors get their first 3 days free.</b></p>
   <div class="pricegrid" id="priceGrid"></div>
   <h3 style="margin:30px 0 4px;font-size:20px">How it works</h3>
   <div class="steps">
-   <div class="step"><b>1</b><strong>Pick a slot</strong><span>Home banner, post-download card, or native grid card — or bundle all three.</span></div>
-   <div class="step"><b>2</b><strong>Pay via UPI</strong><span>We confirm availability on Telegram, then you pay the monthly slot fee by UPI.</span></div>
-   <div class="step"><b>3</b><strong>Send your creative</strong><span>Title, one-line text, button label, link and an emoji/icon. We format it for you.</span></div>
-   <div class="step"><b>4</b><strong>Live within 24 hours</strong><span>Your sponsored card goes live and we share impression &amp; click stats on request.</span></div>
+   <div class="step"><b>1</b><strong>Pick a slot &amp; days</strong><span>Home banner, post-download card, or native grid card — for 1 day, a week, or a month. Founding sponsors: first 3 days free.</span></div>
+   <div class="step"><b>2</b><strong>Pay via UPI</strong><span>Your total is calculated for you. We confirm your dates on Telegram, then you pay by UPI and send the screenshot.</span></div>
+   <div class="step"><b>3</b><strong>Send creative + redirect link</strong><span>Title, one-line text, button label and your website link — the button redirects visitors straight to your site.</span></div>
+   <div class="step"><b>4</b><strong>Live on your start date</strong><span>Your card runs for exactly the days you booked, with a daily impression &amp; click report while it runs.</span></div>
   </div>
   <div class="btnrow">
-   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Message us on Telegram</button>
+   <button class="btn primary" id="advertiseContact" type="button" style="flex:none">Book a slot — from ₹49/day</button>
    <button class="btn" id="advertiseCopy" type="button">Copy enquiry template</button>
   </div>
-  <p class="lead" style="font-size:13px;margin-top:14px"><b>Owner note:</b> every slot is one entry in the <code>SPONSOR_CONFIG</code> object at the top of the script — swapping a sponsor means editing that slot’s title, text, button and link, then redeploying. The same slots render identically on the web and inside the Telegram Mini App.</p>
-  <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: ToolKit is growing, so founding pricing is deliberately low. Per-slot impression, click and CTR stats are tracked in the app and available on request — no inflated audience claims.</p>
+  <p class="lead" style="font-size:13px;margin-top:14px"><b>Owner note:</b> to book a sponsor, add one entry to <code>SPONSOR_CONFIG.bookings</code> at the top of the script with the slot, <code>startDate</code>/<code>endDate</code> and the sponsor’s creative + website redirect link, then redeploy. The card shows only on those dates; expired or unsold days automatically fall back to house ads, and you can queue the next sponsor behind the current one. The same slots render identically on the web and inside the Telegram Mini App.</p>
+  <p class="lead" style="font-size:13px;margin-top:10px">Honest reach note: ToolKit is growing, so daily pricing is deliberately low. You get a daily per-slot impression, click and CTR report while your card runs — no inflated audience claims.</p>
  </section>
 
  <section class="monetize" id="pro" aria-labelledby="proH">
@@ -523,10 +538,20 @@ body.dark .slotpreview .pvbar,body.dark .slotpreview .pvcell{background:#211938}
                       Empty = house ads only, AdsGram is never loaded.
    ADSGRAM_REWARD_BLOCK_ID : AdsGram reward block id for "Pro for 24h".
                       Falls back to ADSGRAM_BLOCK_ID if left empty.
-   Slots rotate the houseAds below until a paying sponsor replaces them:
-   set a slot's type to "direct" and fill title/text/cta/url to run a
-   sold placement, or enabled:false to hide a slot. Ads are always
-   labelled Sponsored/Ad and never block a core tool.
+   DAILY SPONSOR SYSTEM — how booking works:
+   Add one entry per paid booking to `bookings` below with the slot id
+   ("home-hero" | "post-download" | "grid-native"), startDate/endDate
+   (YYYY-MM-DD, inclusive) and the sponsor's title/text/cta/url.
+   `url` is the sponsor's website REDIRECT LINK: tapping the button
+   sends the visitor straight there (Telegram openLink in the Mini
+   App, new tab on the web). A slot shows the booking whose date
+   range includes today (visitor's local date); expired bookings and
+   unsold days automatically fall back to the rotating houseAds, so
+   you can QUEUE several sponsors per slot with non-overlapping date
+   ranges and they take over day by day. Upcoming bookings show as
+   "starts <date>" in Dashboard -> Sponsor Stats. A slot can also be
+   type:"direct" with its own startDate/endDate. enabled:false hides
+   a slot. Ads are always labelled Sponsored and never block a tool.
    Static-page limit: counters + Pro status live in this device's
    localStorage. They are useful owner stats / UX state, not a billing
    ledger or server-verified entitlement — verify payments in Telegram/UPI.
@@ -541,7 +566,14 @@ const SPONSOR_CONFIG={
   {title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits for your listings.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
   {title:"Excel Dashboards & Financial Sheets — from $25",text:"Clean dashboards, trackers and financial models built for your business.",cta:"Order on Fiverr →",url:"https://www.fiverr.com/aicassai",imageEmoji:"📊"},
   {title:"AI UGC Ads for Your Business — from $20",text:"Scroll-stopping AI ad creatives and UGC-style videos for shops and brands.",cta:"Get your ad →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🎬"},
-  {title:"Advertise your business here →",text:"This sponsored slot is open. Founding sponsors get 50% off the first month.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+  {title:"Advertise your business here →",text:"Sponsor by the day from ₹49/day — founding sponsors get their first 3 days free.",cta:"Book this slot",url:"#advertise",imageEmoji:"📣"}
+ ],
+ bookings:[
+  /* Example booking — copy this shape, remove the comment marks, edit, redeploy:
+  {slot:"home-hero",sponsor:"Sharma Electronics",startDate:"2026-12-21",endDate:"2026-12-27",
+   title:"Sharma Electronics — Festive Sale",text:"TVs, fridges and washing machines at wholesale prices in Hubballi.",
+   cta:"Visit our website →",url:"https://example.com",imageEmoji:"🛍️"},
+  */
  ],
  slots:[
   {id:"home-hero",enabled:true,type:"house",title:"AI Real Estate Agent for Brokers — from $50",text:"A multi-agent AI that answers buyers, scores leads and books site visits.",cta:"See the service →",url:"https://www.fiverr.com/aicassai",imageEmoji:"🏠"},
@@ -2309,7 +2341,8 @@ document.addEventListener("keydown",e=>{
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
  del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});
+let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});          /* all-time totals per slot */
+let sponsorDaily=LS.get("toolkit_sponsor_daily_v1",{});          /* per-day: {"YYYY-MM-DD":{slot:{impressions,clicks}}} */
 let proUntil=+LS.get("toolkit_pro_until",0)||0;
 let sponsorRotation=0,interstitialShown=false,adsgramLoading=null;
 const countedThisSession=new Set();
@@ -2335,8 +2368,37 @@ function grantPro(hours,label){
  toast(label||"★ Pro active — sponsor cards off");
 }
 function slotById(id){return SPONSOR_CONFIG.slots.find(x=>x.id===id)}
+/* ----- daily date helpers (visitor's local date) ----- */
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function todayKey(){return dateKey(new Date())}
+function addDaysKey(key,n){const p=String(key).split("-").map(Number);return dateKey(new Date(p[0],p[1]-1,p[2]+n))}
+function tomorrowKey(){return addDaysKey(todayKey(),1)}
+function fmtDay(key){const p=String(key).split("-").map(Number);if(p.length!==3||!p[0])return String(key);
+ return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function fmtDayShort(key){const p=String(key).split("-").map(Number);if(p.length!==3||!p[0])return String(key);
+ return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}
+function bookingState(b){const t=todayKey();
+ if(b.endDate&&b.endDate<t)return "expired";
+ if(b.startDate&&b.startDate>t)return "upcoming";
+ return "live"}
+function bookingsFor(slotId){return (SPONSOR_CONFIG.bookings||[])
+ .filter(b=>b.slot===slotId&&b.enabled!==false)
+ .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")))}
+function liveBooking(slotId){return bookingsFor(slotId).find(b=>bookingState(b)==="live")}
+function nextBooking(slotId){return bookingsFor(slotId).find(b=>bookingState(b)==="upcoming")}
+function slotStatus(slot){
+ const live=liveBooking(slot.id);
+ if(live)return{state:"live",label:"● Live today: "+(live.sponsor||live.title||"Sponsor")+(live.endDate?" · ends "+fmtDayShort(live.endDate):"")};
+ if(slot.type==="direct"&&bookingState(slot)==="live")
+  return{state:"live",label:"● Live today: "+(slot.sponsor||slot.title)+(slot.endDate?" · ends "+fmtDayShort(slot.endDate):"")};
+ const next=nextBooking(slot.id);
+ if(next)return{state:"upcoming",label:"House ad today · "+(next.sponsor||next.title||"Sponsor")+" starts "+fmtDayShort(next.startDate)};
+ return{state:"house",label:"House ad · slot open today"};
+}
 function creativeFor(slot){
- if(slot.type==="direct")return slot;
+ const live=liveBooking(slot.id);if(live)return live;                 /* today's paid sponsor */
+ if(slot.type==="direct"&&bookingState(slot)==="live")return slot;  /* direct slot inside its dates */
+ /* expired / upcoming / unsold day -> house ads fill the slot */
  const ads=SPONSOR_CONFIG.houseAds;
  const base=SPONSOR_CONFIG.slots.indexOf(slot);
  const day=Math.floor(Date.now()/86400000);
@@ -2359,6 +2421,13 @@ function bumpStat(slotId,field){
  if(!sponsorStats[slotId])sponsorStats[slotId]={impressions:0,clicks:0};
  sponsorStats[slotId][field]++;
  LS.set("toolkit_sponsor_stats_v1",sponsorStats);
+ const k=todayKey();                                    /* daily counters, keyed by date */
+ if(!sponsorDaily[k])sponsorDaily[k]={};
+ if(!sponsorDaily[k][slotId])sponsorDaily[k][slotId]={impressions:0,clicks:0};
+ sponsorDaily[k][slotId][field]++;
+ const cutoff=addDaysKey(k,-90);                        /* keep last 90 days */
+ Object.keys(sponsorDaily).forEach(d=>{if(d<cutoff)delete sponsorDaily[d]});
+ LS.set("toolkit_sponsor_daily_v1",sponsorDaily);
 }
 const sponsorObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  entries.forEach(en=>{
@@ -2374,10 +2443,18 @@ function bindSponsors(root){
   if(a.dataset.bound)return;a.dataset.bound="1";
   a.addEventListener("click",e=>{
    bumpStat(a.dataset.sponsorClick,"clicks");haptic();
-   if(a.getAttribute("href")==="#advertise"){
+   const href=a.getAttribute("href")||"";
+   if(href==="#advertise"){
     e.preventDefault();closeToolSafe();
     view="home";render();
     setTimeout(()=>$("#advertise").scrollIntoView({behavior:"smooth"}),60);
+   }else if(/^https?:\/\//i.test(href)){
+    /* Sponsor redirect link: send the visitor to the sponsor's website.
+       Telegram openLink inside the Mini App, new tab on the web. The real
+       href stays on the anchor for long-press / open-in-new-tab. */
+    e.preventDefault();
+    if(TG&&TG.openLink)TG.openLink(href);
+    else window.open(href,"_blank","noopener");
    }
   });
  });
@@ -2404,16 +2481,46 @@ function refreshMonetization(){
  bindSponsors(document);
 }
 
-/* ---------- Advertise page ---------- */
+/* ---------- Advertise page (daily-based sponsor system) ---------- */
 const AD_PLANS=[
- {slot:"home-hero",name:"Home Hero Banner",price:"₹999",size:"Under the search bar · first thing every visitor sees",points:["Highest-visibility placement","Title, text, button + link","Impression & click stats"]},
- {slot:"post-download",name:"Post-Download Card",price:"₹699",size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Impression & click stats"]},
- {slot:"grid-native",name:"Native Grid Card",price:"₹499",size:"Inside the tool grid, styled like a tool card",points:["Clearly labelled Sponsored","Browsing-intent audience","Impression & click stats"]}
+ {slot:"home-hero",name:"Home Hero Banner",day:99,week:599,month:1999,size:"Under the search bar · first thing every visitor sees",points:["Highest-visibility placement","Button redirects straight to your website","Daily impression & click report"]},
+ {slot:"post-download",name:"Post-Download Card",day:69,week:399,month:1299,size:"Inside the tool result, right after a file is ready",points:["Seen at the happiest moment","Across all 105 tools","Daily impression & click report"]},
+ {slot:"grid-native",name:"Native Grid Card",day:49,week:299,month:999,size:"Inside the tool grid, styled like a tool card",points:["Clearly labelled Sponsored","Browsing-intent audience","Daily impression & click report"]}
 ];
-function enquiryText(planName){
- return "Hi! I want to advertise on ToolKit.\nSlot: "+(planName||"Founding sponsor bundle")+
-  "\nBusiness: \nWebsite/link: \nAd title: \nOne-line text: \nButton label: \n"+
-  "Please confirm availability and UPI payment details.";
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function planBySlot(id){return AD_PLANS.find(p=>p.slot===id)||AD_PLANS[0]}
+/* Cheapest mix of month/week/day rates covering `days` days. */
+function priceFor(plan,days){
+ days=Math.max(0,Math.round(days)||0);
+ if(!days)return{total:0,label:"free trial"};
+ let best=null;
+ for(let m=0;m<=Math.ceil(days/30);m++)for(let w=0;w<=Math.ceil(days/7);w++){
+  const d=Math.max(0,days-30*m-7*w),total=m*plan.month+w*plan.week+d*plan.day;
+  if(!best||total<best.total)best={total,m,w,d};
+ }
+ const parts=[];
+ if(best.m)parts.push(best.m+(best.m>1?" months":" month"));
+ if(best.w)parts.push(best.w+(best.w>1?" weeks":" week"));
+ if(best.d)parts.push(best.d+(best.d>1?" days":" day"));
+ return{total:best.total,label:parts.join(" + ")};
+}
+function bookingCalc(slotId,days,startKey,trial){
+ const plan=planBySlot(slotId);
+ days=Math.min(365,Math.max(1,Math.round(days)||1));
+ const payDays=trial?Math.max(0,days-3):days;   /* founding sponsor: first 3 days free */
+ const price=priceFor(plan,payDays);
+ const start=startKey||tomorrowKey();
+ return{plan,days,payDays,startKey:start,endKey:addDaysKey(start,days-1),
+  trial:!!trial,total:price.total,label:price.label};
+}
+function enquiryText(b){
+ if(!b||typeof b==="string")b=bookingCalc("home-hero",7,tomorrowKey(),true);
+ return "Hi! I want to advertise on ToolKit (daily sponsor).\n"+
+  "Slot: "+b.plan.name+" ("+inr(b.plan.day)+"/day)\n"+
+  "Days: "+b.days+" · Start: "+fmtDay(b.startKey)+" → End: "+fmtDay(b.endKey)+"\n"+
+  "Total: "+inr(b.total)+" ("+b.label+")"+(b.trial?" · founding sponsor, first 3 days free":"")+"\n"+
+  "Business: \nWebsite / redirect link: \nAd title: \nOne-line text: \nButton label: \n"+
+  "Please confirm availability and UPI payment details. I will pay by UPI and send the screenshot.";
 }
 async function copyText(text,okMsg){
  try{await navigator.clipboard.writeText(text);toast(okMsg||"Copied ✓")}
@@ -2423,20 +2530,51 @@ async function copyText(text,okMsg){
   ta.remove();
  }
 }
-function contactAdvertise(planName){
- const user=(SPONSOR_CONFIG.CONTACT_TELEGRAM||"").replace(/^@/,"").trim();
- if(user){
-  const url="https://t.me/"+encodeURIComponent(user);
-  if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener");
-  return;
- }
- openInfo("Advertise on ToolKit","Founding sponsor slots open",
-  "<p>Slots: <b>Home banner ₹999/mo</b> · <b>Post-download card ₹699/mo</b> · <b>Grid native ₹499/mo</b> — founding sponsors get <b>50% off the first month</b>.</p>"+
-  "<p>Booking runs over Telegram + UPI: pick a slot, pay by UPI, send your title/text/link, and your sponsored card goes live within 24 hours. Impression, click and CTR stats are shared on request.</p>"+
-  "<p><b>Owner setup:</b> set <code>CONTACT_TELEGRAM</code> in <code>SPONSOR_CONFIG</code> at the top of the script to your Telegram username and this button will open your chat directly.</p>"+
-  '<div class="btnrow"><button class="btn primary" id="advCopyBtn" type="button">Copy enquiry template</button></div>');
- $("#advCopyBtn").onclick=()=>copyText(enquiryText(planName),"Enquiry copied — paste it in Telegram ✓");
+/* Booking sheet: pick slot + days, total auto-calculates, UPI steps, enquiry. */
+function openBooking(slotId){
+ let days=7,trial=true;
+ const plan0=planBySlot(slotId);
+ openInfo("Book a sponsor slot","Daily pricing · start tomorrow · founding sponsors: first 3 days free",
+  '<label class="f">Slot<select class="in" id="bkSlot">'+AD_PLANS.map(p=>
+   '<option value="'+p.slot+'"'+(p.slot===plan0.slot?" selected":"")+">"+esc(p.name)+" — "+inr(p.day)+"/day · "+inr(p.week)+"/week · "+inr(p.month)+"/month</option>").join("")+"</select></label>"+
+  '<label class="f">How many days?</label><div class="daypick" id="bkPick">'+[1,3,7,30].map(d=>
+   '<button type="button" data-days="'+d+'"'+(d===7?' class="on"':"")+">"+d+(d===1?" day":d===7?" days · 1 week":d===30?" days · 1 month":" days")+"</button>").join("")+"</div>"+
+  '<label class="f">Custom days<input class="in" id="bkDays" type="number" min="1" max="365" value="7" inputmode="numeric"></label>'+
+  '<label class="f">Start date<input class="in" id="bkStart" type="date" value="'+tomorrowKey()+'" min="'+todayKey()+'"></label>'+
+  '<div class="daypick"><button type="button" id="bkTrial" class="on" aria-pressed="true">★ Founding sponsor — first 3 days free</button></div>'+
+  '<div class="booktotal" id="bkTotal" aria-live="polite"></div>'+
+  "<p><b>How booking works:</b> 1) Copy the enquiry below and send it to us on Telegram. "+
+  "2) We confirm your dates are free and share the UPI ID. "+
+  "3) Pay the total by UPI and send the screenshot with your title, text, button label and website redirect link. "+
+  "4) Your card goes live on your start date, runs for exactly the days you booked, and you get a daily impression/click report.</p>"+
+  (SPONSOR_CONFIG.CONTACT_TELEGRAM?"":'<p style="font-size:13px"><b>Owner setup:</b> set <code>CONTACT_TELEGRAM</code> in <code>SPONSOR_CONFIG</code> so the Telegram button opens your chat directly.</p>')+
+  '<div class="btnrow"><button class="btn primary" id="bkCopy" type="button">Copy booking enquiry</button>'+
+  '<button class="btn" id="bkTg" type="button">Message on Telegram</button></div>');
+ const calc=()=>bookingCalc($("#bkSlot").value,days,$("#bkStart").value||tomorrowKey(),trial);
+ const update=()=>{
+  const b=calc();
+  $$("#bkPick button").forEach(x=>x.classList.toggle("on",+x.dataset.days===days));
+  $("#bkTotal").innerHTML="<b>"+inr(b.total)+"</b> for "+b.days+(b.days===1?" day":" days")+" · "+esc(b.plan.name)+
+   "<span>"+fmtDay(b.startKey)+" → "+fmtDay(b.endKey)+" · "+esc(b.label)+
+   (b.trial?" · first 3 days free, pay for "+b.payDays+(b.payDays===1?" day":" days"):"")+
+   " · pay by UPI after we confirm your dates</span>";
+ };
+ $$("#bkPick button").forEach(x=>x.onclick=()=>{days=+x.dataset.days;$("#bkDays").value=days;update()});
+ $("#bkDays").oninput=e=>{days=Math.min(365,Math.max(1,+e.target.value||1));update()};
+ $("#bkSlot").onchange=update;$("#bkStart").onchange=update;
+ $("#bkTrial").onclick=e=>{trial=!trial;e.currentTarget.classList.toggle("on",trial);
+  e.currentTarget.setAttribute("aria-pressed",String(trial));update()};
+ $("#bkCopy").onclick=()=>copyText(enquiryText(calc()),"Booking enquiry copied — paste it in Telegram ✓");
+ $("#bkTg").onclick=()=>{
+  copyText(enquiryText(calc()),"Enquiry copied ✓");
+  const user=(SPONSOR_CONFIG.CONTACT_TELEGRAM||"").replace(/^@/,"").trim();
+  if(user){const url="https://t.me/"+encodeURIComponent(user);
+   if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,"_blank","noopener")}
+  else toast("Enquiry copied — owner Telegram not set yet");
+ };
+ update();
 }
+function contactAdvertise(slotId){openBooking(slotId)}
 function slotPreview(slot){
  if(slot==="home-hero")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><div class="pvbar">⌕ Search all tools…</div><div class="pvcell ad" style="height:52px">Sponsored · your banner here</div></div>';
  if(slot==="post-download")return '<div class="slotpreview" aria-hidden="true"><div class="pvlabel">Placement preview</div><span class="pvdl">⬇ Download result</span><div class="pvcell ad" style="height:52px">Sponsored · your card here</div></div>';
@@ -2444,14 +2582,18 @@ function slotPreview(slot){
 }
 function renderAdvertise(){
  const g=$("#priceGrid");if(!g)return;
- g.innerHTML=AD_PLANS.map((pl,i)=>
-  '<div class="pricecard'+(i===0?" featured":"")+'"><span class="tag">'+(i===0?"Most visible":"Sponsored slot")+'</span>'+
+ g.innerHTML=AD_PLANS.map((pl,i)=>{
+  const st=slotStatus(slotById(pl.slot)||{id:pl.slot});
+  return '<div class="pricecard'+(i===0?" featured":"")+'"><span class="tag">'+(i===0?"Most visible":"Sponsored slot")+"</span>"+
   "<h3>"+esc(pl.name)+"</h3>"+
-  '<div class="price">'+pl.price+' <small>/ month · 50% off first month</small></div>'+
-  "<p>"+esc(pl.size)+"</p>"+slotPreview(pl.slot)+"<ul>"+pl.points.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"+
-  '<button class="btn primary" type="button" data-book-slot="'+esc(pl.name)+'" style="width:100%">Book this slot</button></div>'
- ).join("");
- $$("[data-book-slot]").forEach(b=>b.onclick=()=>contactAdvertise(b.dataset.bookSlot));
+  '<div class="price">'+inr(pl.day)+' <small>/ day</small></div>'+
+  '<p class="per">'+inr(pl.week)+" / week · "+inr(pl.month)+" / month · founding: first 3 days free</p>"+
+  "<p>"+esc(pl.size)+"</p>"+slotPreview(pl.slot)+
+  '<p style="font-size:12.5px;margin:10px 0 0">'+esc(st.label)+"</p>"+
+  "<ul>"+pl.points.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"+
+  '<button class="btn primary" type="button" data-book-slot="'+pl.slot+'" style="width:100%">Book by the day →</button></div>';
+ }).join("");
+ $$("[data-book-slot]").forEach(b=>b.onclick=()=>openBooking(b.dataset.bookSlot));
 }
 
 /* ---------- AdsGram (lazy, only when a block id is configured) ---------- */
@@ -2519,43 +2661,109 @@ function shareToolKit(){
  else window.open(share,"_blank","noopener");
 }
 
-/* ---------- Owner sponsor stats (Dashboard → Sponsor Stats) ---------- */
+/* ---------- Owner sponsor stats: daily system (Dashboard → Sponsor Stats) ---------- */
+function ctrText(i,c){return i?((c/i)*100).toFixed(1)+"%":"—"}
+function rangeKeys(n,offset){const out=[];for(let i=offset||0;i<(offset||0)+n;i++)out.push(addDaysKey(todayKey(),-i));return out}
+function sumDayKeys(keys){let i=0,c=0;keys.forEach(k=>{const d=sponsorDaily[k]||{};
+ Object.values(d).forEach(st=>{i+=st.impressions||0;c+=st.clicks||0})});return{i,c}}
+function allTimeTotals(){return Object.values(sponsorStats)
+ .reduce((a,x)=>({i:a.i+(x.impressions||0),c:a.c+(x.clicks||0)}),{i:0,c:0})}
+/* WhatsApp-ready daily report for one date (default: today). */
+function dailyReportText(key){
+ key=key||todayKey();
+ const d=sponsorDaily[key]||{};let ti=0,tc=0;
+ const lines=["📊 ToolKit Daily Sponsor Report","Date: "+fmtDay(key),""];
+ AD_PLANS.forEach(p=>{
+  const st=d[p.slot]||{impressions:0,clicks:0};
+  ti+=st.impressions;tc+=st.clicks;
+  lines.push("• "+p.name+": "+st.impressions+" impressions, "+st.clicks+" clicks (CTR "+ctrText(st.impressions,st.clicks)+")");
+ });
+ lines.push("","Total: "+ti+" impressions, "+tc+" clicks (CTR "+ctrText(ti,tc)+")");
+ return lines.join("\n");
+}
 function sponsorStatsHTML(){
- const rows=SPONSOR_CONFIG.slots.map(slot=>{
-  const st=sponsorStats[slot.id]||{impressions:0,clicks:0};
-  const ctr=st.impressions?((st.clicks/st.impressions)*100).toFixed(1)+"%":"—";
-  const c=creativeFor(slot);
-  return "<tr><td data-l='Slot'><b>"+esc(slot.id)+"</b><br><span style='color:var(--mut);font-size:12.5px'>"+esc(slot.type)+" · "+esc(c.title)+"</span></td>"+
-   "<td data-l='Impressions'><b>"+st.impressions+"</b></td><td data-l='Clicks'><b>"+st.clicks+"</b></td><td data-l='CTR'><b>"+ctr+"</b></td></tr>";
+ const today=sumDayKeys(rangeKeys(1)),yesterday=sumDayKeys(rangeKeys(1,1)),
+  last7=sumDayKeys(rangeKeys(7)),last30=sumDayKeys(rangeKeys(30)),all=allTimeTotals();
+ const periodRow=(label,t)=>"<tr><td data-l='Period'><b>"+label+"</b></td>"+
+  "<td data-l='Impressions'><b>"+t.i+"</b></td><td data-l='Clicks'><b>"+t.c+"</b></td>"+
+  "<td data-l='CTR'><b>"+ctrText(t.i,t.c)+"</b></td></tr>";
+ const slotRows=SPONSOR_CONFIG.slots.map(slot=>{
+  const st=(sponsorDaily[todayKey()]||{})[slot.id]||{impressions:0,clicks:0};
+  const at=sponsorStats[slot.id]||{impressions:0,clicks:0};
+  const status=slotStatus(slot);
+  return "<tr><td data-l='Slot'><b>"+esc(planBySlot(slot.id).name)+"</b><br>"+
+   "<span style='color:var(--mut);font-size:12.5px'>"+esc(status.label)+"</span></td>"+
+   "<td data-l='Today'><b>"+st.impressions+"</b> imp · <b>"+st.clicks+"</b> clicks</td>"+
+   "<td data-l='CTR today'><b>"+ctrText(st.impressions,st.clicks)+"</b></td>"+
+   "<td data-l='All time'>"+at.impressions+" imp · "+at.clicks+" clicks</td></tr>";
  }).join("");
- const tot=Object.values(sponsorStats).reduce((a,x)=>({i:a.i+(x.impressions||0),c:a.c+(x.clicks||0)}),{i:0,c:0});
+ const dayRows=rangeKeys(14).map(k=>{
+  const t=sumDayKeys([k]),d=sponsorDaily[k]||{};
+  const breakdown=AD_PLANS.map(p=>{const st=d[p.slot]||{impressions:0,clicks:0};
+   return p.name.split(" ")[0]+" "+st.impressions+"/"+st.clicks}).join(" · ");
+  return "<tr><td data-l='Date'><b>"+fmtDayShort(k)+"</b>"+(k===todayKey()?" (today)":"")+
+   "<br><span style='color:var(--mut);font-size:12px'>imp/clicks — "+esc(breakdown)+"</span></td>"+
+   "<td data-l='Impressions'><b>"+t.i+"</b></td><td data-l='Clicks'><b>"+t.c+"</b></td>"+
+   "<td data-l='CTR'><b>"+ctrText(t.i,t.c)+"</b></td></tr>";
+ }).join("");
+ const queue=(SPONSOR_CONFIG.bookings||[]).slice()
+  .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")));
+ const queueHTML=queue.length?queue.map(b=>{
+   const state=bookingState(b);
+   const badge=state==="live"?"● Live now":state==="upcoming"?"Starts "+fmtDayShort(b.startDate):"Expired "+fmtDayShort(b.endDate);
+   return "<div class='docrow'><div><b>"+esc(b.sponsor||b.title||"Sponsor")+"</b> · "+esc(planBySlot(b.slot).name)+
+    "<br><span>"+fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+"</span></div><span>"+esc(badge)+"</span></div>";
+  }).join("")
+  :"<p class='sub'>No paid bookings yet — house ads are filling every slot. When a sponsor pays, add their entry with dates to <code>SPONSOR_CONFIG.bookings</code> and redeploy; they go live on their start date automatically.</p>";
  const cfg=(label,ok)=>"<div class='docrow'><div><b>"+label+"</b></div><span>"+(ok?"✓ Set":"Not set — house ads / waitlist mode")+"</span></div>";
- return "<h2>Sponsor Stats</h2><p class='sub'>Owner view. Counts are kept in this device's local storage (per browser/Telegram client) — use them as directional proof for sponsors, and screenshot or copy them for buyers.</p>"+
-  '<div class="statgrid"><div class="stat"><b>'+tot.i+'</b><span>Total impressions</span></div>'+
-  '<div class="stat"><b>'+tot.c+'</b><span>Total clicks</span></div>'+
-  '<div class="stat"><b>'+(tot.i?((tot.c/tot.i)*100).toFixed(1)+"%":"—")+'</b><span>Overall CTR</span></div></div>'+
-  "<table class='statstable'><thead><tr><th>Slot</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>"+rows+"</tbody></table>"+
-  '<div class="btnrow"><button class="btn primary" id="copyStatsBtn" type="button" style="flex:none">Copy stats</button>'+
+ return "<h2>Sponsor Stats — Daily</h2>"+
+  "<p class='sub'>Owner view · "+fmtDay(todayKey())+". Counters are stored per day on this device.</p>"+
+  '<div class="checkcard"><h3>📋 Daily owner checklist</h3><ol>'+
+  "<li><b>Check enquiries</b> — new sponsor messages on Telegram.</li>"+
+  "<li><b>Confirm UPI</b> — verify payment screenshot against the booking total.</li>"+
+  "<li><b>Add the sponsor entry with dates</b> — one <code>bookings</code> entry (slot, start/end, creative, redirect link), then redeploy.</li>"+
+  "<li><b>Send each sponsor their daily report</b> — copy it below and paste into WhatsApp/Telegram.</li>"+
+  "</ol></div>"+
+  '<div class="statgrid"><div class="stat"><b>'+today.i+'</b><span>Impressions today</span></div>'+
+  '<div class="stat"><b>'+today.c+'</b><span>Clicks today</span></div>'+
+  '<div class="stat"><b>'+ctrText(today.i,today.c)+'</b><span>CTR today</span></div></div>'+
+  '<div class="btnrow"><button class="btn primary" id="copyDailyBtn" type="button" style="flex:none">Copy daily report</button>'+
+  '<button class="btn" id="copyStatsBtn" type="button">Copy all-time stats</button>'+
   '<button class="btn" id="resetStatsBtn" type="button">Reset counters</button></div>'+
+  "<h3 style='margin-top:28px'>By period</h3>"+
+  "<table class='statstable'><thead><tr><th>Period</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>"+
+  periodRow("Today",today)+periodRow("Yesterday",yesterday)+
+  periodRow("Last 7 days",last7)+periodRow("Last 30 days",last30)+
+  periodRow("All time",all)+"</tbody></table>"+
+  "<h3 style='margin-top:28px'>Slots today</h3>"+
+  "<table class='statstable'><thead><tr><th>Slot</th><th>Today</th><th>CTR today</th><th>All time</th></tr></thead><tbody>"+
+  slotRows+"</tbody></table>"+
+  "<h3 style='margin-top:28px'>Last 14 days</h3>"+
+  "<table class='statstable'><thead><tr><th>Date</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>"+
+  dayRows+"</tbody></table>"+
+  "<h3 style='margin-top:28px'>Booking queue</h3>"+queueHTML+
   "<h3 style='margin-top:28px'>Monetization setup</h3>"+
   cfg("CONTACT_TELEGRAM (Advertise bookings)",!!SPONSOR_CONFIG.CONTACT_TELEGRAM)+
   cfg("BOT_USERNAME (Stars / Pro)",!!SPONSOR_CONFIG.BOT_USERNAME)+
   cfg("ADSGRAM_BLOCK_ID (Telegram ads)",!!SPONSOR_CONFIG.ADSGRAM_BLOCK_ID)+
-  "<p class='sub' style='margin-top:14px'>Edit <code>SPONSOR_CONFIG</code> at the top of the script in index.html, then redeploy. House ads promote your own services until a slot is sold; set a slot to type \"direct\" with the buyer's creative to run a paid placement.</p>";
+  "<p class='sub' style='margin-top:14px'><b>Honest note:</b> this is a static site with no server analytics, so daily stats are per-device — this report reflects this device/browser only. Until a backend exists, combine screenshots/reports from your devices before quoting numbers to a sponsor. Edit <code>SPONSOR_CONFIG</code> at the top of the script in index.html, then redeploy.</p>";
 }
 function bindSponsorStats(){
- const cp=$("#copyStatsBtn"),rs=$("#resetStatsBtn");
+ const daily=$("#copyDailyBtn"),cp=$("#copyStatsBtn"),rs=$("#resetStatsBtn");
+ if(daily)daily.onclick=()=>copyText(dailyReportText(),"Daily report copied — paste it in WhatsApp ✓");
  if(cp)cp.onclick=()=>{
-  const lines=["ToolKit sponsor stats — "+new Date().toLocaleString()];
+  const lines=["ToolKit sponsor stats (all time) — "+new Date().toLocaleString()];
   SPONSOR_CONFIG.slots.forEach(slot=>{
    const st=sponsorStats[slot.id]||{impressions:0,clicks:0};
-   lines.push(slot.id+": "+st.impressions+" impressions, "+st.clicks+" clicks, CTR "+
-    (st.impressions?((st.clicks/st.impressions)*100).toFixed(1)+"%":"—"));
+   lines.push(planBySlot(slot.id).name+": "+st.impressions+" impressions, "+st.clicks+
+    " clicks, CTR "+ctrText(st.impressions,st.clicks));
   });
   copyText(lines.join("\n"),"Stats copied ✓");
  };
  if(rs)rs.onclick=()=>{
-  sponsorStats={};LS.set("toolkit_sponsor_stats_v1",sponsorStats);
+  sponsorStats={};sponsorDaily={};
+  LS.set("toolkit_sponsor_stats_v1",sponsorStats);
+  LS.set("toolkit_sponsor_daily_v1",sponsorDaily);
   countedThisSession.clear();renderDash();toast("Sponsor counters reset");
  };
 }
@@ -2564,7 +2772,7 @@ function bindSponsorStats(){
 function initMonetization(){
  renderAdvertise();
  refreshMonetization();
- const ac=$("#advertiseContact");if(ac)ac.onclick=()=>contactAdvertise();
+ const ac=$("#advertiseContact");if(ac)ac.onclick=()=>openBooking();
  const aCopy=$("#advertiseCopy");if(aCopy)aCopy.onclick=()=>copyText(enquiryText(),"Enquiry template copied ✓");
  const stars=$("#proStarsBtn");if(stars)stars.onclick=proStars;
  const reward=$("#rewardAdBtn");if(reward)reward.onclick=watchRewardAd;
