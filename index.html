@@ -152,6 +152,9 @@ input[type=color].in{height:49px;padding:5px}
 pre.res{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65;margin:0;width:100%}
 a.dl{display:inline-flex;align-items:center;gap:9px;background:var(--purple);color:#fff;text-decoration:none;font-weight:600;padding:13px 21px;border-radius:13px;min-height:48px;box-shadow:0 8px 20px rgba(112,71,235,.28)}
 a.dl:hover{background:var(--purple-d)}
+.dlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%}
+.dlrow .btn{min-height:48px}
+.dlhint{width:100%;margin:0;color:var(--mut);font-size:13px;line-height:1.55}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px;width:100%}
 .kv div{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:14px}
 .kv b{display:block;font-family:"JetBrains Mono",monospace;font-size:17px;word-break:break-word}
@@ -1062,10 +1065,68 @@ $$("[data-footcat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.footcat;view=
 let cur=null,S={files:[],sample:null};
 const status=(msg,cls)=>{const el=$("#status");el.textContent=msg||"";el.className=cls||""};
 const outEl=()=>$("#out");
+/* Blob URLs of the current result set; revoked when a new run/open
+   replaces them so repeated processing does not leak memory. */
+let resultUrls=[];
+function revokeResultUrls(){resultUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});resultUrls=[]}
+function trackResultUrl(u){resultUrls.push(u);return u}
+/* True only inside a real Telegram Mini App (the web stub script also
+   defines Telegram.WebApp, with platform "unknown" and no initData). */
+function inTelegramApp(){return !!(TG&&((TG.initData&&TG.initData.length)||(TG.platform&&TG.platform!=="unknown")))}
+function canTelegramDownload(){return inTelegramApp()&&typeof TG.downloadFile==="function"&&
+ (!TG.isVersionAtLeast||TG.isVersionAtLeast("7.10"))}
+function scrollToResult(){
+ const row=outEl().querySelector(".dlrow");if(!row)return;
+ setTimeout(()=>{try{row.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}},60);
+}
 function offer(blob,name,label){
- const a=document.createElement("a");a.className="dl";a.href=URL.createObjectURL(blob);a.download=name;
- a.textContent="⬇ "+(label||name)+" · "+fmtB(blob.size);outEl().appendChild(a);
- a.addEventListener("click",()=>{if(typeof maybeInterstitial==="function")setTimeout(maybeInterstitial,700)});
+ if(!blob||typeof blob.size!=="number")throw new Error("The result file could not be created in this browser — try a smaller file.");
+ name=String(name||"toolkit-result").replace(/[\\/:*?"<>|]/g,"-");
+ const url=trackResultUrl(URL.createObjectURL(blob));
+ const firstDownload=!outEl().querySelector(".dlrow");
+ const row=document.createElement("div");row.className="dlrow";
+ const a=document.createElement("a");a.className="dl";a.href=url;a.download=name;
+ a.textContent="⬇ "+(label||name)+" · "+fmtB(blob.size);row.appendChild(a);
+ const openBtn=document.createElement("button");openBtn.type="button";openBtn.className="btn";
+ openBtn.textContent="Open / preview";
+ openBtn.onclick=()=>{const w=window.open(url,"_blank");
+  if(!w&&typeof toast==="function")toast("Preview was blocked — use Share / Save instead")};
+ row.appendChild(openBtn);
+ let shareBtn=null;
+ try{
+  const file=new File([blob],name,{type:blob.type||"application/octet-stream"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   shareBtn=document.createElement("button");shareBtn.type="button";shareBtn.className="btn";
+   shareBtn.textContent="Share / Save";
+   shareBtn.onclick=async()=>{try{await navigator.share({files:[file],title:name})}
+    catch(e){if(e&&e.name!=="AbortError"&&typeof toast==="function")
+     toast("Sharing was blocked — tap Download or Open / preview")}};
+   row.appendChild(shareBtn);
+  }
+ }catch(e){}
+ if(inTelegramApp()||/iPhone|iPad|iPod/i.test(navigator.userAgent||"")){
+  const hint=document.createElement("p");hint.className="dlhint";
+  hint.textContent=canTelegramDownload()
+   ?"Tap Download and Telegram will save the file. If nothing happens, use Share / Save or Open / preview, then save from there."
+   :"If Download does not start on this phone, use Share / Save or Open / preview, then save the file from there.";
+  row.appendChild(hint);
+ }
+ outEl().appendChild(row);
+ a.addEventListener("click",e=>{
+  if(typeof maybeInterstitial==="function")setTimeout(maybeInterstitial,700);
+  /* Telegram / iOS webviews ignore blob: <a download>; Telegram's own
+     downloadFile (Bot API 7.10+) is the reliable path there. Desktop
+     and Android Chrome keep the normal anchor download. */
+  if(canTelegramDownload()){
+   e.preventDefault();
+   try{TG.downloadFile({url:url,file_name:name},ok=>{
+     if(!ok&&typeof toast==="function")
+      toast("Telegram could not save it — use Share / Save or Open / preview below")})}
+   catch(err){if(typeof toast==="function")
+    toast("Telegram could not save it — use Share / Save or Open / preview below")}
+  }
+ });
+ if(firstDownload)scrollToResult();
  if(typeof showResultSponsor==="function")showResultSponsor();
  if(typeof recordDoc==="function")recordDoc(name,blob.size,cur?cur.name:"ToolKit","Result");
  if(typeof toast==="function")toast("✓ Result ready — tap download");
@@ -1109,7 +1170,7 @@ function openTool(id){
  $("#runBtn").textContent=actionLabel(cur);$("#preview").innerHTML="";
  setState("empty","Add your file or fill in the settings below to begin.");
  $("#pForm").innerHTML=(FORMS[id]||(()=>F.note("Ready.")))();
- status("");outEl().innerHTML="";$("#anotherBtn").style.display="none";
+ status("");revokeResultUrls();outEl().innerHTML="";$("#anotherBtn").style.display="none";
  const sr=$("#sponsorResult");if(sr)sr.innerHTML="";
  const sp=$("#sponsorProcessing");if(sp){sp.innerHTML="";sp.style.display="none"}
  if(typeof showToolSponsor==="function")showToolSponsor();
@@ -1134,8 +1195,10 @@ function openTool(id){
   $("#upDropbox").onclick=()=>cloudInfo("Dropbox");
  }
  if(WIRE[id])WIRE[id]();
- if(TG&&TG.BackButton){TG.BackButton.show();TG.BackButton.onClick(closeTool)}
- if(TG&&TG.MainButton){TG.MainButton.setText("Run: "+cur.name);TG.MainButton.show();TG.MainButton.onClick(runTool)}
+ if(TG&&TG.BackButton){if(TG.BackButton.offClick)TG.BackButton.offClick(closeTool);
+  TG.BackButton.show();TG.BackButton.onClick(closeTool)}
+ if(TG&&TG.MainButton){if(TG.MainButton.offClick)TG.MainButton.offClick(runTool);
+  TG.MainButton.setText("Run: "+cur.name);TG.MainButton.show();TG.MainButton.onClick(runTool)}
  if(AUTO.has(id))runTool();
 }
 function setFiles(files){S.files=files;S.sample=null;const n=$("#fname");
@@ -1161,8 +1224,8 @@ async function renderPreview(files){
 }
 function closeTool(){
  $("#sheet").classList.remove("open");stopStreams();render();
- if(TG&&TG.BackButton)TG.BackButton.hide();
- if(TG&&TG.MainButton)TG.MainButton.hide();
+ if(TG&&TG.BackButton){if(TG.BackButton.offClick)TG.BackButton.offClick(closeTool);TG.BackButton.hide()}
+ if(TG&&TG.MainButton){if(TG.MainButton.offClick)TG.MainButton.offClick(runTool);TG.MainButton.hide()}
 }
 $("#pClose").onclick=closeTool;$("#crumbBack").onclick=closeTool;
 $("#anotherBtn").onclick=()=>{if(cur)openTool(cur.id)};
@@ -1176,11 +1239,12 @@ async function runTool(){
  const btn=$("#runBtn");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Processing…';
  $("#progress").style.display="block";setState("processing","Processing on your device — no upload, please keep this tab open…");
  if(typeof showProcessingSponsor==="function")showProcessingSponsor();
- status("Working on your device…");outEl().innerHTML="";$("#anotherBtn").style.display="none";
+ status("Working on your device…");revokeResultUrls();outEl().innerHTML="";$("#anotherBtn").style.display="none";
  try{await RUN[cur.id]();haptic("medium");processedCount++;
   if(!$("#status").className)status("Done ✓","ok");
   setState("ok","Completed — your result is ready below. Download it, or process another file.");
-  $("#anotherBtn").style.display="";if(typeof showResultSponsor==="function")showResultSponsor()}
+  $("#anotherBtn").style.display="";if(typeof showResultSponsor==="function")showResultSponsor();
+  scrollToResult()}
  catch(e){console.error(e);status("⚠ "+(e&&e.message?e.message:e),"err");
   setState("err","Something went wrong: "+(e&&e.message?e.message:e)+" — check the file/settings and tap the button to retry.")}
  $("#progress").style.display="none";
@@ -1246,7 +1310,7 @@ async function sampleAudioFile(){
 function sampleVideoFile(){
  return new Promise((res,rej)=>{
   const c=document.createElement("canvas");c.width=640;c.height=360;const x=c.getContext("2d");
-  if(!c.captureStream||typeof MediaRecorder==="undefined")return rej(new Error("Video recording is not supported in this browser. Please choose a video file instead."));
+  if(!c.captureStream||typeof MediaRecorder==="undefined")return rej(new Error("Sample video cannot be recorded in this browser (iPhone Safari / Telegram iOS) — please choose a video file instead."));
   const rec=new MediaRecorder(c.captureStream(30),{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"});
   const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>res(new File(chunks,"toolkit-sample.webm",{type:"video/webm"}));
@@ -1319,6 +1383,11 @@ async function renderPageCanvas(doc,pageNum,scale){
 }
 const canvasBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type||"image/png",q));
 function posXY(pos,w,h,tw,th,m){m=m||36;const map={tl:[m,h-m-th],tc:[(w-tw)/2,h-m-th],tr:[w-m-tw,h-m-th],bl:[m,m],bc:[(w-tw)/2,m],br:[w-m-tw,m],c:[(w-tw)/2,(h-th)/2]};return map[pos]||map.br}
+/* Standard PDF fonts only encode WinAnsi; map common punctuation and
+   replace anything else (rupee sign, Devanagari, emoji) so drawText
+   never throws on user text. */
+const winAnsi=t=>String(t==null?"":t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"')
+ .replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,"?");
 function hexRgb(hex){const n=parseInt((hex||"#7047EB").slice(1),16);return PL().rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255)}
 async function stampAll(file,fn){
  const doc=await loadDoc(file);
@@ -1361,7 +1430,7 @@ Object.assign(FORMS,{
  "pdf-booklet":()=>PDF_F()+F.note("Reorders pages for saddle-stitch printing: print double-sided, fold in half, staple the spine. Blank pages are added to a multiple of 4."),
  "pdf-sign":()=>PDF_F()+F.text("name","Your name / signature","Your Name")+F.row(F.num("page","Page number (0 = last)",0,0,9999),F.sel("pos","Position",POS)),
  "pdf-annotate":()=>PDF_F()+F.row(F.num("page","Page",1,1,9999),F.sel("pos","Note position",POS))+F.text("note","Note text","Please review this page."),
- "pdf-redact":()=>PDF_F()+F.text("term","Word / phrase to black out","example")+F.note("Every occurrence found in the text layer is covered with a black box. For scanned PDFs there is no text layer to find."),
+ "pdf-redact":()=>PDF_F()+F.text("term","Word / phrase to black out","example")+F.note("Every occurrence found in the text layer is blacked out and that page is flattened to an image, so the covered text is permanently removed — not just hidden. Pages without a match keep their selectable text. Scanned PDFs have no text layer to search."),
  "pdf-viewer":()=>PDF_F()+F.text("q","Search inside (optional)","","e.g. ToolKit"),
  "pdf-metadata":()=>PDF_F()+F.note("Press Run to read current metadata. Fill any fields below and Run again to save an updated copy.")+F.text("title","Title","")+F.text("author","Author","")+F.row(F.text("subject","Subject",""),F.text("keywords","Keywords (comma separated)","")),
  "pdf-size":()=>PDF_F(),
@@ -1471,52 +1540,53 @@ Object.assign(RUN,{
   const html="<!doctype html><html><head><meta charset='utf-8'><title>"+esc(baseName(f))+"</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#171725}section{border-bottom:1px solid #E9E8F0;padding:24px 0}small{color:#777789}</style></head><body>"+
    pages.map((p,i)=>"<section><small>Page "+(i+1)+"</small>"+p.split("\n").filter(Boolean).map(l=>"<p>"+esc(l)+"</p>").join("")+"</section>").join("")+"</body></html>";
   offer(new Blob([html],{type:"text/html"}),baseName(f)+".html");status("HTML file created ✓","ok")},
- "pdf-watermark":async()=>{const f=onePdf(),text=val("text")||"CONFIDENTIAL",size=num("size",54);
-  const doc=await stampAll(f,(p,i,n,font)=>{const{w,h}=p.getSize();const tw=font.widthOfTextAtSize(text,size);
+ "pdf-watermark":async()=>{const f=onePdf(),text=winAnsi(val("text"))||"CONFIDENTIAL",size=num("size",54);
+  const doc=await stampAll(f,(p,i,n,font)=>{const{width:w,height:h}=p.getSize();const tw=font.widthOfTextAtSize(text,size);
    p.drawText(text,{x:(w-tw)/2,y:h/2,size,font,color:hexRgb(val("color")),opacity:num("opacity",22)/100,rotate:PL().degrees(38)})});
   await saveOffer(doc,baseName(f)+"-watermarked.pdf");status("Watermark added to every page ✓","ok")},
  "pdf-pagenum":async()=>{const f=onePdf(),start=num("start",1);
-  const doc=await stampAll(f,(p,i,n,font)=>{const{w,h}=p.getSize();const numv=start+i;
+  const doc=await stampAll(f,(p,i,n,font)=>{const{width:w,height:h}=p.getSize();const numv=start+i;
    const t=val("fmt")==="np"?`Page ${numv} of ${start+n-1}`:val("fmt")==="slash"?`${numv} / ${start+n-1}`:""+numv;
    const[x,y]=posXY(val("pos"),w,h,font.widthOfTextAtSize(t,11),11,30);
    p.drawText(t,{x,y,size:11,font,color:PL().rgb(.3,.3,.4)})});
   await saveOffer(doc,baseName(f)+"-numbered.pdf");status("Page numbers added ✓","ok")},
  "pdf-header":async()=>{const f=onePdf(),size=num("size",10);
-  const doc=await stampAll(f,(p,i,n,font,reg)=>{const{w,h}=p.getSize();
-   if(val("header"))p.drawText(val("header"),{x:(w-font.widthOfTextAtSize(val("header"),size))/2,y:h-32,size,font,color:PL().rgb(.35,.35,.45)});
-   if(val("footer"))p.drawText(val("footer"),{x:(w-reg.widthOfTextAtSize(val("footer"),size))/2,y:26,size,font:reg,color:PL().rgb(.35,.35,.45)})});
+  const head=winAnsi(val("header")),foot=winAnsi(val("footer"));
+  const doc=await stampAll(f,(p,i,n,font,reg)=>{const{width:w,height:h}=p.getSize();
+   if(head)p.drawText(head,{x:(w-font.widthOfTextAtSize(head,size))/2,y:h-32,size,font,color:PL().rgb(.35,.35,.45)});
+   if(foot)p.drawText(foot,{x:(w-reg.widthOfTextAtSize(foot,size))/2,y:26,size,font:reg,color:PL().rgb(.35,.35,.45)})});
   await saveOffer(doc,baseName(f)+"-header-footer.pdf");status("Header & footer added ✓","ok")},
- "pdf-datestamp":async()=>{const f=onePdf(),text=val("date");
-  const doc=await stampAll(f,(p,i,n,font)=>{const{w,h}=p.getSize();const tw=font.widthOfTextAtSize(text,12);
+ "pdf-datestamp":async()=>{const f=onePdf(),text=winAnsi(val("date"))||"Stamp";
+  const doc=await stampAll(f,(p,i,n,font)=>{const{width:w,height:h}=p.getSize();const tw=font.widthOfTextAtSize(text,12);
    const[x,y]=posXY(val("pos"),w,h,tw+18,26,30);
    p.drawRectangle({x,y,width:tw+18,height:26,borderColor:PL().rgb(.44,.28,.92),borderWidth:1.4,color:PL().rgb(.95,.93,1),opacity:.95});
    p.drawText(text,{x:x+9,y:y+8,size:12,font,color:PL().rgb(.33,.15,.78)})});
   await saveOffer(doc,baseName(f)+"-stamped.pdf");status("Date stamp added ✓","ok")},
  "pdf-bates":async()=>{const f=onePdf();
-  const doc=await stampAll(f,(p,i,n,font)=>{const{w,h}=p.getSize();
-   const t=val("prefix")+String(num("start",1)+i).padStart(num("digits",6),"0");
+  const doc=await stampAll(f,(p,i,n,font)=>{const{width:w,height:h}=p.getSize();
+   const t=winAnsi(val("prefix"))+String(num("start",1)+i).padStart(num("digits",6),"0");
    const[x,y]=posXY(val("pos"),w,h,font.widthOfTextAtSize(t,10),10,28);
    p.drawText(t,{x,y,size:10,font,color:PL().rgb(.15,.15,.2)})});
   await saveOffer(doc,baseName(f)+"-bates.pdf");status("Bates numbering applied ✓","ok")},
  "pdf-crop":async()=>{const f=onePdf(),doc=await loadDoc(f);
-  doc.getPages().forEach(p=>{const{w,h}=p.getSize(),mx=w*num("mx",8)/100,my=h*num("my",8)/100;
+  doc.getPages().forEach(p=>{const{width:w,height:h}=p.getSize(),mx=w*num("mx",8)/100,my=h*num("my",8)/100;
    p.setCropBox(mx,my,w-mx*2,h-my*2)});
   await saveOffer(doc,baseName(f)+"-cropped.pdf");status("Pages cropped ✓","ok")},
  "pdf-resizepages":async()=>{const f=onePdf(),src=await loadDoc(f),out=await PL().PDFDocument.create();
   const sizes={a4:[595,842],letter:[612,792],a5:[420,595],legal:[612,1008]};const[W,H]=sizes[val("size")];
-  for(const p of src.getPages()){const emb=await out.embedPage(p);const{w,h}=p.getSize();
+  for(const p of src.getPages()){const emb=await out.embedPage(p);const{width:w,height:h}=p.getSize();
    const s=val("fit")==="fill"?Math.max(W/w,H/h):Math.min(W/w,H/h);
    const np=out.addPage([W,H]);np.drawPage(emb,{x:(W-w*s)/2,y:(H-h*s)/2,width:w*s,height:h*s})}
   await saveOffer(out,baseName(f)+"-"+val("size")+".pdf");status("Pages resized ✓","ok")},
  "pdf-margins":async()=>{const f=onePdf(),src=await loadDoc(f),out=await PL().PDFDocument.create(),m=num("m",36);
-  for(const p of src.getPages()){const emb=await out.embedPage(p);const{w,h}=p.getSize();
+  for(const p of src.getPages()){const emb=await out.embedPage(p);const{width:w,height:h}=p.getSize();
    const np=out.addPage([w+m*2,h+m*2]);np.drawPage(emb,{x:m,y:m,width:w,height:h})}
   await saveOffer(out,baseName(f)+"-margins.pdf");status("Margins added ✓","ok")},
  "pdf-nup":async()=>{const f=onePdf(),src=await loadDoc(f),out=await PL().PDFDocument.create(),n=parseInt(val("n"));
   const pages=src.getPages(),cols=2,rows=n===2?1:2;
   for(let i=0;i<pages.length;i+=n){const sheet=out.addPage(n===2?[842,595]:[595,842]);
    const sw=sheet.getWidth()/cols,sh=sheet.getHeight()/rows;
-   for(let j=0;j<n&&i+j<pages.length;j++){const p=pages[i+j],emb=await out.embedPage(p),{w,h}=p.getSize();
+   for(let j=0;j<n&&i+j<pages.length;j++){const p=pages[i+j],emb=await out.embedPage(p),{width:w,height:h}=p.getSize();
     const s=Math.min((sw-24)/w,(sh-24)/h),cx=(j%cols)*sw,cy=sheet.getHeight()-sh-Math.floor(j/cols)*sh;
     sheet.drawPage(emb,{x:cx+(sw-w*s)/2,y:cy+(sh-h*s)/2,width:w*s,height:h*s})}}
   await saveOffer(out,baseName(f)+"-"+n+"up.pdf");status(n+"-up layout created ✓","ok")},
@@ -1532,7 +1602,7 @@ Object.assign(RUN,{
  "pdf-sign":async()=>{const f=onePdf(),doc=await loadDoc(f);
   const script=await doc.embedFont(PL().StandardFonts.TimesRomanItalic),reg=await doc.embedFont(PL().StandardFonts.Helvetica);
   const pn=num("page",0),p=doc.getPage(pn===0?doc.getPageCount()-1:Math.min(pn,doc.getPageCount())-1);
-  const{w,h}=p.getSize(),name=val("name")||"Signed",tw=script.widthOfTextAtSize(name,30);
+  const{width:w,height:h}=p.getSize(),name=winAnsi(val("name"))||"Signed",tw=script.widthOfTextAtSize(name,30);
   const[x,y]=posXY(val("pos"),w,h,Math.max(tw,190),64,44);
   p.drawText(name,{x,y:y+30,size:30,font:script,color:PL().rgb(.1,.1,.35)});
   p.drawLine({start:{x,y:y+22},end:{x:x+Math.max(tw,190),y:y+22},thickness:1,color:PL().rgb(.4,.4,.5)});
@@ -1540,22 +1610,44 @@ Object.assign(RUN,{
   await saveOffer(doc,baseName(f)+"-signed.pdf");status("Signature added ✓","ok")},
  "pdf-annotate":async()=>{const f=onePdf(),doc=await loadDoc(f);
   const font=await doc.embedFont(PL().StandardFonts.HelveticaBold),reg=await doc.embedFont(PL().StandardFonts.Helvetica);
-  const p=doc.getPage(Math.min(num("page",1),doc.getPageCount())-1),{w,h}=p.getSize();
+  const p=doc.getPage(Math.min(num("page",1),doc.getPageCount())-1),{width:w,height:h}=p.getSize();
   const[x,y]=posXY(val("pos"),w,h,230,74,36);
   p.drawRectangle({x,y,width:230,height:74,color:PL().rgb(1,.95,.75),borderColor:PL().rgb(.95,.75,.2),borderWidth:1.2,opacity:.97});
   p.drawText("NOTE",{x:x+12,y:y+52,size:10,font,color:PL().rgb(.6,.45,0)});
-  const words=(val("note")||"").split(/\s+/);let line="",ly=y+36;
+  const words=winAnsi(val("note")||"").split(/\s+/);let line="",ly=y+36;
   for(const wd of words){if(reg.widthOfTextAtSize(line+" "+wd,11)>206){p.drawText(line,{x:x+12,y:ly,size:11,font:reg,color:PL().rgb(.2,.18,.1)});ly-=15;line=wd}else line=line?line+" "+wd:wd}
   if(line&&ly>y+4)p.drawText(line,{x:x+12,y:ly,size:11,font:reg,color:PL().rgb(.2,.18,.1)});
   await saveOffer(doc,baseName(f)+"-annotated.pdf");status("Annotation added ✓","ok")},
  "pdf-redact":async()=>{const f=onePdf(),term=val("term").trim();if(!term)throw new Error("Enter a word or phrase to redact.");
-  const doc=await pdfjs(f),out=await loadDoc(f);let hits=0;
-  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();const p=out.getPage(i-1);
-   for(const it of tc.items){if(it.str.toLowerCase().includes(term.toLowerCase())){
-    p.drawRectangle({x:it.transform[4]-1,y:it.transform[5]-2,width:(it.width||term.length*6)+2,height:(it.height||12)+5,color:PL().rgb(0,0,0)});hits++}}}
+  const doc=await pdfjs(f),src=await loadDoc(f),out=await PL().PDFDocument.create();let hits=0,flatPages=0;
+  const needle=term.toLowerCase();
+  for(let i=1;i<=doc.numPages;i++){
+   const pg=await doc.getPage(i),tc=await pg.getTextContent(),rects=[];
+   for(const it of tc.items){if(it.str&&it.str.toLowerCase().includes(needle)){
+    rects.push({x:it.transform[4]-1,y:it.transform[5]-2,
+     w:(it.width||term.length*6)+2,h:(it.height||12)+5});hits++}}
+   if(!rects.length){const[cp]=await out.copyPages(src,[i-1]);out.addPage(cp);continue}
+   /* Flatten this page to an image with the black boxes burned in, so
+      the redacted text is gone from the file, not just covered. */
+   flatPages++;
+   const vp1=pg.getViewport({scale:1});
+   const scale=Math.min(2,2400/Math.max(vp1.width,vp1.height));
+   const vp=pg.getViewport({scale});
+   const c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+   await pg.render({canvasContext:x,viewport:vp}).promise;
+   x.fillStyle="#000";
+   for(const r of rects){
+    const[x1,y1]=vp.convertToViewportPoint(r.x,r.y+r.h);
+    const[x2,y2]=vp.convertToViewportPoint(r.x+r.w,r.y);
+    x.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1))}
+   const jpg=await out.embedJpg(await (await canvasBlob(c,"image/jpeg",.9)).arrayBuffer());
+   const p=out.addPage([vp1.width,vp1.height]);
+   p.drawImage(jpg,{x:0,y:0,width:vp1.width,height:vp1.height});
+  }
   if(!hits)throw new Error("“"+term+"” was not found in the text layer. Nothing changed.");
   await saveOffer(out,baseName(f)+"-redacted.pdf");
-  status(`Redacted ${hits} occurrence(s) of “${term}” ✓ Tip: for permanent removal, flatten with Compress → Rasterize.`,"ok")},
+  status(`Redacted ${hits} occurrence(s) of “${term}” on ${flatPages} page(s) ✓ Those pages were flattened to images, so the covered text is permanently removed.`,"ok")},
  "pdf-viewer":async()=>{const f=onePdf(),doc=await pdfjs(f);let page=1;const q=val("q").trim().toLowerCase();
   const holder=document.createElement("div");holder.style.width="100%";outEl().appendChild(holder);
   const nav=document.createElement("div");nav.className="btnrow";
@@ -1606,24 +1698,55 @@ Object.assign(RUN,{
   status("Counted ✓","ok")},
  "pdf-protect":async()=>{const f=onePdf(),pw=val("pw");if(pw.length<4)throw new Error("Password must be at least 4 characters.");
   const doc=await loadDoc(f);let bytes;
-  try{bytes=await doc.save({userPassword:pw,ownerPassword:pw})}
+  /* Passwords passed to save() are ignored by pdf-lib; encrypt() must
+     be called before save() for real AES password protection. */
+  try{if(typeof doc.encrypt!=="function")throw new Error("this PDF library build has no encrypt()");
+   doc.encrypt({userPassword:pw,ownerPassword:pw});bytes=await doc.save()}
   catch(e){throw new Error("Encryption failed in this browser: "+e.message)}
   offer(new Blob([bytes],{type:"application/pdf"}),baseName(f)+"-protected.pdf");
   status("AES password protection applied ✓ Keep the password safe.","ok")},
  "pdf-unlock":async()=>{const f=onePdf(),pw=val("pw");if(!pw)throw new Error("Enter the PDF's current password.");
   let doc;try{doc=await loadDoc(f,pw)}catch(e){throw new Error("Could not open — wrong password or unsupported encryption.")}
-  await saveOffer(doc,baseName(f)+"-unlocked.pdf");status("Password removed ✓","ok")},
+  /* Saving the loaded document keeps its encryption; copying the pages
+     into a fresh document produces a truly unprotected file. */
+  const out=await docFromPages(doc,doc.getPageIndices());
+  try{if(doc.getTitle())out.setTitle(doc.getTitle());
+   if(doc.getAuthor())out.setAuthor(doc.getAuthor());
+   if(doc.getSubject())out.setSubject(doc.getSubject());
+   if(doc.getKeywords())out.setKeywords(String(doc.getKeywords()).split(",").map(k=>k.trim()))}catch(e){}
+  await saveOffer(out,baseName(f)+"-unlocked.pdf");
+  status("Password removed ✓ The copy opens without a password. (Attachments/form fields are not carried over.)","ok")},
  "pdf-blank-add":async()=>{const f=onePdf(),doc=await loadDoc(f),n=doc.getPageCount();
   const size=doc.getPage(0).getSize(),after=num("after",999),count=num("count",1);
   const at=after>=999?n:Math.min(after,n);
   for(let i=0;i<count;i++)doc.insertPage(at+i,[size.width,size.height]);
   await saveOffer(doc,baseName(f)+"-blank-added.pdf");status(`Added ${count} blank page(s) ✓`,"ok")},
- "pdf-blank-remove":async()=>{const f=onePdf();const{pages}=await pdfText(f);
-  const keep=pages.map((t,i)=>t.trim()?i:-1).filter(i=>i>=0);
-  if(keep.length===pages.length)throw new Error("No blank pages found (every page has text).");
+ "pdf-blank-remove":async()=>{const f=onePdf(),doc=await pdfjs(f),keep=[];
+  for(let i=1;i<=doc.numPages;i++){
+   const pg=await doc.getPage(i),tc=await pg.getTextContent();
+   if(tc.items.some(it=>it.str&&it.str.trim())){keep.push(i-1);continue}
+   /* No text: an image-only or vector-art page is NOT blank. Check for
+      painted images, then look at the rendered pixels. */
+   let hasContent=false;
+   try{const ops=await pg.getOperatorList(),O=pdfjsLib.OPS;
+    hasContent=ops.fnArray.some(fn=>fn===O.paintImageXObject||fn===O.paintInlineImageXObject||
+     (O.paintImageMaskXObject!==undefined&&fn===O.paintImageMaskXObject))}catch(e){}
+   if(!hasContent){
+    try{const vp=pg.getViewport({scale:60/Math.max(1,pg.getViewport({scale:1}).width)});
+     const c=document.createElement("canvas");c.width=Math.max(1,Math.round(vp.width));
+     c.height=Math.max(1,Math.round(vp.height));
+     const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+     await pg.render({canvasContext:x,viewport:vp}).promise;
+     const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,total=0;
+     for(let j=0;j<d.length;j+=16){total++;if(d[j+3]>10&&(d[j]<245||d[j+1]<245||d[j+2]<245))dark++}
+     hasContent=total>0&&dark/total>0.001}catch(e){hasContent=true}
+   }
+   if(hasContent)keep.push(i-1);
+  }
+  if(keep.length===doc.numPages)throw new Error("No blank pages found (every page has text or images).");
   if(!keep.length)throw new Error("Every page looks blank — nothing would remain.");
   const src=await loadDoc(f);await saveOffer(await docFromPages(src,keep),baseName(f)+"-no-blanks.pdf");
-  status(`Removed ${pages.length-keep.length} blank page(s) ✓`,"ok")},
+  status(`Removed ${doc.numPages-keep.length} blank page(s) ✓ Image-only pages were kept.`,"ok")},
  "pdf-gray":async()=>{const f=onePdf(),doc=await pdfjs(f),out=await PL().PDFDocument.create(),q=num("quality",78)/100;
   for(let i=1;i<=doc.numPages;i++){const c=await renderPageCanvas(doc,i,1.6),x=c.getContext("2d");
    const img=x.getImageData(0,0,c.width,c.height),d=img.data;
@@ -1667,8 +1790,39 @@ function loadImageFile(f){return new Promise((res,rej)=>{const img=new Image();
  img.src=URL.createObjectURL(f)})}
 const oneImg=()=>needFiles(1,"an image")[0];
 function mkCanvas(w,h){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+/* CanvasRenderingContext2D.filter is missing on iOS Safari < 18 and is
+   silently ignored there; detect it before setting (setting creates an
+   expando property that would fake support). */
+function supportsCtxFilter(){try{return "filter" in document.createElement("canvas").getContext("2d")}catch(e){return false}}
+/* Manual pixel fallback for brightness/contrast/saturation/grayscale/sepia. */
+function pixelAdjust(c,o){
+ const x=c.getContext("2d"),img=x.getImageData(0,0,c.width,c.height),d=img.data;
+ const bright=o.brightness==null?1:o.brightness,contrast=o.contrast==null?1:o.contrast,
+  sat=o.saturation==null?1:o.saturation,gray=o.grayscale||0,sepia=o.sepia||0;
+ for(let i=0;i<d.length;i+=4){
+  let r=d[i]*bright,g=d[i+1]*bright,b=d[i+2]*bright;
+  r=((r/255-.5)*contrast+.5)*255;g=((g/255-.5)*contrast+.5)*255;b=((b/255-.5)*contrast+.5)*255;
+  const lum=.299*r+.587*g+.114*b;
+  r=lum+(r-lum)*sat;g=lum+(g-lum)*sat;b=lum+(b-lum)*sat;
+  if(gray){const l2=.299*r+.587*g+.114*b;r+=(l2-r)*gray;g+=(l2-g)*gray;b+=(l2-b)*gray}
+  if(sepia){const sr=.393*r+.769*g+.189*b,sg=.349*r+.686*g+.168*b,sb=.272*r+.534*g+.131*b;
+   r+=(sr-r)*sepia;g+=(sg-g)*sepia;b+=(sb-b)*sepia}
+  d[i]=r;d[i+1]=g;d[i+2]=b;
+ }
+ x.putImageData(img,0,0);
+}
+/* roundRect fallback for older Safari. */
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){
+ CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+  r=Math.max(0,Math.min(typeof r==="number"?r:0,w/2,h/2));
+  this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.arcTo(x+w,y,x+w,y+r,r);
+  this.lineTo(x+w,y+h-r);this.arcTo(x+w,y+h,x+w-r,y+h,r);
+  this.lineTo(x+r,y+h);this.arcTo(x,y+h,x,y+h-r,r);
+  this.lineTo(x,y+r);this.arcTo(x,y,x+r,y,r);this.closePath();return this};
+}
 async function offerCanvas(c,name,type,q){
  const blob=await canvasBlob(c,type||"image/png",q);
+ if(!blob)throw new Error("This browser could not encode that image — try PNG or a smaller image.");
  const img=new Image();img.src=URL.createObjectURL(blob);img.alt="Result preview";outEl().appendChild(img);
  offer(blob,name);return blob;
 }
@@ -1725,9 +1879,26 @@ Object.assign(RUN,{
  "img-filters":async()=>{const f=oneImg(),img=await loadImageFile(f);
   const presets={none:"",vivid:"saturate(1.6) contrast(1.12)",mono:"grayscale(1) contrast(1.08)",sepia:"sepia(.75) contrast(1.02)",warm:"sepia(.35) saturate(1.25) hue-rotate(-8deg)",cool:"saturate(1.1) hue-rotate(14deg) brightness(1.03)",fade:"contrast(.85) brightness(1.12) saturate(.72)"};
   const c=mkCanvas(img.naturalWidth,img.naturalHeight),x=c.getContext("2d");
-  x.filter=`brightness(${num("bright",100)}%) contrast(${num("contrast",100)}%) saturate(${num("sat",100)}%) `+(presets[val("preset")]||"");
-  x.drawImage(img,0,0);
-  await offerCanvas(c,baseName(f)+"-filtered.jpg","image/jpeg",.93);status("Filter applied ✓","ok")},
+  if(supportsCtxFilter()){
+   x.filter=`brightness(${num("bright",100)}%) contrast(${num("contrast",100)}%) saturate(${num("sat",100)}%) `+(presets[val("preset")]||"");
+   x.drawImage(img,0,0);
+   await offerCanvas(c,baseName(f)+"-filtered.jpg","image/jpeg",.93);status("Filter applied ✓","ok");
+  }else{
+   /* iOS Safari < 18: apply the same adjustments pixel by pixel. */
+   x.drawImage(img,0,0);
+   const adj={brightness:num("bright",100)/100,contrast:num("contrast",100)/100,
+    saturation:num("sat",100)/100,grayscale:0,sepia:0};
+   const pr=val("preset");
+   if(pr==="vivid"){adj.saturation*=1.6;adj.contrast*=1.12}
+   else if(pr==="mono"){adj.grayscale=1;adj.contrast*=1.08}
+   else if(pr==="sepia"){adj.sepia=.75;adj.contrast*=1.02}
+   else if(pr==="warm"){adj.sepia=.35;adj.saturation*=1.25}
+   else if(pr==="cool"){adj.saturation*=1.1;adj.brightness*=1.03}
+   else if(pr==="fade"){adj.contrast*=.85;adj.brightness*=1.12;adj.saturation*=.72}
+   pixelAdjust(c,adj);
+   await offerCanvas(c,baseName(f)+"-filtered.jpg","image/jpeg",.93);
+   status("Filter applied ✓ (compatibility mode on this browser)","ok");
+  }},
  "img-watermark":async()=>{const f=oneImg(),img=await loadImageFile(f);
   const c=mkCanvas(img.naturalWidth,img.naturalHeight),x=c.getContext("2d");x.drawImage(img,0,0);
   const size=Math.max(14,c.width*num("size",5)/100);x.font="700 "+size+"px Inter,sans-serif";
@@ -1780,9 +1951,21 @@ Object.assign(RUN,{
  "img-blurframe":async()=>{const f=oneImg(),img=await loadImageFile(f);
   const[W,H]=val("size").split("x").map(Number),c=mkCanvas(W,H),x=c.getContext("2d");
   const cover=Math.max(W/img.naturalWidth,H/img.naturalHeight)*1.15;
-  x.filter="blur(38px) brightness(.82) saturate(1.2)";
-  x.drawImage(img,(W-img.naturalWidth*cover)/2,(H-img.naturalHeight*cover)/2,img.naturalWidth*cover,img.naturalHeight*cover);
-  x.filter="none";const fit=Math.min(W/img.naturalWidth,H/img.naturalHeight);
+  if(supportsCtxFilter()){
+   x.filter="blur(38px) brightness(.82) saturate(1.2)";
+   x.drawImage(img,(W-img.naturalWidth*cover)/2,(H-img.naturalHeight*cover)/2,img.naturalWidth*cover,img.naturalHeight*cover);
+   x.filter="none";
+  }else{
+   /* No ctx.filter (iOS Safari < 18): blur by shrinking then scaling
+      back up with smoothing, then darken to match. */
+   const sw=36,sh=Math.max(1,Math.round(36*H/W)),small=mkCanvas(sw,sh),sx=small.getContext("2d");
+   const sc=Math.max(sw/img.naturalWidth,sh/img.naturalHeight)*1.15;
+   sx.drawImage(img,(sw-img.naturalWidth*sc)/2,(sh-img.naturalHeight*sc)/2,img.naturalWidth*sc,img.naturalHeight*sc);
+   x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+   x.drawImage(small,0,0,W,H);
+   x.fillStyle="rgba(0,0,0,.18)";x.fillRect(0,0,W,H);
+  }
+  const fit=Math.min(W/img.naturalWidth,H/img.naturalHeight);
   x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=40;
   x.drawImage(img,(W-img.naturalWidth*fit)/2,(H-img.naturalHeight*fit)/2,img.naturalWidth*fit,img.naturalHeight*fit);
   await offerCanvas(c,baseName(f)+"-"+W+"x"+H+".jpg","image/jpeg",.92);
@@ -1802,15 +1985,24 @@ async function frameCanvas(v,t,maxW){
  await seekTo(v,t);const s=maxW&&v.videoWidth>maxW?maxW/v.videoWidth:1;
  const c=mkCanvas(v.videoWidth*s,v.videoHeight*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);return c;
 }
+/* captureStream on a <video> element does not exist in Safari (incl.
+   Telegram on iPhone), so re-recording tools cannot run there. */
+function videoRecordSupported(){
+ try{return typeof document.createElement("video").captureStream==="function"&&
+  typeof MediaRecorder!=="undefined"}catch(e){return false}
+}
+const VIDEO_REC_MSG="This tool re-records video, which needs Chrome on Android or desktop — iPhone Safari and Telegram on iPhone cannot do it. Video Info, Extract Frame, Frame Strip, Video to GIF and Poster Maker still work on this device.";
+const vidRecNote=()=>videoRecordSupported()?"":F.note("⚠ "+VIDEO_REC_MSG);
 async function recordVideo(f,opts){
  const{start,end,rate,mute,loops}=opts;
+ if(!videoRecordSupported())throw new Error(VIDEO_REC_MSG);
  const v=await loadVideo(f);v.muted=!!mute;v.playbackRate=rate||1;
- if(!v.captureStream)throw new Error("Video recording is not supported in this browser (try Chrome/Edge).");
+ if(!v.captureStream)throw new Error(VIDEO_REC_MSG);
  await seekTo(v,start||0);
  const stream=v.captureStream();
  if(mute)stream.getAudioTracks().forEach(t=>stream.removeTrack(t));
  const mime=["video/webm;codecs=vp9,opus","video/webm","video/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
- if(!mime)throw new Error("MediaRecorder is not supported in this browser.");
+ if(!mime)throw new Error(VIDEO_REC_MSG);
  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000}),chunks=[];
  rec.ondataavailable=e=>chunks.push(e.data);
  const stopped=new Promise(r=>rec.onstop=r);
@@ -1825,7 +2017,9 @@ async function recordVideo(f,opts){
  return new Blob(chunks,{type:mime.split(";")[0]});
 }
 function offerVideo(blob,name){
- const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(blob);outEl().appendChild(v);
+ if(/mp4/i.test(blob.type||""))name=name.replace(/\.webm$/i,".mp4");
+ const v=document.createElement("video");v.controls=true;v.playsInline=true;
+ v.src=trackResultUrl(URL.createObjectURL(blob));outEl().appendChild(v);
  offer(blob,name);
 }
 const segFields=()=>F.row(F.num("start","Start (seconds)",0,0,36000,.1),F.num("end","End (seconds, 0 = to end)",0,0,36000,.1));
@@ -1833,12 +2027,12 @@ Object.assign(FORMS,{
  "vid-info":()=>VID_F(),
  "vid-frame":()=>VID_F()+F.num("t","Time (seconds)",1,0,36000,.1),
  "vid-strip":()=>VID_F()+F.num("count","Frames",8,3,24),
- "vid-trim":()=>VID_F()+segFields()+F.note("Trimming re-records the segment on your device in real time, so a 10-second clip takes about 10 seconds."),
+ "vid-trim":()=>VID_F()+segFields()+F.note("Trimming re-records the segment on your device in real time, so a 10-second clip takes about 10 seconds.")+vidRecNote(),
  "vid-gif":()=>VID_F()+segFields()+F.row(F.num("fps","Frames per second",8,4,15),F.num("width","Width (px)",420,160,800)),
- "vid-mute":()=>VID_F()+F.note("Re-records the video without its audio track, in real time."),
- "vid-speed":()=>VID_F()+F.sel("rate","Speed",[["0.25","0.25× slow-mo"],["0.5","0.5×"],["1.5","1.5×"],["2","2×"],["3","3×"]]),
+ "vid-mute":()=>VID_F()+F.note("Re-records the video without its audio track, in real time.")+vidRecNote(),
+ "vid-speed":()=>VID_F()+F.sel("rate","Speed",[["0.25","0.25× slow-mo"],["0.5","0.5×"],["1.5","1.5×"],["2","2×"],["3","3×"]])+vidRecNote(),
  "vid-audio":()=>VID_F(),
- "vid-loop":()=>VID_F()+segFields()+F.num("loops","Repeat segment (times)",3,2,10),
+ "vid-loop":()=>VID_F()+segFields()+F.num("loops","Repeat segment (times)",3,2,10)+vidRecNote(),
  "vid-poster":()=>VID_F()+F.row(F.num("t","Frame time (seconds)",1,0,36000,.1),F.text("title","Poster title","My Video"))+F.text("subtitle","Subtitle","Watch now")
 });
 Object.assign(RUN,{
@@ -1858,7 +2052,8 @@ Object.assign(RUN,{
    const cx=12+(i%cols)*(tw+12),cy=12+Math.floor(i/cols)*(th+42);
    x.drawImage(fc,cx,cy,tw,th);x.fillStyle="#fff";x.font="600 19px Inter,sans-serif";x.fillText(t.toFixed(1)+"s",cx+4,cy+th+26)}
   await offerCanvas(c,baseName(f)+"-frames.png");status(count+" frames captured ✓","ok")},
- "vid-trim":async()=>{const f=oneVid(),v=await loadVideo(f);
+ "vid-trim":async()=>{if(!videoRecordSupported())throw new Error(VIDEO_REC_MSG);
+  const f=oneVid(),v=await loadVideo(f);
   const start=num("start",0),end=num("end",0)||v.duration;
   if(end<=start)throw new Error("End time must be after start time.");
   status("Recording segment… keep this tab open ("+Math.round(end-start)+"s).");
@@ -1874,29 +2069,34 @@ Object.assign(RUN,{
   const blob=await new Promise((res,rej)=>{
    if(!window.gifshot)return rej(new Error("GIF encoder failed to load — check connection."));
    gifshot.createGIF({images,gifWidth:w,gifHeight:Math.round(w*v.videoHeight/v.videoWidth),interval:1/fps,numWorkers:2},
-    obj=>{if(obj.error)rej(new Error("GIF encoding failed."));
+    obj=>{if(obj.error)rej(new Error("GIF encoding failed in this browser — try a shorter segment, a smaller width, or Chrome."));
      else fetch(obj.image).then(r=>r.blob()).then(res).catch(rej)})});
   const img=new Image();img.src=URL.createObjectURL(blob);img.alt="Animated GIF";outEl().appendChild(img);
   offer(blob,baseName(f)+".gif");status("GIF created ("+frames+" frames) ✓","ok")},
- "vid-mute":async()=>{const f=oneVid(),v=await loadVideo(f);
+ "vid-mute":async()=>{if(!videoRecordSupported())throw new Error(VIDEO_REC_MSG);
+  const f=oneVid(),v=await loadVideo(f);
   status("Re-recording without audio… ("+Math.round(v.duration)+"s)");
   offerVideo(await recordVideo(f,{start:0,end:v.duration,mute:true}),baseName(f)+"-muted.webm");
   status("Muted video ready ✓","ok")},
- "vid-speed":async()=>{const f=oneVid(),v=await loadVideo(f),rate=parseFloat(val("rate"));
+ "vid-speed":async()=>{if(!videoRecordSupported())throw new Error(VIDEO_REC_MSG);
+  const f=oneVid(),v=await loadVideo(f),rate=parseFloat(val("rate"));
   status("Re-recording at "+rate+"×… ("+Math.round(v.duration/rate)+"s)");
   offerVideo(await recordVideo(f,{start:0,end:v.duration,rate}),baseName(f)+"-"+rate+"x.webm");
   status("Speed-changed video ready ✓","ok")},
  "vid-audio":async()=>{const f=oneVid();let buffer;
   const AC=window.AudioContext||window.webkitAudioContext;
   try{const ctx=new AC();buffer=await ctx.decodeAudioData(await f.arrayBuffer());ctx.close()}
-  catch(e){status("Direct decode failed — capturing audio track instead…");
+  catch(e){if(!videoRecordSupported())
+   throw new Error("This browser could not decode the audio track directly, and capturing it needs Chrome on Android/desktop (not available on iPhone Safari / Telegram iOS). Try an MP4/MOV file, or Chrome.");
+   status("Direct decode failed — capturing audio track instead…");
    const v=await loadVideo(f);const blob=await recordVideo(f,{start:0,end:v.duration});
    const ctx=new AC();buffer=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close()}
   const wav=wavBlob(buffer);
   const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(wav);outEl().appendChild(a);
   offer(wav,baseName(f)+"-audio.wav");
   status("Audio extracted: "+buffer.duration.toFixed(1)+"s, "+buffer.numberOfChannels+" channel(s) ✓","ok")},
- "vid-loop":async()=>{const f=oneVid(),v=await loadVideo(f);
+ "vid-loop":async()=>{if(!videoRecordSupported())throw new Error(VIDEO_REC_MSG);
+  const f=oneVid(),v=await loadVideo(f);
   const start=num("start",0),end=num("end",0)||v.duration,loops=num("loops",3);
   if(end<=start)throw new Error("End time must be after start time.");
   status("Recording "+loops+" loops… ("+Math.round((end-start)*loops)+"s)");
@@ -2034,15 +2234,26 @@ WIRE["aud-record"]=()=>{
  let rec,chunks=[],stream,raf;
  const startBtn=$("#recStart"),stopBtn=$("#recStop"),canvas=$("#recWave");
  startBtn.onclick=async()=>{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+   status("⚠ Voice recording is not available in this browser/webview — try Chrome or Safari with microphone permission.","err");return}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
   catch(e){status("⚠ Microphone permission denied or unavailable.","err");return}
   liveStreams.push(stream);chunks=[];
-  rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);
+  try{rec=new MediaRecorder(stream)}
+  catch(e){stream.getTracks().forEach(t=>t.stop());
+   status("⚠ Voice recording is not supported in this browser/webview.","err");return}
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   rec.onstop=()=>{cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());
-   const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
-   outEl().innerHTML="";
-   const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(blob);outEl().appendChild(a);
-   offer(blob,"voice-recording.webm");status("Recording ready ✓","ok");haptic("medium")};
+   /* Safari records audio/mp4, Chrome audio/webm — name the file for
+      what was actually recorded. */
+   const mime=rec.mimeType||(chunks[0]&&chunks[0].type)||"audio/webm";
+   const ext=/mp4|m4a/i.test(mime)?"m4a":/ogg/i.test(mime)?"ogg":/wav/i.test(mime)?"wav":
+    /mpeg|mp3/i.test(mime)?"mp3":"webm";
+   const blob=new Blob(chunks,{type:mime});
+   revokeResultUrls();outEl().innerHTML="";
+   const a=document.createElement("audio");a.controls=true;
+   a.src=trackResultUrl(URL.createObjectURL(blob));outEl().appendChild(a);
+   offer(blob,"voice-recording."+ext);status("Recording ready ✓","ok");haptic("medium")};
   const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
   const analyser=ctx.createAnalyser();analyser.fftSize=1024;
   ctx.createMediaStreamSource(stream).connect(analyser);
@@ -2150,7 +2361,10 @@ Object.assign(RUN,{
   const out=val("mode")==="minify"?JSON.stringify(obj):JSON.stringify(obj,null,val("mode")==="pretty4"?4:2);
   textResult(out,"formatted.json");status("JSON "+(val("mode")==="minify"?"minified":"formatted")+" ✓","ok")},
  "txt-base64":async()=>{const t=val("t1");let out;
-  if(val("mode")==="enc")out=btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+  if(val("mode")==="enc"){const bytes=new TextEncoder().encode(t);let bin="";
+   for(let i=0;i<bytes.length;i+=32768)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+   out=btoa(bin)}
   else{try{out=new TextDecoder().decode(Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0)))}
    catch(e){throw new Error("That is not valid Base64.")}}
   textResult(out,"base64.txt");status("Done ✓","ok")},
