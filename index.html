@@ -427,6 +427,64 @@ body.dark .adminbadge.expired{background:#2B2149}
 body.dark .btn.danger:hover{background:#3A1D2B}
 a.btn.adminlink{display:inline-flex;align-items:center;text-decoration:none;color:var(--txt)}
 .adminerr{color:var(--err);font-size:13.5px;font-weight:600;min-height:18px;margin:10px 0 0}
+/* Sponsor photo banner: photo cover + text overlay, Sponsored label stays */
+.sponsor-photo{padding:0;overflow:hidden;min-height:118px}
+.sponsor-photo .adphoto{display:block;width:100%;max-height:210px;object-fit:cover}
+.sponsor-side.sponsor-photo .adphoto{max-height:260px}
+.sponsor-photo .adphoto-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,45,.05) 30%,rgba(20,8,45,.78) 100%)}
+.sponsor-photo .adphoto-text{position:absolute;left:16px;right:16px;bottom:13px;color:#fff;z-index:1}
+.sponsor-photo .adphoto-text h3{margin:0 0 3px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.sponsor-photo .adphoto-text p{color:#EFE9FF;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sponsor-photo .adlabel{z-index:2}
+.sponsor .adthumb{width:44px;height:44px;flex:none;border-radius:11px;object-fit:cover;border:1px solid #DED2FF}
+.sponsor-slim .adthumb{width:38px;height:38px;border-radius:10px}
+/* Sponsor Slots Manager (Owner Admin only, after key login) */
+.mgrsummary{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid #DED2FF;background:linear-gradient(120deg,#F6F1FF,#fff 60%);border-radius:15px;padding:13px 16px;margin:14px 0 16px;scroll-margin-top:86px}
+body.dark .mgrsummary{background:#211938;border-color:var(--line)}
+.mgrsumstats{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.mgrsumstats b{color:var(--purple-d);font-family:Manrope,sans-serif;font-size:16px}
+.mgrsummary .btn.primary{flex:none;min-width:0}
+.mgrwarn{border:1.5px solid #F2C94C;background:#FFF8E1;color:#7A5A00;border-radius:13px;padding:12px 15px;font-size:13.5px;line-height:1.6;margin:0 0 16px}
+body.dark .mgrwarn{background:#3A2E12;color:#F2C94C}
+.mgrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:16px;align-items:start}
+.mgrcard{border:1.5px solid var(--line);border-radius:17px;padding:16px;background:#fff;min-width:0;scroll-margin-top:86px}
+body.dark .mgrcard{background:#1B1430}
+.mgrcard.dirty{border-color:var(--purple2);box-shadow:0 0 0 3px var(--hover)}
+.mgrhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.mgrhead h4{margin:0;font-size:16.5px;letter-spacing:-.01em}
+.mgrhead p{margin:3px 0 0;color:var(--mut);font-size:12.5px}
+.mgrwho{margin:10px 0 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.mgrstats{margin:4px 0 0;color:var(--mut);font-size:12.5px}
+.mgrstats b{color:var(--purple-d)}
+.mgrpvlabel{margin:14px 0 7px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple-d)}
+.mgrpreview{min-width:0}
+.mgrpreview .sponsor{box-shadow:none}
+.mgrplace{margin:7px 0 0;color:var(--mut);font-size:12px;line-height:1.5}
+.mgrdrop{margin-top:12px;border:1.8px dashed #CDBFF5;border-radius:14px;padding:15px 14px;text-align:center;background:var(--bg2);cursor:pointer}
+.mgrdrop:hover,.mgrdrop.over{border-color:var(--purple);background:var(--hover)}
+.mgrdrop:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.mgrdrop b{display:block;font-size:14.5px;color:var(--purple-d)}
+.mgrdrop span{display:block;color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:4px}
+.mgrdrop .mgrphotoinfo{color:var(--txt);font-weight:600}
+.mgrfields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.mgrfields .wide{grid-column:1/-1}
+.mgrcard label.f{margin-top:12px;font-size:12.5px}
+.mgrcard .in{padding:10px 11px;font-size:14px;min-height:43px}
+@media(max-width:520px){.mgrfields{grid-template-columns:1fr}}
+.mgrmeta{margin:13px 0 0;font-size:13px;line-height:1.6;color:var(--mut);overflow-wrap:anywhere}
+.mgrstatusrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.mgrstatus{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 6px;font-weight:700;font-size:13px;min-height:43px;color:var(--mut)}
+body.dark .mgrstatus{background:#211938}
+.mgrstatus.on.pending{background:#FFF3D6;border-color:#E8C766;color:#8A6100}
+.mgrstatus.on.approved{background:#E5F6EE;border-color:#7BD3A8;color:#0E7A4C}
+.mgrstatus.on.rejected{background:#FDECEC;border-color:#F3C2C4;color:#B42318}
+body.dark .mgrstatus.on.pending{background:#3A2E12;color:#F2C94C}
+body.dark .mgrstatus.on.approved{background:#123528;color:#5FD69E}
+body.dark .mgrstatus.on.rejected{background:#3A1D2B;color:#FF9AA5}
+.mgrhint{margin:9px 0 0;color:var(--mut);font-size:12.5px;line-height:1.6}
+.mgrrow{margin-top:12px;align-items:center}
+.mgrrow .btn.primary{flex:none;min-width:0}
+.mgrdirty{color:var(--purple-d);font-weight:700;font-size:12.5px}
 .pinwrap{max-width:400px}
 .pinrow{position:relative;display:block;margin-top:7px}
 .pinrow .pininput{margin-top:0}
@@ -693,7 +751,8 @@ const SPONSOR_CONFIG={
   /* Example booking — copy this shape, remove the comment marks, edit, redeploy:
   {slot:"home-hero",sponsor:"Sharma Electronics",status:"approved",startDate:"2026-12-21",endDate:"2026-12-27",
    title:"Sharma Electronics — Festive Sale",text:"TVs, fridges and washing machines at wholesale prices.",
-   cta:"Visit our website →",url:"https://example.com",imageEmoji:"🛍️"},
+   cta:"Visit our website →",url:"https://example.com",imageEmoji:"🛍️",
+   image:"https://example.com/banner.jpg"},  (image = photo URL or data URL from Owner Admin export; optional)
   (status must be "approved" to render; pending/rejected stay hidden)
   */
  ],
@@ -2534,7 +2593,7 @@ document.addEventListener("keydown",e=>{
    external ad calls, no errors. Ads never gate a core tool.
    ===================================================================== */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
  del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let sponsorStats=LS.get("toolkit_sponsor_stats_v1",{});          /* all-time totals per slot */
 let sponsorDaily=LS.get("toolkit_sponsor_daily_v1",{});          /* per-day: {"YYYY-MM-DD":{slot:{impressions,clicks}}} */
@@ -2606,7 +2665,7 @@ function bookingsFor(slotId){return effectiveBookings()
  .filter(b=>b.slot===slotId&&b.enabled!==false)
  .sort((a,b)=>String(a.startDate||"").localeCompare(String(b.startDate||"")))}
 /* Owner approval only: pending/rejected bookings NEVER render publicly. */
-const isApproved=b=>String((b&&b.status)||"pending").toLowerCase()==="approved"&&/^https?:\/\//i.test(String((b&&b.url)||""));
+const isApproved=b=>String((b&&b.status)||"pending").toLowerCase()==="approved"&&/^https:\/\//i.test(String((b&&b.url)||""));
 function liveBooking(slotId){return bookingsFor(slotId).find(b=>isApproved(b)&&bookingState(b)==="live")}
 function nextBooking(slotId){return bookingsFor(slotId).find(b=>isApproved(b)&&bookingState(b)==="upcoming")}
 function slotStatus(slot){
@@ -2627,23 +2686,48 @@ function creativeFor(slot){
  const day=Math.floor(Date.now()/86400000);
  return ads[(base+sponsorRotation+day)%ads.length];
 }
-function sponsorCardHTML(slotId,variant){
+/* Photo dimensions per slot: uploads are cover-cropped to these. */
+const SLOT_DIMS={"home-hero":[1200,400],"tool-workspace":[1200,300],
+ "processing":[800,400],"post-download":[800,400],"sticky-bottom":[200,200],
+ "section-divider":[1200,250],"dashboard-sidebar":[600,600],"footer-banner":[1200,200]};
+function validImageSrc(v){
+ const img=String(v||"").trim();
+ return (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img)
+  ||/^https:\/\/\S+$/i.test(img))?img:"";
+}
+function sponsorCardHTML(slotId,variant,creative,preview){
  const slot=slotById(slotId);
- if(!slot||!slot.enabled||isPro())return "";
- const c=creativeFor(slot);
- const cta='<a class="adcta" href="'+esc(c.url)+'" data-sponsor-click="'+slot.id+'" '+
-  (c.url.startsWith("#")?'':'target="_blank" rel="sponsored noopener"')+'>'+esc(c.cta)+'</a>';
+ if(!slot||!slot.enabled||(isPro()&&!preview))return "";
+ const c=creative||creativeFor(slot);
+ const img=validImageSrc(c.image);
+ const dims=SLOT_DIMS[slot.id]||[1200,400];
+ const ctaHref=preview?"#":c.url;
+ const cta='<a class="adcta" href="'+esc(ctaHref)+'"'+
+  (preview?' tabindex="-1" aria-hidden="true"'
+   :' data-sponsor-click="'+slot.id+'" '+(c.url.startsWith("#")?'':'target="_blank" rel="sponsored noopener"'))+
+  ">"+esc(c.cta)+"</a>";
+ const slotAttr=preview?"":' data-sponsor-slot="'+slot.id+'"';
  if(variant==="slim"){
-  return '<div class="sponsor sponsor-slim" data-sponsor-slot="'+slot.id+'"><div class="sponsor-in">'+
-   '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+'</div>'+
-   '<div class="adtext"><span class="adlabel">Sponsored</span><h3>'+esc(c.title)+'</h3></div>'+cta+
-   (slot.id==="sticky-bottom"?'<button type="button" class="stickyclose" data-sticky-close aria-label="Dismiss sponsored banner">✕</button>':"")+
+  return '<div class="sponsor sponsor-slim"'+slotAttr+'><div class="sponsor-in">'+
+   (img?'<img class="adthumb" src="'+esc(img)+'" alt="">'
+       :'<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+"</div>")+
+   '<div class="adtext"><span class="adlabel">Sponsored</span><h3>'+esc(c.title)+"</h3></div>"+cta+
+   (!preview&&slot.id==="sticky-bottom"?'<button type="button" class="stickyclose" data-sticky-close aria-label="Dismiss sponsored banner">✕</button>':"")+
    "</div></div>";
  }
+ if(img){
+  /* Photo banner: cover image, text overlay, Sponsored label on top. */
+  return '<div class="sponsor sponsor-photo'+(variant==="side"?" sponsor-side":"")+'"'+slotAttr+">"+
+   '<img class="adphoto" src="'+esc(img)+'" alt="'+esc(c.sponsor||c.title||"Sponsor")+
+   '" style="aspect-ratio:'+dims[0]+"/"+dims[1]+'">'+
+   '<div class="adphoto-shade" aria-hidden="true"></div>'+
+   '<span class="adlabel">Sponsored</span>'+
+   '<div class="adphoto-text"><h3>'+esc(c.title)+"</h3><p>"+esc(c.text)+"</p>"+cta+"</div></div>";
+ }
  const inner='<span class="adlabel">Sponsored</span><div class="sponsor-in">'+
-  '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+'</div>'+
-  '<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.text)+'</p>'+cta+"</div></div>";
- return '<div class="sponsor'+(variant==="side"?" sponsor-side":"")+'" data-sponsor-slot="'+slot.id+'">'+inner+"</div>";
+  '<div class="adicon" aria-hidden="true">'+esc(c.imageEmoji||"📣")+"</div>"+
+  "<div><h3>"+esc(c.title)+"</h3><p>"+esc(c.text)+"</p>"+cta+"</div></div>";
+ return '<div class="sponsor'+(variant==="side"?" sponsor-side":"")+'"'+slotAttr+">"+inner+"</div>";
 }
 function bumpStat(slotId,field){
  if(!sponsorStats[slotId])sponsorStats[slotId]={impressions:0,clicks:0};
@@ -2791,6 +2875,7 @@ function enquiryTemplate(slotId){
   "Slot: "+plan.name+" ("+usd(plan.day)+"/day · "+usd(plan.week)+"/week · "+usd(plan.month)+"/month)\n"+
   "Business name: \nDays: \nStart date: \n"+
   "Website / redirect link: \nAd title: \nOne-line text: \nButton label: \n"+
+  "Photo: I will send the banner image here in Telegram\n"+
   "Founding sponsor (first 3 days free): yes/no\n"+
   "I understand no slot goes live until you approve it.";
 }
@@ -3184,7 +3269,7 @@ async function decryptPrivate(){
   meta:data.meta&&typeof data.meta==="object"?data.meta:{}};
 }
 function stripBookingsStorage(){
- LS.set("toolkit_admin_bookings_v1",adminBookings.map(b=>{
+ return LS.set("toolkit_admin_bookings_v1",adminBookings.map(b=>{
   const copy=Object.assign({},b);delete copy.notes;delete copy.price;return copy;
  }));
 }
@@ -3264,6 +3349,7 @@ function vaultLockDocuments(){
 function lockAdmin(){
  adminBookings.forEach(b=>{if(b){delete b.notes;delete b.price}});
  adminUnlocked=false;adminKeySuccess=false;adminEditId=null;adminConfirmKey="";
+ if(typeof clearMgrDrafts==="function")clearMgrDrafts();
  adminSecurityMode="";secNotice=null;
  if(pendingRecovery&&(pendingRecovery.context==="change"||pendingRecovery.context==="regen"))
   pendingRecovery=null;
@@ -3338,19 +3424,22 @@ function cleanBooking(raw){
     redirect URL — without one it is held at Pending, never shown. */
  let status=String(raw.status||"pending").toLowerCase();
  if(status!=="approved"&&status!=="rejected")status="pending";
- if(status==="approved"&&!/^https?:\/\/\S+$/i.test(url))status="pending";
+ if(status==="approved"&&!/^https:\/\/\S+$/i.test(url))status="pending";
+ const image=validImageSrc(raw.image);
+ const imageOk=image.startsWith("data:")?image.length<=380000:true;
  return{id:raw.id?String(raw.id):"bk_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
   slot:slot,sponsor:String(raw.sponsor||"").slice(0,80),title:String(raw.title||"").slice(0,120),
   text:String(raw.text||"").slice(0,200),cta:String(raw.cta||"Visit website →").slice(0,40),
   url:url,status:status,startDate:start,endDate:end,
   price:Math.max(0,+raw.price||0),notes:String(raw.notes||"").slice(0,200),
-  imageEmoji:String(raw.imageEmoji||"📣").slice(0,4)};
+  imageEmoji:String(raw.imageEmoji||"📣").slice(0,4),
+  image:imageOk?image:""};
 }
 function applyAdminBookings(msg){
  /* Public fields in plain storage (ads must render); notes/price only
     inside the encrypted private blob. */
  syncBookingPrivate();
- stripBookingsStorage();
+ const stored=stripBookingsStorage();
  persistPrivate();
  const res=$("#sponsorResult");if(res)res.innerHTML="";
  refreshMonetization();
@@ -3358,6 +3447,7 @@ function applyAdminBookings(msg){
  if($("#sheet")&&$("#sheet").classList.contains("open"))showToolSponsor();
  renderDash();
  if(msg)toast(msg);
+ return stored;
 }
 function slotAdminStatus(slot){
  const all=bookingsFor(slot.id),live=liveBooking(slot.id),next=nextBooking(slot.id);
@@ -3618,16 +3708,402 @@ function docsGateHTML(title){
    :"<b>Key not set yet — create one.</b> This key will guard your documents, Sponsor Stats and Owner Admin on this device, each unlocked separately.")+"</p>"+
   keyGateFormHTML("docs")+"</div>";
 }
+/* ---------- Sponsor Slots Manager (Owner Admin, after key login) ----------
+   One screen, one column/card per slot (all 8). The owner uploads the
+   sponsor photo + text + redirect link manually per slot. Drafts live in
+   memory only until Save; saved bookings go to adminBookings (public
+   fields + photo data URL in localStorage, price/notes encrypted in the
+   vault). Only Approved + in-date + https URL renders publicly. */
+let mgrDrafts={},mgrDirty=new Set(),mgrScrollSlot="",mgrConfirmDel="";
+const MGR_PHOTO_CAP=250*1024;              /* per-photo cap after compression */
+const MGR_TOTAL_WARN=4*1024*1024;          /* warn when photos pass ~4 MB */
+function clearMgrDrafts(){mgrDrafts={};mgrDirty=new Set();mgrConfirmDel=""}
+function mgrVariant(slotId){
+ return slotId==="sticky-bottom"||slotId==="footer-banner"?"slim"
+  :slotId==="dashboard-sidebar"?"side":"";
+}
+function mgrBlank(slotId){
+ return{id:"",slot:slotId,sponsor:"",title:"",text:"",cta:"Visit website →",
+  url:"",status:"pending",startDate:todayKey(),days:7,price:"",notes:"",
+  imageEmoji:"📣",photo:"",imageUrl:"",src:"new"};
+}
+function mgrDraftFrom(b,slotId){
+ const d=mgrBlank(slotId);
+ d.id=b.id||"";d.sponsor=b.sponsor||"";d.title=b.title||"";d.text=b.text||"";
+ d.cta=b.cta||"Visit website →";d.url=b.url||"";
+ d.status=String(b.status||"pending").toLowerCase();
+ d.startDate=b.startDate||todayKey();d.days=bookingDays(b);
+ d.price=b.price||"";d.notes=b.notes||"";d.imageEmoji=b.imageEmoji||"📣";
+ d.src=b._src||"admin";
+ const img=String(b.image||"");
+ if(img.startsWith("data:"))d.photo=img;else if(img)d.imageUrl=img;
+ /* An expired booking is prefilled as a renewal: starts today, Pending
+    until the owner approves it again. */
+ if(bookingState(b)==="expired"){d.startDate=todayKey();d.status="pending"}
+ return d;
+}
+function mgrDraft(slotId){
+ if(mgrDrafts[slotId])return mgrDrafts[slotId];
+ const all=bookingsFor(slotId);
+ const pick=liveBooking(slotId)
+  ||all.find(b=>String(b.status||"pending").toLowerCase()==="pending"&&bookingState(b)!=="expired")
+  ||nextBooking(slotId)
+  ||all.filter(b=>bookingState(b)==="expired").slice(-1)[0]
+  ||all[0]||null;
+ mgrDrafts[slotId]=pick?mgrDraftFrom(pick,slotId):mgrBlank(slotId);
+ return mgrDrafts[slotId];
+}
+const mgrImage=d=>(d.photo||String(d.imageUrl||"").trim());
+const dataUrlBytes=s=>s?Math.max(0,Math.round((String(s).length-String(s).indexOf(",")-1)*3/4)):0;
+function mgrPhotoTotal(){
+ let total=0;const seen=new Set();
+ adminBookings.forEach(b=>{const img=String((b&&b.image)||"");
+  if(img.startsWith("data:")){total+=dataUrlBytes(img);seen.add(b.id)}});
+ Object.values(mgrDrafts).forEach(d=>{
+  if(d.photo&&mgrDirty.has(d.slot))total+=dataUrlBytes(d.photo)});
+ return total;
+}
+function mgrPreviewHTML(slot,d){
+ const creative={sponsor:d.sponsor,title:d.title||"Your headline here",
+  text:d.text||"One line about the sponsor's offer shows here.",
+  cta:d.cta||"Visit website →",url:d.url||"#",imageEmoji:d.imageEmoji||"📣",
+  image:mgrImage(d)};
+ return sponsorCardHTML(slot.id,mgrVariant(slot.id),creative,true);
+}
+function mgrMetaText(slot,d){
+ const days=Math.min(365,Math.max(1,+d.days||1));
+ const start=/^\d{4}-\d{2}-\d{2}$/.test(d.startDate)?d.startDate:todayKey();
+ const end=addDaysKey(start,days-1),plan=planBySlot(slot.id);
+ const state=bookingState({startDate:start,endDate:end});
+ const overlap=effectiveBookings().find(b=>b.slot===slot.id&&b.id!==d.id&&isApproved(b)&&
+  b.startDate<=end&&b.endDate>=start);
+ return fmtDayShort(start)+" → "+fmtDayShort(end)+" · "+days+(days===1?" day":" days")+
+  " · list price "+usd(priceFor(plan,days).total)+
+  (d.status!=="approved"?" · "+d.status+" — hidden, house card shows"
+   :state==="live"?" · approved · visible today"
+   :state==="upcoming"?" · approved · house card until start":" · already ended")+
+  (overlap?" · ⚠ overlaps "+(overlap.sponsor||overlap.title)+" ("+
+   fmtDayShort(overlap.startDate)+" → "+fmtDayShort(overlap.endDate)+")":"");
+}
+function mgrCardHTML(slot){
+ const plan=planBySlot(slot.id),d=mgrDraft(slot.id),st=slotAdminStatus(slot);
+ const today=(sponsorDaily[todayKey()]||{})[slot.id]||{impressions:0,clicks:0};
+ const dims=SLOT_DIMS[slot.id]||[1200,400];
+ const dirty=mgrDirty.has(slot.id);
+ const field=(name,label,val,opts)=>{
+  opts=opts||{};
+  return '<label class="f mgrf'+(opts.wide?" wide":"")+'">'+label+
+   '<input class="in" data-mgr-field="'+name+'" aria-label="'+esc(plan.name+" "+label)+'" value="'+esc(val)+'"'+
+   (opts.type?' type="'+opts.type+'"':"")+(opts.ph?' placeholder="'+esc(opts.ph)+'"':"")+
+   (opts.extra||"")+"></label>";
+ };
+ const statusBtn=(value,label)=>'<button type="button" class="mgrstatus'+
+  (d.status===value?" on "+value:"")+'" data-mgr-status="'+value+'" aria-pressed="'+
+  (d.status===value)+'">'+label+"</button>";
+ const photoInfo=d.photo
+  ?"✓ Photo uploaded · "+fmtB(dataUrlBytes(d.photo))+" · shown as banner cover"
+  :d.imageUrl?"Photo from image URL below":"No photo yet — icon + text style shows";
+ return '<section class="mgrcard'+(dirty?" dirty":"")+'" data-mgr-card="'+slot.id+'" aria-label="'+esc(plan.name)+' manager">'+
+  '<div class="mgrhead"><div><h4>'+esc(plan.name)+'</h4>'+
+  '<p>'+usd(plan.day)+'/day · '+usd(plan.week)+'/week · '+usd(plan.month)+'/month</p></div>'+
+  '<span class="adminbadge '+st.state+'">'+st.badge+"</span></div>"+
+  '<p class="mgrwho">'+esc(st.who)+" · "+esc(st.detail)+"</p>"+
+  '<p class="mgrstats">Today: <b>'+today.impressions+"</b> impressions · <b>"+today.clicks+
+  "</b> clicks · CTR "+ctrText(today.impressions,today.clicks)+"</p>"+
+  '<p class="mgrpvlabel">Live preview — exactly how visitors see this slot</p>'+
+  '<div class="mgrpreview" data-mgr-preview>'+mgrPreviewHTML(slot,d)+"</div>"+
+  '<p class="mgrplace">'+esc(plan.size)+"</p>"+
+  '<div class="mgrdrop" data-mgr-drop tabindex="0" role="button" aria-label="Upload sponsor photo for '+esc(plan.name)+'">'+
+  "<b>⬆ Upload sponsor photo</b><span>Tap to choose, or drag &amp; drop an image here. "+
+  "Auto-resized to "+dims[0]+"×"+dims[1]+" and compressed under 250 KB on this device.</span>"+
+  '<span class="mgrphotoinfo" data-mgr-photoinfo>'+esc(photoInfo)+"</span></div>"+
+  '<input type="file" accept="image/*" data-mgr-file hidden aria-label="Sponsor photo file for '+esc(plan.name)+'">'+
+  '<div class="btnrow mgrrow"><button class="btn small danger" type="button" data-mgr-removephoto'+
+  (d.photo?"":" hidden")+">Remove photo</button></div>"+
+  field("imageUrl","…or photo image URL (https://)",d.imageUrl,{wide:true,ph:"https://example.com/banner.jpg",extra:' inputmode="url" autocomplete="off"'})+
+  '<div class="mgrfields">'+
+  field("sponsor","Sponsor name",d.sponsor,{ph:"e.g. Sharma Electronics"})+
+  field("imageEmoji","Icon (if no photo)",d.imageEmoji,{extra:' maxlength="4"'})+
+  field("title","Headline",d.title,{wide:true,ph:"e.g. Festive Sale — up to 40% off"})+
+  field("text","Description",d.text,{wide:true,ph:"One line about the offer"})+
+  field("cta","Button text",d.cta,{ph:"Visit website →"})+
+  field("price","Price paid ($)",d.price,{type:"number",ph:"0",extra:' min="0" step="0.01" inputmode="decimal"'})+
+  field("url","Redirect link — where taps go (https://)",d.url,{wide:true,ph:"https://sponsor-website.com",extra:' inputmode="url" autocomplete="off"'})+
+  field("startDate","Start date",d.startDate,{type:"date"})+
+  field("days","Days",d.days,{type:"number",extra:' min="1" max="365" inputmode="numeric"'})+
+  field("notes","Private note (encrypted, never published)",d.notes,{wide:true,ph:"Telegram contact, payment…"})+
+  "</div>"+
+  '<p class="mgrmeta" data-mgr-meta>'+esc(mgrMetaText(slot,d))+"</p>"+
+  '<div class="mgrstatusrow" role="group" aria-label="Approval status for '+esc(plan.name)+'">'+
+  statusBtn("pending","◷ Pending")+statusBtn("approved","✓ Approved")+statusBtn("rejected","✕ Rejected")+"</div>"+
+  '<p class="mgrhint">Only <b>Approved</b> + in-date + https link ever shows to visitors. '+
+  "Pending / Rejected stay hidden — house card fills the slot.</p>"+
+  '<p class="adminerr" data-mgr-err role="alert"></p>'+
+  '<div class="btnrow mgrrow"><button class="btn primary small" type="button" data-mgr-save>Save this slot</button>'+
+  (d.id&&adminBookings.some(b=>b.id===d.id)
+   ?'<button class="btn small danger" type="button" data-mgr-delete>'+
+    (mgrConfirmDel===slot.id?"Tap again to delete":"Delete")+"</button>":"")+
+  '<span class="mgrdirty" data-mgr-dirty>'+(dirty?"● Unsaved changes":"")+"</span></div>"+
+  "</section>";
+}
+function mgrSummaryHTML(){
+ const live=SPONSOR_CONFIG.slots.filter(s=>liveBooking(s.id)).length;
+ const pending=effectiveBookings().filter(b=>
+  String(b.status||"pending").toLowerCase()==="pending"&&bookingState(b)!=="expired").length;
+ const total=mgrPhotoTotal();
+ return '<div class="mgrsummary" id="mgrTop">'+
+  '<div class="mgrsumstats"><span><b>'+live+"/8</b> slots live today</span>"+
+  "<span><b>"+pending+"</b> pending approval"+(pending===1?"":"s")+"</span>"+
+  "<span><b>"+(8-live)+"</b> house card / open</span>"+
+  '<span id="mgrUnsaved"><b>'+mgrDirty.size+"</b> unsaved</span>"+
+  "<span>Photos on device: <b>"+fmtB(total)+"</b></span></div>"+
+  '<button class="btn primary small mgrSaveAll" type="button"'+(mgrDirty.size?"":" disabled")+
+  ">Save all slots"+(mgrDirty.size?" ("+mgrDirty.size+")":"")+"</button></div>"+
+  (total>MGR_TOTAL_WARN
+   ?'<p class="mgrwarn" role="alert">⚠ Sponsor photos total '+fmtB(total)+
+    " on this device (over ~4 MB). Browser storage may fill up — remove a photo or use image URLs for some slots, and Export soon.</p>"
+   :"");
+}
+function mgrHTML(){
+ return "<h3 style='margin-top:28px'>Sponsor Slots Manager — all 8 slots, one screen</h3>"+
+  '<p class="sub">You upload everything manually here, slot by slot: <b>photo, headline, text, button, redirect link, dates and price</b>. '+
+  "The preview updates as you type. Nothing goes live until you set <b>Approved</b> and Save. "+
+  "Saved changes apply instantly on this device; use <b>Publish</b> below to push them to all visitors.</p>"+
+  mgrSummaryHTML()+
+  '<div class="mgrgrid">'+SPONSOR_CONFIG.slots.map(mgrCardHTML).join("")+"</div>"+
+  '<div class="btnrow"><button class="btn primary mgrSaveAll" type="button" style="flex:none"'+
+  (mgrDirty.size?"":" disabled")+">Save all slots"+(mgrDirty.size?" ("+mgrDirty.size+" unsaved)":"")+"</button></div>";
+}
+function mgrCardEl(slotId){return document.querySelector('[data-mgr-card="'+slotId+'"]')}
+function mgrSetErr(slotId,msg){
+ const card=mgrCardEl(slotId),err=card&&card.querySelector("[data-mgr-err]");
+ if(err)err.textContent=msg||"";
+}
+function mgrRefreshCardUI(slotId){
+ const slot=slotById(slotId),d=mgrDraft(slotId),card=mgrCardEl(slotId);
+ if(!card||!slot)return;
+ const pv=card.querySelector("[data-mgr-preview]");
+ if(pv)pv.innerHTML=mgrPreviewHTML(slot,d);
+ const meta=card.querySelector("[data-mgr-meta]");
+ if(meta)meta.textContent=mgrMetaText(slot,d);
+ const dirty=mgrDirty.has(slotId);
+ card.classList.toggle("dirty",dirty);
+ const dirtyEl=card.querySelector("[data-mgr-dirty]");
+ if(dirtyEl)dirtyEl.textContent=dirty?"● Unsaved changes":"";
+ card.querySelectorAll("[data-mgr-status]").forEach(b=>{
+  const on=b.dataset.mgrStatus===d.status;
+  b.className="mgrstatus"+(on?" on "+d.status:"");
+  b.setAttribute("aria-pressed",String(on));
+ });
+ const info=card.querySelector("[data-mgr-photoinfo]");
+ if(info)info.textContent=d.photo
+  ?"✓ Photo uploaded · "+fmtB(dataUrlBytes(d.photo))+" · shown as banner cover"
+  :d.imageUrl?"Photo from image URL below":"No photo yet — icon + text style shows";
+ const rm=card.querySelector("[data-mgr-removephoto]");
+ if(rm)rm.hidden=!d.photo;
+ const un=$("#mgrUnsaved");
+ if(un)un.innerHTML="<b>"+mgrDirty.size+"</b> unsaved";
+ $$(".mgrSaveAll").forEach(b=>{
+  b.disabled=!mgrDirty.size;
+  b.textContent="Save all slots"+(mgrDirty.size?" ("+mgrDirty.size+")":"");
+ });
+}
+function mgrMarkDirty(slotId){mgrDirty.add(slotId);mgrRefreshCardUI(slotId)}
+function mgrValidate(d){
+ if(!String(d.sponsor||"").trim())return "Add the sponsor's name for this slot.";
+ if(!String(d.title||"").trim())return "Add a headline for this slot.";
+ const url=String(d.url||"").trim();
+ if(url&&!/^https:\/\/\S+$/i.test(url))
+  return "Redirect link must start with https:// (the sponsor's website).";
+ if(d.status==="approved"&&!/^https:\/\/\S+$/i.test(url))
+  return "⚠ Approved slots need a redirect link (https://…) — add where taps should go, or keep it Pending.";
+ const imgUrl=String(d.imageUrl||"").trim();
+ if(imgUrl&&!/^https:\/\/\S+$/i.test(imgUrl))
+  return "Photo image URL must start with https:// — or upload the photo instead.";
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d.startDate))return "Pick a start date.";
+ if(d.photo&&dataUrlBytes(d.photo)>MGR_PHOTO_CAP)
+  return "Photo is over 250 KB after compression — upload a smaller image.";
+ return "";
+}
+/* Mutates adminBookings only (no render) so Save-all can batch. */
+function mgrCollect(slotId){
+ const d=mgrDraft(slotId);
+ const booking=cleanBooking({id:d.id||("slot_"+slotId),slot:slotId,
+  sponsor:String(d.sponsor||"").trim(),title:String(d.title||"").trim(),
+  text:String(d.text||"").trim(),cta:String(d.cta||"").trim()||"Visit website →",
+  url:String(d.url||"").trim(),status:d.status,startDate:d.startDate,
+  days:Math.min(365,Math.max(1,+d.days||1)),price:d.price,
+  notes:String(d.notes||"").trim(),imageEmoji:String(d.imageEmoji||"").trim()||"📣",
+  image:mgrImage(d)});
+ if(!booking)return null;
+ const i=adminBookings.findIndex(b=>b.id===booking.id);
+ if(i>=0)adminBookings[i]=booking;else adminBookings.push(booking);
+ return booking;
+}
+function mgrSave(slotId){
+ const d=mgrDraft(slotId),err=mgrValidate(d);
+ if(err){mgrSetErr(slotId,err);toast("⚠ "+planBySlot(slotId).name+": fix the highlighted slot first");return false}
+ const booking=mgrCollect(slotId);
+ if(!booking){mgrSetErr(slotId,"Could not save this slot — check the fields.");return false}
+ delete mgrDrafts[slotId];mgrDirty.delete(slotId);mgrConfirmDel="";
+ mgrScrollSlot=slotId;
+ const ok=applyAdminBookings(booking.status==="approved"
+  ?"✓ Approved & saved — "+booking.sponsor+" on "+planBySlot(slotId).name+" (this device; Publish for everyone)"
+  :"Saved as "+booking.status+" — hidden until you approve it ✓");
+ if(ok===false)toast("⚠ Saved in memory but browser storage is full — remove a photo, then Save again");
+ return true;
+}
+function mgrSaveAll(){
+ const slots=[...mgrDirty];
+ if(!slots.length){toast("No unsaved slot changes");return}
+ let firstBad="";
+ slots.forEach(slotId=>{
+  const err=mgrValidate(mgrDraft(slotId));
+  mgrSetErr(slotId,err);
+  if(err&&!firstBad)firstBad=slotId;
+ });
+ if(firstBad){
+  const card=mgrCardEl(firstBad);
+  if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  toast("⚠ Fix "+planBySlot(firstBad).name+" first — nothing was saved");
+  return;
+ }
+ slots.forEach(slotId=>{mgrCollect(slotId);delete mgrDrafts[slotId];mgrDirty.delete(slotId)});
+ mgrConfirmDel="";mgrScrollSlot="";
+ const ok=applyAdminBookings("✓ All "+slots.length+" slot(s) saved on this device — Publish below for all visitors");
+ if(ok===false)toast("⚠ Browser storage is full — remove a photo, then Save all again");
+ const top=$("#mgrTop");if(top)top.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* Compress/resize an uploaded photo client-side: cover-crop to the slot
+   dimensions, JPEG quality stepped down until under the 250 KB cap. */
+async function mgrProcessPhoto(slotId,file){
+ const dims=SLOT_DIMS[slotId]||[1200,400];
+ if(!file||!/^image\//.test(file.type||""))
+  throw new Error("That file is not an image — choose a JPG, PNG or WebP photo.");
+ let bmp=null;
+ try{bmp=await createImageBitmap(file)}catch(e){}
+ let img=bmp,url="";
+ if(!img){
+  url=URL.createObjectURL(file);
+  img=await new Promise((res,rej)=>{
+   const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;
+  }).catch(()=>{throw new Error("Could not read that image — try a JPG or PNG.")});
+ }
+ const iw=img.width,ih=img.height;
+ if(!iw||!ih)throw new Error("Could not read that image — try a JPG or PNG.");
+ const scale=Math.max(dims[0]/iw,dims[1]/ih);
+ const sw=dims[0]/scale,sh=dims[1]/scale,sx=(iw-sw)/2,sy=(ih-sh)/2;
+ let best="";
+ for(const f of[1,.85,.7,.55,.42]){
+  const w=Math.max(80,Math.round(dims[0]*f)),h=Math.max(40,Math.round(dims[1]*f));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const cx=cv.getContext("2d");
+  cx.fillStyle="#ffffff";cx.fillRect(0,0,w,h);
+  cx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+  for(const q of[.82,.72,.62,.52,.42]){
+   const out=cv.toDataURL("image/jpeg",q);
+   if(!best||out.length<best.length)best=out;
+   if(dataUrlBytes(out)<=MGR_PHOTO_CAP){
+    if(url)URL.revokeObjectURL(url);
+    if(bmp&&bmp.close)bmp.close();
+    return out;
+   }
+  }
+ }
+ if(url)URL.revokeObjectURL(url);
+ if(bmp&&bmp.close)bmp.close();
+ if(best&&dataUrlBytes(best)<=MGR_PHOTO_CAP)return best;
+ throw new Error("Photo could not be compressed under 250 KB — try a smaller or simpler image.");
+}
+function bindManager(){
+ $$("[data-mgr-card]").forEach(card=>{
+  const slotId=card.dataset.mgrCard;
+  card.querySelectorAll("[data-mgr-field]").forEach(inp=>{
+   const apply=()=>{
+    const d=mgrDraft(slotId),name=inp.dataset.mgrField;
+    d[name]=(name==="days"||name==="price")?inp.value:inp.value;
+    mgrSetErr(slotId,"");
+    mgrMarkDirty(slotId);
+   };
+   inp.addEventListener("input",apply);
+   inp.addEventListener("change",apply);
+  });
+  const fileInp=card.querySelector("[data-mgr-file]");
+  const drop=card.querySelector("[data-mgr-drop]");
+  const takeFile=async file=>{
+   if(!file)return;
+   mgrSetErr(slotId,"");
+   const info=card.querySelector("[data-mgr-photoinfo]");
+   if(info)info.textContent="Compressing photo…";
+   try{
+    const dataUrl=await mgrProcessPhoto(slotId,file);
+    const d=mgrDraft(slotId);d.photo=dataUrl;
+    mgrMarkDirty(slotId);
+    toast("✓ Photo ready for "+planBySlot(slotId).name+" ("+fmtB(dataUrlBytes(dataUrl))+") — Save the slot to apply");
+   }catch(e){
+    mgrRefreshCardUI(slotId);
+    mgrSetErr(slotId,e.message||"Photo upload failed.");
+   }
+  };
+  if(drop&&fileInp){
+   drop.addEventListener("click",()=>fileInp.click());
+   drop.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInp.click()}
+   });
+   ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{
+    e.preventDefault();drop.classList.add("over")}));
+   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{
+    e.preventDefault();drop.classList.remove("over")}));
+   drop.addEventListener("drop",e=>{
+    const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    takeFile(f);
+   });
+   fileInp.addEventListener("change",()=>{
+    takeFile(fileInp.files&&fileInp.files[0]);fileInp.value="";
+   });
+  }
+  const rm=card.querySelector("[data-mgr-removephoto]");
+  if(rm)rm.onclick=()=>{
+   const d=mgrDraft(slotId);d.photo="";
+   mgrMarkDirty(slotId);toast("Photo removed — Save the slot to apply");
+  };
+  card.querySelectorAll("[data-mgr-status]").forEach(b=>{
+   b.onclick=()=>{
+    const d=mgrDraft(slotId),status=b.dataset.mgrStatus;
+    if(d.status===status)return;
+    const wasClean=!mgrDirty.has(slotId);
+    d.status=status;mgrSetErr(slotId,"");
+    /* Quick approve/reject: a clean, already-saved slot applies at once;
+       a card with unsaved edits waits for Save so nothing half-applies. */
+    if(wasClean&&d.id&&adminBookings.some(x=>x.id===d.id)){
+     mgrDirty.add(slotId);mgrSave(slotId);return;
+    }
+    mgrMarkDirty(slotId);
+   };
+  });
+  const save=card.querySelector("[data-mgr-save]");
+  if(save)save.onclick=()=>mgrSave(slotId);
+  const del=card.querySelector("[data-mgr-delete]");
+  if(del)del.onclick=()=>{
+   const d=mgrDraft(slotId);
+   if(mgrConfirmDel!==slotId){
+    mgrConfirmDel=slotId;del.textContent="Tap again to delete";return;
+   }
+   adminBookings=adminBookings.filter(b=>b.id!==d.id);
+   delete mgrDrafts[slotId];mgrDirty.delete(slotId);mgrConfirmDel="";
+   mgrScrollSlot=slotId;
+   applyAdminBookings("Slot cleared — house card fills "+planBySlot(slotId).name+" ✓");
+  };
+  /* Preview taps must never navigate or count as sponsor clicks. */
+  card.addEventListener("click",e=>{
+   if(e.target.closest("[data-mgr-preview] a"))e.preventDefault();
+  });
+ });
+ $$(".mgrSaveAll").forEach(b=>b.onclick=mgrSaveAll);
+}
+
 function adminHTML(){
  if(!adminUnlocked)return adminPinHTML();
- const today=sponsorDaily[todayKey()]||{};
- const slotRows=SPONSOR_CONFIG.slots.map(slot=>{
-  const st=slotAdminStatus(slot),s=today[slot.id]||{impressions:0,clicks:0};
-  return '<div class="adminslot"><div class="adminslot-main"><b>'+esc(planBySlot(slot.id).name)+"</b>"+
-   "<span>"+esc(st.who)+" · "+esc(st.detail)+"</span>"+
-   '<span class="adminstats">Today: <b>'+s.impressions+"</b> impressions · <b>"+s.clicks+"</b> clicks · CTR "+ctrText(s.impressions,s.clicks)+"</span></div>"+
-   '<span class="adminbadge '+st.state+'">'+st.badge+"</span></div>";
- }).join("");
  const bookings=effectiveBookings().slice()
   .sort((a,b)=>String(a.startDate).localeCompare(String(b.startDate)));
  const bookingRows=bookings.length?bookings.map(b=>{
@@ -3646,55 +4122,34 @@ function adminHTML(){
    '<span class="adminbadge '+state+'">'+state+"</span> "+esc(planBySlot(b.slot).name)+" · "+
    fmtDayShort(b.startDate)+" → "+fmtDayShort(b.endDate)+" ("+days+(days===1?" day":" days")+")"+
    (b.price?" · "+usd(b.price)+" paid":"")+"</span>"+
-   "<span>“"+esc(b.title)+"” → "+(b.url?esc(b.url):"<b>⚠ no redirect URL — cannot be approved</b>")+"</span>"+
+   "<span>"+(b.image?"🖼 Photo · ":"")+"“"+esc(b.title)+"” → "+(b.url?esc(b.url):"<b>⚠ no redirect URL — cannot be approved</b>")+"</span>"+
    (b.notes?"<span>Note: "+esc(b.notes)+"</span>":"")+
    '</div><div class="adminacts">'+acts+"</div></div>";
- }).join(""):'<div class="empty">No bookings yet — house ads fill every slot. Add your first sponsor below.</div>';
- const editing=adminEditId?adminBookings.find(b=>b.id===adminEditId):null;
- const f=editing||{slot:"home-hero",sponsor:"",title:"",text:"",cta:"Visit website →",url:"",status:"pending",startDate:todayKey(),price:"",notes:"",imageEmoji:"📣"};
- const fDays=editing?bookingDays(editing):7;
+ }).join(""):'<div class="empty">No bookings yet — house ads fill every slot. Add your first sponsor in the Slots Manager above.</div>';
  return "<h2>Owner Admin</h2>"+
-  '<p class="sub">Sponsors message you on Telegram (@siddharth_benagi) — there is no online booking. Add them here as <b>Pending</b>, then <b>Approve</b> when ready: only approved bookings with a redirect URL ever show publicly. Changes apply instantly on this device; private notes/prices stay encrypted. See Publish below for all visitors.</p>'+
+  '<p class="sub">Sponsors message you on Telegram (@siddharth_benagi) — there is no online booking. Add them in the <b>Sponsor Slots Manager</b> below as <b>Pending</b>, then <b>Approve</b> when ready: only approved bookings with a redirect URL ever show publicly. Changes apply instantly on this device; private notes/prices stay encrypted. See Publish below for all visitors.</p>'+
   (adminKeySuccess?keySuccessHTML():"")+
   '<div class="btnrow" style="margin-top:0"><button class="btn small" id="adminLockBtn" type="button">🔒 Lock admin</button>'+
   '<button class="btn small" id="adminChangePin" type="button">Change key</button></div>'+
-  securityPanelHTML()+
-  "<h3 style='margin-top:26px'>Slots today · "+fmtDay(todayKey())+"</h3>"+slotRows+
-  "<h3 style='margin-top:30px' id='adminFormTitle'>"+(editing?"Edit booking":"Add a booking")+"</h3>"+
-  '<form id="adminForm" autocomplete="off"><div class="adminform">'+
-  '<label class="f">Slot<select class="in" id="adSlot" aria-label="Slot">'+AD_PLANS.map(p=>'<option value="'+p.slot+'"'+(p.slot===f.slot?" selected":"")+">"+esc(p.name)+" — "+usd(p.day)+"/day</option>").join("")+"</select></label>"+
-  '<label class="f">Sponsor name<input class="in" id="adSponsor" aria-label="Sponsor name" value="'+esc(f.sponsor)+'" placeholder="e.g. Sharma Electronics"></label>'+
-  '<label class="f">Headline<input class="in" id="adTitle" aria-label="Headline" value="'+esc(f.title)+'" placeholder="e.g. Festive Sale — up to 40% off"></label>'+
-  '<label class="f">Icon emoji<input class="in" id="adEmoji" aria-label="Icon emoji" value="'+esc(f.imageEmoji||"📣")+'" maxlength="4"></label>'+
-  '<label class="f wide">Description<input class="in" id="adText" aria-label="Description" value="'+esc(f.text)+'" placeholder="One line about the offer"></label>'+
-  '<label class="f">Button text<input class="in" id="adCta" aria-label="Button text" value="'+esc(f.cta)+'" placeholder="Visit website →"></label>'+
-  '<label class="f">Redirect URL<input class="in" id="adUrl" aria-label="Redirect URL" value="'+esc(f.url)+'" placeholder="https://…" inputmode="url"></label>'+
-  '<label class="f">Start date<input class="in" id="adStart" aria-label="Start date" type="date" value="'+esc(f.startDate||todayKey())+'"></label>'+
-  '<label class="f">Days<input class="in" id="adDays" aria-label="Days" type="number" min="1" max="365" value="'+fDays+'" inputmode="numeric"></label>'+
-  '<label class="f">Approval status<select class="in" id="adStatus" aria-label="Approval status">'+
-   ["pending","approved","rejected"].map(x=>'<option value="'+x+'"'+(String(f.status||"pending").toLowerCase()===x?" selected":"")+">"+x.charAt(0).toUpperCase()+x.slice(1)+(x==="pending"?" — hidden until you approve":x==="approved"?" — live on its dates":" — never shown")+"</option>").join("")+"</select></label>"+
-  '<label class="f">Price paid ($)<input class="in" id="adPrice" aria-label="Price paid in US dollars" type="number" min="0" step="0.01" value="'+esc(f.price)+'" placeholder="0" inputmode="decimal"></label>'+
-  '<label class="f">Notes (private, encrypted on this device)<input class="in" id="adNotes" aria-label="Notes" value="'+esc(f.notes)+'" placeholder="Telegram contact, payment…"></label>'+
-  "</div>"+
-  '<div class="booktotal" id="adSummary" aria-live="polite"></div>'+
-  '<p class="adminerr" id="adErr" role="alert"></p>'+
-  '<div class="btnrow"><button class="btn primary" type="submit">'+(editing?"Save changes":"Add booking")+"</button>"+
-  (editing?'<button class="btn" id="adCancelEdit" type="button">Cancel edit</button>':"")+"</div></form>"+
+  mgrHTML()+
   "<h3 style='margin-top:30px'>Bookings ("+bookings.length+")</h3>"+bookingRows+
   "<h3 style='margin-top:30px'>Publish for all visitors</h3>"+
   '<div class="checkcard"><h3>How publishing works — honestly</h3><ol>'+
   "<li><b>This device:</b> bookings you add here are saved in this browser and change the slots <b>instantly on this device only</b>.</li>"+
   "<li><b>Everyone:</b> ToolKit is a static site with no server, so other visitors still see the published config until it is updated.</li>"+
-  "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are encrypted on this device and left out of the export.</li>"+
+  "<li><b>To publish:</b> tap <b>Export config</b> and send the copied/downloaded JSON to Muse to push to GitHub — or paste it into <code>SPONSOR_CONFIG</code> yourself via the GitHub edit link below. Private notes and price paid are encrypted on this device and left out of the export. Sponsor photos <b>are</b> included (as data URLs) so they publish with the config.</li>"+
   "</ol></div>"+
   '<div class="btnrow"><button class="btn primary" id="adminExportCopy" type="button">Export config (copy JSON)</button>'+
   '<button class="btn" id="adminExportDl" type="button">Download JSON</button>'+
   '<a class="btn adminlink" href="'+ADMIN_GITHUB_EDIT+'" target="_blank" rel="noopener">Edit on GitHub ↗</a></div>'+
+  '<p class="sub" style="margin-top:10px">Export size right now: <b>'+fmtB(exportConfigJSON().length)+
+  "</b> (includes sponsor photos). Send the JSON to Muse to push live, or paste it into SPONSOR_CONFIG via GitHub.</p>"+
   '<label class="f">Import config — paste exported JSON<textarea class="in" id="adminImportText" aria-label="Import config JSON" placeholder=\'{"bookings":[…]}\'></textarea></label>'+
   '<p class="adminerr" id="adminImportErr" role="alert"></p>'+
   '<div class="btnrow"><button class="btn" id="adminImportBtn" type="button">'+(adminConfirmKey==="import"?"Tap again — replace this device’s bookings":"Import config")+"</button>"+
   '<button class="btn danger" id="adminResetBtn" type="button">'+(adminConfirmKey==="reset"?"Tap again — remove this device’s bookings":"Reset to defaults")+"</button></div>"+
-  '<p class="sub" style="margin-top:12px">Reset removes only bookings saved on this device; the published config and your key stay untouched.</p>';
+  '<p class="sub" style="margin-top:12px">Reset removes only bookings saved on this device; the published config and your key stay untouched.</p>'+
+  securityPanelHTML();
 }
 function exportConfigJSON(){
  const cfg=Object.assign({},SPONSOR_CONFIG,{bookings:effectiveBookings().map(b=>{
@@ -3887,62 +4342,16 @@ function bindAdmin(){
  if(lockBtn)lockBtn.onclick=()=>{lockAdmin();renderDash();toast("Owner Admin locked 🔒")};
  const changePin=$("#adminChangePin");
  if(changePin)changePin.onclick=()=>{adminSecurityMode="change";secNotice=null;renderDash();const panel=$("#securityPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"})};
- const form=$("#adminForm");
- if(form){
-  const summary=()=>{
-   const slot=$("#adSlot").value,start=$("#adStart").value||todayKey();
-   const days=Math.min(365,Math.max(1,+$("#adDays").value||1));
-   const end=addDaysKey(start,days-1),plan=planBySlot(slot);
-   const state=bookingState({startDate:start,endDate:end});
-   const overlap=effectiveBookings().find(b=>b.slot===slot&&b.id!==adminEditId&&isApproved(b)&&
-    b.startDate<=end&&b.endDate>=start);
-   const fstatus=$("#adStatus")?$("#adStatus").value:"pending";
-   $("#adSummary").innerHTML="<b>"+fmtDayShort(start)+" → "+fmtDayShort(end)+"</b> · "+days+(days===1?" day":" days")+
-    "<span>"+esc(plan.name)+" · list price "+usd(priceFor(plan,days).total)+" · goes "+state+
-    (fstatus!=="approved"?" · "+fstatus+" — hidden, house card shows":state==="live"?" (approved · visible today)":state==="upcoming"?" (approved · house card until then)":" (already ended)")+
-    (overlap?"<br>⚠ Overlaps "+esc(overlap.sponsor||overlap.title)+" ("+fmtDayShort(overlap.startDate)+" → "+fmtDayShort(overlap.endDate)+") — on shared days the earliest start wins.":"")+
-    "</span>";
-  };
-  ["adSlot","adStart","adDays","adStatus"].forEach(id=>{$("#"+id).addEventListener("input",summary);$("#"+id).addEventListener("change",summary)});
-  summary();
-  form.onsubmit=e=>{
-   e.preventDefault();
-   const err=$("#adErr");
-   const raw={id:adminEditId||"",slot:$("#adSlot").value,sponsor:$("#adSponsor").value.trim(),
-    title:$("#adTitle").value.trim(),text:$("#adText").value.trim(),cta:$("#adCta").value.trim(),
-    url:$("#adUrl").value.trim(),status:$("#adStatus").value,startDate:$("#adStart").value,
-    days:Math.min(365,Math.max(1,+$("#adDays").value||1)),
-    price:$("#adPrice").value,notes:$("#adNotes").value.trim(),imageEmoji:$("#adEmoji").value.trim()||"📣"};
-   if(!raw.sponsor)return err.textContent="Add the sponsor’s name.";
-   if(!raw.title)return err.textContent="Add a headline for the card.";
-   if(raw.status==="approved"&&!/^https?:\/\/\S+$/i.test(raw.url))
-    return err.textContent="⚠ Approved bookings need a redirect URL (https://…) — add the sponsor’s website link, or save as Pending.";
-   if(raw.url&&!/^https?:\/\/\S+$/i.test(raw.url))
-    return err.textContent="Redirect URL must start with https:// (the sponsor’s website).";
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate))return err.textContent="Pick a start date.";
-   const booking=cleanBooking(raw);
-   if(adminEditId){
-    const i=adminBookings.findIndex(b=>b.id===adminEditId);
-    if(i>=0)adminBookings[i]=booking;else adminBookings.push(booking);
-    adminEditId=null;applyAdminBookings("Booking updated ("+booking.status+") — slots refreshed ✓");
-   }else{
-    adminBookings.push(booking);
-    applyAdminBookings(booking.status==="approved"
-     ?"Approved ✓ "+booking.sponsor+" on "+planBySlot(booking.slot).name
-     :"Saved as "+booking.status+" — hidden until you approve it ✓");
-   }
-  };
-  const cancelEdit=$("#adCancelEdit");
-  if(cancelEdit)cancelEdit.onclick=()=>{adminEditId=null;renderDash()};
- }
+ bindManager();
  const setStatus=(key,status)=>{
   const src=effectiveBookings().find(x=>bookingKey(x)===key);if(!src)return;
-  if(status==="approved"&&!/^https?:\/\/\S+$/i.test(String(src.url||""))){
+  if(status==="approved"&&!/^https:\/\/\S+$/i.test(String(src.url||""))){
    toast("⚠ No redirect URL — edit the booking and add the sponsor’s website first");return;}
   const i=adminBookings.findIndex(x=>bookingKey(x)===key);
   const updated=cleanBooking(Object.assign({},src,{status:status}));
   if(!updated)return;
   if(i>=0)adminBookings[i]=updated;else adminBookings.push(updated);
+  delete mgrDrafts[updated.slot];mgrDirty.delete(updated.slot);
   adminConfirmKey="";
   applyAdminBookings(status==="approved"
    ?"✓ Approved — "+(updated.sponsor||updated.title)+" goes live on its dates"
@@ -3951,8 +4360,10 @@ function bindAdmin(){
  $$("[data-admin-approve]").forEach(b=>b.onclick=()=>setStatus(b.dataset.adminApprove,"approved"));
  $$("[data-admin-reject]").forEach(b=>b.onclick=()=>setStatus(b.dataset.adminReject,"rejected"));
  $$("[data-admin-edit]").forEach(b=>b.onclick=()=>{
-  adminEditId=b.dataset.adminEdit;adminConfirmKey="";renderDash();
-  const t=$("#adminFormTitle");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+  const src=adminBookings.find(x=>x.id===b.dataset.adminEdit);if(!src)return;
+  mgrDrafts[src.slot]=mgrDraftFrom(Object.assign({},src,{_src:"admin"}),src.slot);
+  mgrDirty.delete(src.slot);adminConfirmKey="";mgrScrollSlot=src.slot;renderDash();
+  toast("Loaded into the "+planBySlot(src.slot).name+" card above — edit photo, text & link, then Save");
  });
  $$("[data-admin-dup]").forEach(b=>b.onclick=()=>{
   const src=adminBookings.find(x=>x.id===b.dataset.adminDup);if(src)duplicateBooking(src);
@@ -3963,7 +4374,9 @@ function bindAdmin(){
  $$("[data-admin-del]").forEach(b=>b.onclick=()=>{
   const id=b.dataset.adminDel;
   if(adminConfirmKey!=="del:"+id){adminConfirmKey="del:"+id;renderDash();return}
+  const gone=adminBookings.find(x=>x.id===id);
   adminBookings=adminBookings.filter(x=>x.id!==id);
+  if(gone){delete mgrDrafts[gone.slot];mgrDirty.delete(gone.slot)}
   if(adminEditId===id)adminEditId=null;
   adminConfirmKey="";applyAdminBookings("Booking deleted — house card fills the slot ✓");
  });
@@ -3987,16 +4400,20 @@ function bindAdmin(){
   if(list.length&&!cleaned.length){err.textContent="No valid bookings in that JSON (check slot ids, headlines and URLs).";return}
   if(adminBookings.length&&adminConfirmKey!=="import"){adminConfirmKey="import";renderDash();
    const t=$("#adminImportText");if(t)t.value=JSON.stringify(parsed);return}
-  adminBookings=cleaned;adminEditId=null;adminConfirmKey="";
+  adminBookings=cleaned;adminEditId=null;adminConfirmKey="";clearMgrDrafts();
   applyAdminBookings("Config imported — "+cleaned.length+" booking(s) on this device (only Approved ones show) ✓");
  };
  const resetBtn=$("#adminResetBtn");
  if(resetBtn)resetBtn.onclick=()=>{
   if(adminConfirmKey!=="reset"){adminConfirmKey="reset";renderDash();return}
-  adminBookings=[];adminEditId=null;adminConfirmKey="";
+  adminBookings=[];adminEditId=null;adminConfirmKey="";clearMgrDrafts();
   applyAdminBookings("Reset done — published defaults restored ✓");
  };
  bindSecurity();
+ if(mgrScrollSlot){
+  const card=mgrCardEl(mgrScrollSlot);mgrScrollSlot="";
+  if(card)card.scrollIntoView({block:"start"});
+ }
 }
 
 /* ---------- wire monetization UI ---------- */
