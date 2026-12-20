@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Text Kit Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f6; --surface:#ffffff; --surface2:#f4f7fa; --ink:#17212b; --muted:#6b7a89;
+    --line:#dde5ec; --accent:#2481cc; --accent-ink:#ffffff; --good:#0e9f6e; --bad:#e03131;
+    --radius:16px; --shadow:0 1px 2px rgba(23,33,43,.06),0 8px 24px rgba(23,33,43,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e1621; --surface:#17212b; --surface2:#1e2c3a; --ink:#f5f7fa; --muted:#8b9bab;
+      --line:#263645; --accent:#2ea6ff; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+
+  /* Hero */
+  .hero{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:6px 2px 16px}
+  .hero h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:800}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:52ch;line-height:1.45}
+  .hero-stats{display:flex;gap:8px;flex-wrap:wrap}
+  .hstat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center;box-shadow:var(--shadow)}
+  .hstat b{display:block;font-size:17px}
+  .hstat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+  /* Search + chips */
+  .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0 8px;margin:0 -4px}
+  .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:0 14px;box-shadow:var(--shadow)}
+  .search svg{flex:none;color:var(--muted)}
+  .search input{flex:1;border:0;outline:0;background:none;min-height:48px;font-size:16px;min-width:0}
+  .search input::placeholder{color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{min-height:38px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-size:14px;font-weight:600;color:var(--muted)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* Tool grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(5,1fr)}}
+  .card{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:118px;
+    transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent)}
+  .card:active{transform:scale(.98)}
+  .card.on{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  .tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:color-mix(in srgb,var(--c) 15%,var(--surface));color:var(--c)}
+  .card h3{margin:0;font-size:15px;line-height:1.25}
+  .card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
+  .empty-grid{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 0;font-size:15px}
+
+  /* Workspace */
+  .ws{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    margin-top:18px;padding:18px;scroll-margin-top:172px}
+  @media(min-width:640px){.ws{scroll-margin-top:126px}}
+  .ws-head{display:flex;gap:12px;align-items:flex-start}
+  .ws-head .tile{width:48px;height:48px;font-size:17px;border-radius:14px;flex:none}
+  .ws-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+  .ws-head p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+  .ws-head .spacer{flex:1}
+  .ghost{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface2);font-weight:600;font-size:13.5px;white-space:nowrap}
+  .ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .panes{display:grid;gap:14px;margin-top:16px}
+  @media(min-width:860px){.panes.two{grid-template-columns:1fr 1fr}}
+  .pane label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;
+    margin-bottom:7px;letter-spacing:.01em}
+  .pane label .meta{font-weight:500;color:var(--muted);font-size:12px}
+  textarea{width:100%;min-height:190px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--surface2);padding:13px 14px;font-size:15px;line-height:1.55;outline:0}
+  textarea:focus{border-color:var(--accent)}
+  textarea.out{background:var(--surface);border-style:dashed}
+  textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+  .rich{border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);padding:14px;
+    min-height:120px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+  .rich:empty::before{content:attr(data-ph);color:var(--muted)}
+
+  .opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+  .opts:empty{display:none}
+  .opt{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:40px}
+  .opt input[type="text"],.opt input[type="number"]{min-height:42px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--surface2);padding:8px 12px;font-size:15px;outline:0;min-width:0}
+  .opt input[type="text"]:focus,.opt input[type="number"]:focus{border-color:var(--accent)}
+  .opt select{min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);
+    padding:8px 10px;font-size:14.5px;font-weight:600;outline:0}
+  .opt input[type="range"]{width:150px;accent-color:var(--accent);min-height:40px}
+  .opt .val{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;min-width:2ch}
+  .check{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px 6px 8px;border:1.5px solid var(--line);
+    border-radius:10px;background:var(--surface2);font-size:14px;font-weight:600;cursor:pointer}
+  .check input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .act{min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--surface2);font-weight:700;font-size:14.5px}
+  .act:hover{border-color:var(--accent);color:var(--accent)}
+  .act.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .act.primary:hover{color:var(--accent-ink);filter:brightness(1.07)}
+
+  .result-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:16px;
+    border-top:1px solid var(--line)}
+  .result-bar .spacer{flex:1}
+  .rbtn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;font-weight:700;font-size:14.5px;
+    display:inline-flex;align-items:center;gap:8px}
+  .rbtn.copy{background:var(--good);color:#fff}
+  .rbtn.dl{background:var(--surface2);border:1.5px solid var(--line);color:var(--ink)}
+  .rbtn.tg{background:var(--accent);color:var(--accent-ink)}
+  .rbtn:disabled{opacity:.45;cursor:not-allowed}
+  .status{font-size:13.5px;color:var(--muted)}
+  .status.err{color:var(--bad);font-weight:600}
+  .status.ok{color:var(--good);font-weight:600}
+
+  /* Stats + keyword density */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .kw{margin-top:14px}
+  .kw h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .kw-row{display:grid;grid-template-columns:minmax(70px,1fr) 3fr auto;gap:10px;align-items:center;
+    padding:5px 0;font-size:14px}
+  .kw-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .kw-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .kw-row .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+
+  /* Diff + markdown */
+  .diff-line{padding:2px 8px;border-radius:6px;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+  .diff-add{background:color-mix(in srgb,var(--good) 18%,transparent)}
+  .diff-del{background:color-mix(in srgb,var(--bad) 16%,transparent);text-decoration:line-through;
+    text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+  .md h1{font-size:24px;margin:.4em 0}.md h2{font-size:20px;margin:.5em 0}.md h3{font-size:17px;margin:.5em 0}
+  .md p{margin:.5em 0}.md ul,.md ol{margin:.5em 0;padding-left:1.4em}
+  .md code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:.92em;
+    font-family:ui-monospace,Menlo,Consolas,monospace}
+  .md pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+  .md pre code{background:none;padding:0}
+  .md blockquote{margin:.6em 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+  .md a{color:var(--accent)}
+  .md hr{border:0;border-top:1px solid var(--line);margin:1em 0}
+
+  .meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+  .meter i{display:block;height:100%;border-radius:99px;transition:width .25s,background .25s}
+  .pw-big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(16px,4.4vw,22px);
+    font-weight:700;word-break:break-all;line-height:1.4}
+  .alt-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .alt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:40px;padding:8px 12px;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--surface);word-break:break-all;text-align:left}
+  .alt:hover{border-color:var(--accent)}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;
+    font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Every text tool,<br><span class="hl">one tap away.</span></h1>
+      <p>Count, convert, clean, encode and generate — 15 tools that run instantly on your device. Nothing you type is uploaded anywhere.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>15</b><span>Tools</span></div>
+      <div class="hstat"><b>0</b><span>Uploads</span></div>
+      <div class="hstat"><b>Free</b><span>Always</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" placeholder="Search tools… try “hash” or “case”" aria-label="Search tools" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Tool categories"></div>
+  </div>
+
+  <section class="grid" id="grid" aria-label="Text tools"></section>
+
+  <section class="ws" id="workspace" aria-live="off">
+    <div class="ws-head">
+      <div class="tile" id="wsTile">Aa</div>
+      <div>
+        <h2 id="wsTitle">Tool</h2>
+        <p id="wsDesc"></p>
+      </div>
+      <div class="spacer"></div>
+      <button class="ghost" id="sampleBtn" type="button">Try sample</button>
+      <button class="ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+
+    <div class="opts" id="opts"></div>
+    <div class="panes two" id="panes">
+      <div class="pane" id="paneA">
+        <label for="inputA"><span id="labelA">Your text</span><span class="meta" id="metaA"></span></label>
+        <textarea id="inputA" placeholder="Type or paste your text here…"></textarea>
+      </div>
+      <div class="pane" id="paneB" hidden>
+        <label for="inputB"><span id="labelB">Second text</span><span class="meta" id="metaB"></span></label>
+        <textarea id="inputB" placeholder="Paste the second version here…"></textarea>
+      </div>
+      <div class="pane" id="paneOut">
+        <label for="output"><span id="labelOut">Result</span><span class="meta" id="metaOut"></span></label>
+        <textarea id="output" class="out" readonly placeholder="Your result appears here instantly…"></textarea>
+      </div>
+    </div>
+    <div id="richWrap"></div>
+    <div class="actions" id="actions"></div>
+
+    <div class="result-bar">
+      <span class="status" id="status"></span>
+      <div class="spacer"></div>
+      <button class="rbtn tg" id="sendBtn" type="button" hidden>Send to bot</button>
+      <button class="rbtn dl" id="dlBtn" type="button">Download .txt</button>
+      <button class="rbtn copy" id="copyBtn" type="button">Copy result</button>
+    </div>
+  </section>
+
+  <p class="foot">Text Kit runs 100% on your device — close the tab and everything is gone.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Telegram WebApp ---------- */
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var inTelegram = !!(tg && tg.initData);
+function haptic(kind){
+  try{ if(tg && tg.HapticFeedback){
+    if(kind==="success") tg.HapticFeedback.notificationOccurred("success");
+    else tg.HapticFeedback.impactOccurred(kind||"light");
+  }}catch(e){}
+}
+function applyTelegramTheme(){
+  if(!tg) return;
+  var p = tg.themeParams || {}, r = document.documentElement.style;
+  if(p.bg_color) r.setProperty("--bg", p.bg_color);
+  if(p.secondary_bg_color) r.setProperty("--surface", p.secondary_bg_color);
+  if(p.text_color) r.setProperty("--ink", p.text_color);
+  if(p.hint_color) r.setProperty("--muted", p.hint_color);
+  if(p.button_color) r.setProperty("--accent", p.button_color);
+  if(p.button_text_color) r.setProperty("--accent-ink", p.button_text_color);
+  if(p.link_color && !p.button_color) r.setProperty("--accent", p.link_color);
+}
+if(tg){
+  try{ tg.ready(); tg.expand(); }catch(e){}
+  applyTelegramTheme();
+  try{ tg.onEvent("themeChanged", applyTelegramTheme); }catch(e){}
+}
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2200);
+}
+function wordsOf(s){ var m=s.trim().match(/\S+/g); return m?m:[]; }
+function linesOf(s){ return s.length? s.split(/\r\n|\r|\n/) : []; }
+function fmtTime(min){
+  if(min<1) return Math.max(1,Math.round(min*60))+" sec";
+  if(min<60) return (Math.round(min*10)/10)+" min";
+  return Math.floor(min/60)+" h "+Math.round(min%60)+" min";
+}
+function optVal(id){ var el=$(id); if(!el) return null;
+  return el.type==="checkbox" ? el.checked : el.value; }
+
+/* ---------- Tool definitions ---------- */
+var SAMPLE = "The quick brown fox jumps over the lazy dog. Good writing is clear thinking made visible — every word should earn its place.\n\nText tools save time: count words, fix casing, clean messy lines and encode data in seconds, right on your phone.";
+
+var TOOLS = [
+{ id:"counter", name:"Word Counter", cat:"Count & Clean", glyph:"123", color:"#2481cc",
+  desc:"Words, characters, sentences, reading time and keyword density — updated as you type.",
+  labelA:"Your text", sample:SAMPLE, live:true, hideOutput:false,
+  actions:[{label:"Analyze", primary:true, run:function(a){
+    var words=wordsOf(a), chars=a.length, noSpace=a.replace(/\s/g,"").length;
+    var sentences=(a.match(/[^.!?…]+[.!?…]+/g)||[]).length || (a.trim()?1:0);
+    var paras=a.trim()? a.trim().split(/\n\s*\n/).length : 0;
+    var lines=linesOf(a).filter(function(l){return l.trim();}).length;
+    var read=words.length/200, speak=words.length/130;
+    var avgLen=words.length? (words.join("").length/words.length):0;
+    var freq={};
+    words.forEach(function(w){ var k=w.toLowerCase().replace(/[^a-z0-9'-]/g,"");
+      if(k.length>3) freq[k]=(freq[k]||0)+1; });
+    var top=Object.keys(freq).map(function(k){return [k,freq[k]];})
+      .sort(function(x,y){return y[1]-x[1];}).slice(0,8);
+    var max=top.length?top[0][1]:1;
+    var stats=[["Words",words.length],["Characters",chars],["No spaces",noSpace],
+      ["Sentences",sentences],["Paragraphs",paras],["Lines",lines],
+      ["Reading time",fmtTime(read)],["Speaking time",fmtTime(speak)]];
+    var html='<div class="stats">'+stats.map(function(s){
+      return '<div class="stat"><b>'+esc(s[1])+'</b><span>'+esc(s[0])+'</span></div>';}).join("")+"</div>";
+    if(top.length){
+      html+='<div class="kw"><h4>Keyword density</h4>'+top.map(function(t){
+        var pct=words.length? (t[1]/words.length*100):0;
+        return '<div class="kw-row"><span>'+esc(t[0])+'</span><span class="kw-bar"><i style="width:'+
+          Math.round(t[1]/max*100)+'%"></i></span><span class="n">'+t[1]+"× · "+pct.toFixed(1)+"%</span></div>";
+      }).join("")+"</div>";
+    }
+    var text=stats.map(function(s){return s[0]+": "+s[1];}).join("\n")+
+      "\nAvg word length: "+avgLen.toFixed(1)+" chars"+
+      (top.length? "\n\nTop keywords:\n"+top.map(function(t){
+        return t[0]+" — "+t[1]+"× ("+(words.length?(t[1]/words.length*100):0).toFixed(1)+"%)";}).join("\n"):"");
+    return {text:text, html:html, status:words.length+" words · "+fmtTime(read)+" read"};
+  }}]},
+
+{ id:"case", name:"Case Converter", cat:"Convert", glyph:"Aa", color:"#7c5cff",
+  desc:"UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case and more.",
+  labelA:"Your text", sample:"hello world, this is Text Kit! it converts case in one tap.",
+  live:true,
+  actions:[
+    {label:"Title Case", primary:true, run:function(a){ return {text:a.toLowerCase().replace(/(^|\s|[("'])(\S)/g,function(m,p,c){return p+c.toUpperCase();})}; }},
+    {label:"UPPERCASE", run:function(a){ return {text:a.toUpperCase()}; }},
+    {label:"lowercase", run:function(a){ return {text:a.toLowerCase()}; }},
+    {label:"Sentence case", run:function(a){ return {text:a.toLowerCase().replace(/(^\s*\S|[.!?]\s+\S)/g,function(c){return c.toUpperCase();})}; }},
+    {label:"camelCase", run:function(a){ return {text:wordsOf(a.toLowerCase().replace(/[^a-z0-9\s]/g," "))
+      .map(function(w,i){return i? w.charAt(0).toUpperCase()+w.slice(1):w;}).join("")}; }},
+    {label:"PascalCase", run:function(a){ return {text:wordsOf(a.toLowerCase().replace(/[^a-z0-9\s]/g," "))
+      .map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join("")}; }},
+    {label:"snake_case", run:function(a){ return {text:wordsOf(a.toLowerCase().replace(/[^a-z0-9\s]/g," ")).join("_")}; }},
+    {label:"kebab-case", run:function(a){ return {text:wordsOf(a.toLowerCase().replace(/[^a-z0-9\s]/g," ")).join("-")}; }},
+    {label:"aLtErNaTiNg", run:function(a){ var i=0; return {text:a.split("").map(function(c){
+      return /[a-z]/i.test(c)? (i++%2? c.toUpperCase():c.toLowerCase()):c;}).join("")}; }},
+    {label:"Reverse text", run:function(a){ return {text:a.split("").reverse().join("")}; }}
+  ]},
+
+{ id:"clean", name:"Text Cleaner", cat:"Count & Clean", glyph:"✕␣", color:"#0e9f6e",
+  desc:"Remove extra spaces, duplicate lines, empty lines and stray whitespace.",
+  labelA:"Messy text", live:true,
+  sample:"  hello    world  \nhello    world\n\n\n  too   many     spaces here \nhello    world\nlast line   ",
+  actions:[
+    {label:"Clean everything", primary:true, run:function(a){
+      var seen={}, out=[];
+      linesOf(a).forEach(function(l){
+        var c=l.trim().replace(/[ \t]+/g," ");
+        if(c && !seen[c]){ seen[c]=1; out.push(c); }});
+      return {text:out.join("\n"), status:"Cleaned — "+out.length+" lines kept"}; }},
+    {label:"Extra spaces", run:function(a){ return {text:linesOf(a).map(function(l){
+      return l.trim().replace(/[ \t]+/g," ");}).join("\n")}; }},
+    {label:"Duplicate lines", run:function(a){ var seen={},out=[];
+      linesOf(a).forEach(function(l){ if(!seen[l]){seen[l]=1;out.push(l);} });
+      return {text:out.join("\n"), status:(linesOf(a).length-out.length)+" duplicates removed"}; }},
+    {label:"Empty lines", run:function(a){ return {text:linesOf(a).filter(function(l){
+      return l.trim();}).join("\n")}; }},
+    {label:"Trim each line", run:function(a){ return {text:linesOf(a).map(function(l){
+      return l.trim();}).join("\n")}; }},
+    {label:"Remove line breaks", run:function(a){ return {text:a.replace(/\s*\n\s*/g," ").trim()}; }},
+    {label:"Add line numbers", run:function(a){ return {text:linesOf(a).map(function(l,i){
+      return (i+1)+". "+l;}).join("\n")}; }}
+  ]},
+
+{ id:"sort", name:"Sort Lines", cat:"Count & Clean", glyph:"A↓Z", color:"#1098ad",
+  desc:"Sort lines A–Z, by length or number, reverse them, or shuffle.",
+  labelA:"One item per line", live:true,
+  sample:"banana\nApple\ncherry\n10 mangoes\n2 oranges\nkiwi",
+  actions:[
+    {label:"A → Z", primary:true, run:function(a){ return {text:linesOf(a).filter(Boolean)
+      .sort(function(x,y){return x.localeCompare(y,undefined,{sensitivity:"base"});}).join("\n")}; }},
+    {label:"Z → A", run:function(a){ return {text:linesOf(a).filter(Boolean)
+      .sort(function(x,y){return y.localeCompare(x,undefined,{sensitivity:"base"});}).join("\n")}; }},
+    {label:"By length", run:function(a){ return {text:linesOf(a).filter(Boolean)
+      .sort(function(x,y){return x.length-y.length;}).join("\n")}; }},
+    {label:"Numeric", run:function(a){ return {text:linesOf(a).filter(Boolean)
+      .sort(function(x,y){return (parseFloat(x)||0)-(parseFloat(y)||0);}).join("\n")}; }},
+    {label:"Reverse order", run:function(a){ return {text:linesOf(a).reverse().join("\n")}; }},
+    {label:"Shuffle", run:function(a){ var l=linesOf(a).filter(Boolean);
+      for(var i=l.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1));
+        var t=l[i];l[i]=l[j];l[j]=t; } return {text:l.join("\n")}; }}
+  ]},
+
+{ id:"diff", name:"Diff Checker", cat:"Count & Clean", glyph:"≠", color:"#e8590c",
+  desc:"Compare two versions line by line — additions in green, removals struck through.",
+  labelA:"Original", labelB:"Changed version", two:true, live:true,
+  sample:"Price: ₹499\nDelivery: 2 days\nWarranty: 1 year\nSupport: email only",
+  sampleB:"Price: ₹449\nDelivery: 2 days\nWarranty: 2 years\nSupport: WhatsApp + email\nFree installation",
+  actions:[{label:"Compare", primary:true, run:function(a,b){
+    var A=linesOf(a), B=linesOf(b), n=A.length, m=B.length;
+    var dp=[]; for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
+    for(i=n-1;i>=0;i--) for(var j=m-1;j>=0;j--)
+      dp[i][j]= A[i]===B[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]);
+    var html="", text=[], add=0, del=0, same=0; i=0; j=0;
+    while(i<n && j<m){
+      if(A[i]===B[j]){ html+='<div class="diff-line">  '+esc(A[i])+"</div>"; text.push("  "+A[i]); i++;j++;same++; }
+      else if(dp[i+1][j]>=dp[i][j+1]){ html+='<div class="diff-line diff-del">− '+esc(A[i])+"</div>"; text.push("- "+A[i]); i++;del++; }
+      else { html+='<div class="diff-line diff-add">+ '+esc(B[j])+"</div>"; text.push("+ "+B[j]); j++;add++; }
+    }
+    while(i<n){ html+='<div class="diff-line diff-del">− '+esc(A[i])+"</div>"; text.push("- "+A[i]); i++;del++; }
+    while(j<m){ html+='<div class="diff-line diff-add">+ '+esc(B[j])+"</div>"; text.push("+ "+B[j]); j++;add++; }
+    return {text:text.join("\n"), html:'<div class="rich" style="margin-top:14px">'+html+"</div>",
+      status:add+" added · "+del+" removed · "+same+" unchanged"};
+  }}]},
+
+{ id:"find", name:"Find & Replace", cat:"Count & Clean", glyph:"⇄", color:"#d6336c",
+  desc:"Replace every match at once — plain text or regex, case-sensitive if you want.",
+  labelA:"Your text", live:true,
+  sample:"The cat sat. Another cat ran. CAT naps all day.",
+  opts:function(){ return ''+
+    '<span class="opt">Find <input type="text" id="opt-find" value="cat" size="12" aria-label="Find"></span>'+
+    '<span class="opt">Replace with <input type="text" id="opt-repl" value="dog" size="12" aria-label="Replace with"></span>'+
+    '<label class="check"><input type="checkbox" id="opt-case"> Match case</label>'+
+    '<label class="check"><input type="checkbox" id="opt-regex"> Regex</label>'; },
+  actions:[{label:"Replace all", primary:true, run:function(a){
+    var find=optVal("opt-find")||"", repl=optVal("opt-repl")||"";
+    if(!find) return {text:a, status:"Type something to find"};
+    var flags="g"+(optVal("opt-case")?"":"i"), re;
+    try{ re=new RegExp(optVal("opt-regex")? find : find.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), flags); }
+    catch(e){ return {text:"", error:"Invalid regex: "+e.message}; }
+    var count=(a.match(re)||[]).length;
+    return {text:a.replace(re,repl), status:count+" replacement"+(count===1?"":"s")+" made"};
+  }}]},
+
+{ id:"json", name:"JSON Formatter", cat:"Developer", glyph:"{ }", color:"#f08c00",
+  desc:"Beautify, minify, validate and sort keys. Errors point at the exact problem.",
+  labelA:"JSON", mono:true, live:true,
+  sample:'{"name":"Text Kit","tools":15,"free":true,"platforms":["telegram","web"],"nested":{"runs":"on-device","uploads":0}}',
+  opts:function(){ return '<span class="opt">Indent <select id="opt-indent" aria-label="Indent">'+
+    '<option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></span>'; },
+  actions:[
+    {label:"Format", primary:true, run:function(a){ return jsonRun(a,"format"); }},
+    {label:"Minify", run:function(a){ return jsonRun(a,"minify"); }},
+    {label:"Sort keys A–Z", run:function(a){ return jsonRun(a,"sort"); }},
+    {label:"Validate only", run:function(a){ return jsonRun(a,"validate"); }}
+  ]},
+
+{ id:"base64", name:"Base64 Encode / Decode", cat:"Developer", glyph:"B64", color:"#7048e8",
+  desc:"Unicode-safe Base64 — emoji and Hindi text survive the round trip.",
+  labelA:"Text or Base64", live:true, sample:"Hello from Text Kit 👋 नमस्ते!",
+  actions:[
+    {label:"Encode", primary:true, run:function(a){
+      var bytes=new TextEncoder().encode(a), bin="";
+      bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+      return {text:btoa(bin), status:a.length+" chars → "+btoa(bin).length+" chars"}; }},
+    {label:"Decode", run:function(a){
+      try{ var bin=atob(a.trim().replace(/\s/g,""));
+        var bytes=Uint8Array.from(bin,function(c){return c.charCodeAt(0);});
+        return {text:new TextDecoder().decode(bytes), status:"Decoded ✓"};
+      }catch(e){ return {text:"", error:"That is not valid Base64"}; } }}
+  ]},
+
+{ id:"url", name:"URL Encode / Decode", cat:"Developer", glyph:"%20", color:"#1971c2",
+  desc:"Percent-encode links and query strings, or decode them back to readable text.",
+  labelA:"Text or URL", live:true, sample:"https://example.com/search?q=hubballi flats & price=₹50 lakh",
+  actions:[
+    {label:"Encode", primary:true, run:function(a){ return {text:encodeURIComponent(a)}; }},
+    {label:"Decode", run:function(a){ try{ return {text:decodeURIComponent(a.trim()), status:"Decoded ✓"}; }
+      catch(e){ return {text:"", error:"Malformed percent-encoding"}; } }},
+    {label:"Encode full URL", run:function(a){ return {text:encodeURI(a)}; }}
+  ]},
+
+{ id:"hash", name:"Hash Generator", cat:"Developer", glyph:"#", color:"#c2255c",
+  desc:"SHA-1, SHA-256 and SHA-512 fingerprints, computed locally with Web Crypto.",
+  labelA:"Text to hash", live:true, sample:"Text Kit",
+  actions:[{label:"Generate hashes", primary:true, run:function(a){
+    if(!window.crypto || !crypto.subtle)
+      return Promise.resolve({text:"", error:"Web Crypto needs a secure (HTTPS) page"});
+    var data=new TextEncoder().encode(a);
+    var algos=["SHA-1","SHA-256","SHA-512"];
+    return Promise.all(algos.map(function(algo){
+      return crypto.subtle.digest(algo,data).then(function(buf){
+        return algo+": "+Array.from(new Uint8Array(buf))
+          .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      });
+    })).then(function(lines){
+      return {text:lines.join("\n\n"), status:"SHA-256 is the one to use for checksums"};
+    });
+  }}]},
+
+{ id:"slug", name:"Slug Generator", cat:"Convert", glyph:"a-b", color:"#2b8a3e",
+  desc:"Turn titles into clean URL slugs — accents folded, symbols dropped. One per line.",
+  labelA:"Titles (one per line)", live:true,
+  sample:"10 Best Flats in Hubballi under ₹60 Lakh!\nCafé Résumé — Déjà Vu\n  Spaces   Everywhere  ",
+  actions:[{label:"Make slugs", primary:true, run:function(a){
+    return {text:linesOf(a).map(function(l){
+      return l.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+        .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+    }).join("\n")};
+  }}]},
+
+{ id:"markdown", name:"Markdown Preview", cat:"Convert", glyph:"M↓", color:"#364fc7",
+  desc:"Write Markdown, see it rendered live. Copy the source or download it as .txt.",
+  labelA:"Markdown", mono:true, live:true,
+  sample:"# Hello Text Kit\n\nWrite **bold**, *italic* and `code`.\n\n## Shopping list\n- Milk\n- Coffee\n- [Telegram](https://telegram.org)\n\n> Simplicity is the hardest feature.\n\n1. First\n2. Second",
+  actions:[{label:"Preview", primary:true, run:function(a){
+    return {text:a, html:'<div class="rich md" style="margin-top:14px">'+mdRender(a)+"</div>",
+      status:wordsOf(a).length+" words of Markdown"};
+  }}]},
+
+{ id:"password", name:"Password Generator", cat:"Generate", glyph:"***", color:"#a61e4d",
+  desc:"Strong random passwords from your device's secure random source. Never sent anywhere.",
+  labelA:"", noInput:true, live:true, sample:"",
+  opts:function(){ return ''+
+    '<span class="opt">Length <input type="range" id="opt-len" min="8" max="64" value="16" aria-label="Password length"><span class="val" id="opt-len-val">16</span></span>'+
+    '<label class="check"><input type="checkbox" id="opt-upper" checked> A–Z</label>'+
+    '<label class="check"><input type="checkbox" id="opt-lower" checked> a–z</label>'+
+    '<label class="check"><input type="checkbox" id="opt-digits" checked> 0–9</label>'+
+    '<label class="check"><input type="checkbox" id="opt-symbols" checked> !@#$</label>'+
+    '<label class="check"><input type="checkbox" id="opt-ambig"> Skip look-alikes (O0l1)</label>'; },
+  actions:[{label:"Generate new", primary:true, run:function(){
+    var len=parseInt(optVal("opt-len"),10)||16;
+    var pools="";
+    if(optVal("opt-upper")) pools+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if(optVal("opt-lower")) pools+="abcdefghijklmnopqrstuvwxyz";
+    if(optVal("opt-digits")) pools+="0123456789";
+    if(optVal("opt-symbols")) pools+="!@#$%^&*()-_=+[]{}<>?";
+    if(optVal("opt-ambig")) pools=pools.replace(/[O0l1I]/g,"");
+    if(!pools) return {text:"", error:"Pick at least one character type"};
+    function gen(){
+      var out="", buf=new Uint32Array(len);
+      crypto.getRandomValues(buf);
+      for(var i=0;i<len;i++) out+=pools[buf[i]%pools.length];
+      return out;
+    }
+    var main=gen(), alts=[gen(),gen(),gen(),gen()];
+    var entropy=Math.round(len*Math.log2(pools.length));
+    var pct=Math.min(100,entropy/128*100);
+    var label=entropy<50?"Weak":entropy<80?"Good":entropy<110?"Strong":"Excellent";
+    var color=entropy<50?"var(--bad)":entropy<80?"#f08c00":"var(--good)";
+    var html='<div class="rich" style="margin-top:14px"><div class="pw-big">'+esc(main)+'</div>'+
+      '<div class="meter"><i style="width:'+pct+'%;background:'+color+'"></i></div>'+
+      '<p style="margin:10px 0 0;color:var(--muted);font-size:13.5px">'+label+" · ~"+entropy+
+      " bits of entropy · tap an alternative to use it</p>"+
+      '<div class="alt-list">'+alts.map(function(p){
+        return '<button type="button" class="alt" data-pw="'+esc(p)+'">'+esc(p)+"</button>";}).join("")+
+      "</div></div>";
+    return {text:main, html:html, status:label+" password · "+len+" characters"};
+  }}]},
+
+{ id:"lorem", name:"Lorem Ipsum", cat:"Generate", glyph:"¶", color:"#5f3dc4",
+  desc:"Placeholder paragraphs, sentences or words for mockups and layouts.",
+  labelA:"", noInput:true, live:true, sample:"",
+  opts:function(){ return ''+
+    '<span class="opt">Amount <input type="range" id="opt-count" min="1" max="20" value="3" aria-label="Amount"><span class="val" id="opt-count-val">3</span></span>'+
+    '<span class="opt"><select id="opt-unit" aria-label="Unit"><option value="paragraphs">Paragraphs</option>'+
+    '<option value="sentences">Sentences</option><option value="words">Words</option></select></span>'+
+    '<label class="check"><input type="checkbox" id="opt-start" checked> Start with “Lorem ipsum…”</label>'; },
+  actions:[{label:"Generate", primary:true, run:function(){
+    var BANK=("lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor "+
+      "incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud "+
+      "exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure "+
+      "in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint "+
+      "occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum").split(" ");
+    function pick(){ return BANK[Math.floor(Math.random()*BANK.length)]; }
+    function sentence(first){
+      var n=6+Math.floor(Math.random()*10), w=[];
+      for(var i=0;i<n;i++) w.push(pick());
+      if(first) w=["Lorem","ipsum","dolor","sit","amet"].concat(w.slice(5));
+      w[0]=w[0].charAt(0).toUpperCase()+w[0].slice(1);
+      return w.join(" ")+".";
+    }
+    var count=parseInt(optVal("opt-count"),10)||3, unit=optVal("opt-unit"), start=optVal("opt-start");
+    var text="";
+    if(unit==="words"){
+      var w=[]; for(var i=0;i<count;i++) w.push(pick());
+      if(start) w=["lorem","ipsum","dolor","sit","amet"].slice(0,count).concat(w.slice(5));
+      text=w.join(" ");
+    } else if(unit==="sentences"){
+      var s=[]; for(var j=0;j<count;j++) s.push(sentence(start&&j===0));
+      text=s.join(" ");
+    } else {
+      var p=[];
+      for(var k=0;k<count;k++){ var ss=[], n2=3+Math.floor(Math.random()*4);
+        for(var q=0;q<n2;q++) ss.push(sentence(start&&k===0&&q===0));
+        p.push(ss.join(" ")); }
+      text=p.join("\n\n");
+    }
+    return {text:text, status:wordsOf(text).length+" words generated"};
+  }}]},
+
+{ id:"repeat", name:"Text Repeater", cat:"Generate", glyph:"×N", color:"#e67700",
+  desc:"Repeat any text up to 200 times — for testing, filling or fun.",
+  labelA:"Text to repeat", live:true, sample:"Text Kit! ",
+  opts:function(){ return ''+
+    '<span class="opt">Times <input type="range" id="opt-times" min="1" max="200" value="10" aria-label="Repeat count"><span class="val" id="opt-times-val">10</span></span>'+
+    '<span class="opt">Between <select id="opt-sep" aria-label="Separator"><option value="none">Nothing</option>'+
+    '<option value="space">Space</option><option value="newline">New line</option><option value="comma">Comma</option></select></span>'; },
+  actions:[{label:"Repeat", primary:true, run:function(a){
+    var times=parseInt(optVal("opt-times"),10)||1;
+    var sep={none:"",space:" ",newline:"\n",comma:", "}[optVal("opt-sep")]||"";
+    if(!a) return {text:"", status:"Type something to repeat"};
+    var out=new Array(times).fill(a).join(sep);
+    return {text:out, status:out.length.toLocaleString()+" characters total"};
+  }}]}
+];
+
+function jsonRun(a, mode){
+  var indent=optVal("opt-indent");
+  var space=indent==="tab"?"\t":parseInt(indent,10)||2;
+  var data;
+  try{ data=JSON.parse(a); }
+  catch(e){ return {text:"", error:"Invalid JSON — "+e.message}; }
+  if(mode==="validate")
+    return {text:JSON.stringify(data,null,space), status:"Valid JSON ✓", ok:true};
+  if(mode==="minify")
+    return {text:JSON.stringify(data), status:"Minified to "+JSON.stringify(data).length+" chars", ok:true};
+  if(mode==="sort"){
+    var sortDeep=function(v){
+      if(Array.isArray(v)) return v.map(sortDeep);
+      if(v&&typeof v==="object"){ var o={};
+        Object.keys(v).sort().forEach(function(k){ o[k]=sortDeep(v[k]); }); return o; }
+      return v;
+    };
+    return {text:JSON.stringify(sortDeep(data),null,space), status:"Keys sorted A–Z ✓", ok:true};
+  }
+  return {text:JSON.stringify(data,null,space), status:"Valid JSON ✓ formatted", ok:true};
+}
+
+function mdRender(src){
+  var blocks=[], code=[];
+  src=src.replace(/```([\s\S]*?)```/g,function(m,c){
+    code.push("<pre><code>"+esc(c.replace(/^\n/,""))+"</code></pre>");
+    return "\u0001"+(code.length-1)+"\u0001";
+  });
+  function inline(s){
+    s=esc(s);
+    s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+    s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s;
+  }
+  var lines=src.split("\n"), html="", list=null;
+  function closeList(){ if(list){ html+="</"+list+">"; list=null; } }
+  lines.forEach(function(line){
+    var t=line.trim(), m;
+    if(/^\u0001\d+\u0001$/.test(t)){ closeList(); html+=code[parseInt(t.slice(1),10)]; return; }
+    if(!t){ closeList(); return; }
+    if(m=t.match(/^(#{1,3})\s+(.*)/)){ closeList();
+      html+="<h"+m[1].length+">"+inline(m[2])+"</h"+m[1].length+">"; return; }
+    if(/^(-{3,}|\*{3,})$/.test(t)){ closeList(); html+="<hr>"; return; }
+    if(m=t.match(/^>\s?(.*)/)){ closeList(); html+="<blockquote>"+inline(m[1])+"</blockquote>"; return; }
+    if(m=t.match(/^[-*]\s+(.*)/)){ if(list!=="ul"){closeList();html+="<ul>";list="ul";}
+      html+="<li>"+inline(m[1])+"</li>"; return; }
+    if(m=t.match(/^\d+[.)]\s+(.*)/)){ if(list!=="ol"){closeList();html+="<ol>";list="ol";}
+      html+="<li>"+inline(m[1])+"</li>"; return; }
+    closeList(); html+="<p>"+inline(t)+"</p>";
+  });
+  closeList();
+  return html || '<p style="color:var(--muted)">Start typing Markdown to see the preview…</p>';
+}
+
+/* ---------- App state + rendering ---------- */
+var CATS=["All","Count & Clean","Convert","Developer","Generate"];
+var state={tool:TOOLS[0], cat:"All", query:"", action:0};
+var lastOutput="";
+
+function renderChips(){
+  $("chips").innerHTML=CATS.map(function(c){
+    return '<button type="button" role="tab" class="chip'+(state.cat===c?" on":"")+
+      '" data-cat="'+esc(c)+'">'+esc(c)+"</button>";
+  }).join("");
+}
+function renderGrid(){
+  var q=state.query.toLowerCase();
+  var list=TOOLS.filter(function(t){
+    return (state.cat==="All"||t.cat===state.cat) &&
+      (!q || (t.name+" "+t.desc+" "+t.cat).toLowerCase().indexOf(q)>-1);
+  });
+  $("grid").innerHTML=list.length? list.map(function(t){
+    return '<button type="button" class="card'+(state.tool.id===t.id?" on":"")+'" data-tool="'+t.id+
+      '" style="--c:'+t.color+'"><span class="tile">'+esc(t.glyph)+"</span><h3>"+esc(t.name)+
+      "</h3><p>"+esc(t.desc)+"</p></button>";
+  }).join("") : '<div class="empty-grid">No tool matches “'+esc(state.query)+'” — try “case”, “hash” or “sort”.</div>';
+}
+
+function selectTool(tool, scroll){
+  state.tool=tool; state.action=0;
+  $("wsTile").textContent=tool.glyph;
+  $("wsTile").style.setProperty("--c",tool.color);
+  $("wsTitle").textContent=tool.name;
+  $("wsDesc").textContent=tool.desc;
+  $("labelA").textContent=tool.labelA||"Your text";
+  $("labelB").textContent=tool.labelB||"Second text";
+  $("paneA").hidden=!!tool.noInput;
+  $("paneB").hidden=!tool.two;
+  $("panes").className="panes"+(tool.noInput?"":" two");
+  $("inputA").className=tool.mono?"mono":"";
+  $("output").className="out"+(tool.mono||tool.id==="hash"?" mono":"");
+  $("sampleBtn").hidden=!!tool.noInput;
+  $("opts").innerHTML=tool.opts? tool.opts() : "";
+  $("actions").innerHTML=tool.actions.map(function(act,i){
+    return '<button type="button" class="act'+(act.primary?" primary":"")+'" data-action="'+i+'">'+
+      esc(act.label)+"</button>";
+  }).join("");
+  bindOpts();
+  renderGrid();
+  run(state.action);
+  if(scroll) $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function bindOpts(){
+  ["opt-len","opt-count","opt-times"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener("input",function(){
+      var v=$(id+"-val"); if(v) v.textContent=el.value; scheduleRun();
+    });
+  });
+  $("opts").querySelectorAll("input,select").forEach(function(el){
+    if(el.type==="range") return;
+    el.addEventListener("input",scheduleRun);
+    el.addEventListener("change",scheduleRun);
+  });
+}
+
+var runSeq=0;
+function run(actionIdx){
+  var tool=state.tool, act=tool.actions[actionIdx||0];
+  if(!act) return;
+  state.action=actionIdx||0;
+  var seq=++runSeq;
+  var result;
+  try{ result=act.run($("inputA").value, $("inputB").value); }
+  catch(e){ result={text:"", error:e.message}; }
+  Promise.resolve(result).then(function(r){
+    if(seq!==runSeq) return;
+    r=r||{text:""};
+    lastOutput=r.text||"";
+    $("output").value=lastOutput;
+    $("richWrap").innerHTML=r.html||"";
+    var st=$("status");
+    st.textContent=r.error||r.status||"";
+    st.className="status"+(r.error?" err":(r.ok?" ok":""));
+    $("metaOut").textContent=lastOutput? lastOutput.length.toLocaleString()+" chars":"";
+    $("copyBtn").disabled=!lastOutput;
+    $("dlBtn").disabled=!lastOutput;
+    $("sendBtn").hidden=!inTelegram||!lastOutput;
+    updateMainButton();
+    $("richWrap").querySelectorAll("[data-pw]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        lastOutput=btn.getAttribute("data-pw");
+        $("output").value=lastOutput;
+        document.querySelector(".pw-big").textContent=lastOutput;
+        toast("Password selected — hit Copy");
+        haptic("light");
+      });
+    });
+  });
+}
+var debounce=null;
+function scheduleRun(){
+  clearTimeout(debounce);
+  debounce=setTimeout(function(){ run(state.action); },120);
+}
+function updateMeta(){
+  var a=$("inputA").value, b=$("inputB").value;
+  $("metaA").textContent=a? wordsOf(a).length+" words · "+a.length+" chars":"";
+  $("metaB").textContent=b? wordsOf(b).length+" words · "+b.length+" chars":"";
+}
+
+/* ---------- Copy / download / send ---------- */
+function copyResult(){
+  if(!lastOutput) return;
+  function done(){ toast("Copied to clipboard ✓"); haptic("success"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastOutput).then(done,function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=$("output"); ta.removeAttribute("readonly"); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("Select the result and copy manually"); }
+    ta.setAttribute("readonly","");
+  }
+}
+function downloadResult(){
+  if(!lastOutput) return;
+  var blob=new Blob([lastOutput],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=state.tool.id+"-result.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+  toast("Downloaded "+state.tool.id+"-result.txt");
+  haptic("success");
+}
+function sendToBot(){
+  if(!tg || !lastOutput) return;
+  try{
+    tg.sendData(JSON.stringify({tool:state.tool.id, result:lastOutput.slice(0,3500)}));
+  }catch(e){ toast("Could not send — copy the result instead"); }
+}
+function updateMainButton(){
+  if(!tg || !tg.MainButton) return;
+  try{
+    if(inTelegram && lastOutput){
+      tg.MainButton.setText("Copy result");
+      tg.MainButton.show();
+    } else tg.MainButton.hide();
+  }catch(e){}
+}
+if(tg && tg.MainButton){
+  try{ tg.MainButton.onClick(copyResult); }catch(e){}
+}
+
+/* ---------- Events ---------- */
+$("grid").addEventListener("click",function(e){
+  var card=e.target.closest("[data-tool]"); if(!card) return;
+  var tool=TOOLS.filter(function(t){return t.id===card.getAttribute("data-tool");})[0];
+  if(!tool) return;
+  haptic("light");
+  if(tool.id!==state.tool.id){
+    $("inputA").value=tool.sample||"";
+    $("inputB").value=tool.sampleB||"";
+  }
+  selectTool(tool,true);
+  updateMeta();
+});
+$("chips").addEventListener("click",function(e){
+  var chip=e.target.closest("[data-cat]"); if(!chip) return;
+  state.cat=chip.getAttribute("data-cat");
+  haptic("light"); renderChips(); renderGrid();
+});
+$("search").addEventListener("input",function(e){
+  state.query=e.target.value.trim(); renderGrid();
+});
+$("actions").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-action]"); if(!btn) return;
+  haptic("light");
+  run(parseInt(btn.getAttribute("data-action"),10));
+});
+["inputA","inputB"].forEach(function(id){
+  $(id).addEventListener("input",function(){ updateMeta(); scheduleRun(); });
+});
+$("sampleBtn").addEventListener("click",function(){
+  $("inputA").value=state.tool.sample||SAMPLE;
+  $("inputB").value=state.tool.sampleB||"";
+  updateMeta(); run(state.action); haptic("light");
+});
+$("clearBtn").addEventListener("click",function(){
+  $("inputA").value=""; $("inputB").value="";
+  updateMeta(); run(state.action); haptic("light");
+  if(!state.tool.noInput) $("inputA").focus();
+});
+$("copyBtn").addEventListener("click",copyResult);
+$("dlBtn").addEventListener("click",downloadResult);
+$("sendBtn").addEventListener("click",sendToBot);
+
+/* ---------- Boot ---------- */
+$("inputA").value=SAMPLE;
+renderChips();
+selectTool(TOOLS[0],false);
+updateMeta();
+</script>
+</body>
+</html>

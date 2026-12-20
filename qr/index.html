@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>QR Kit Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+:root{
+  --bg:#eef1f7; --card:#ffffff; --card2:#f6f8fc; --ink:#101828; --muted:#5b6b82;
+  --line:#dde4ef; --accent:#0f7bff; --accent-ink:#ffffff; --accent-soft:#e3efff;
+  --green:#0a9d62; --green-soft:#e2f6ec; --amber:#b7791f; --amber-soft:#fdf0d5;
+  --red:#d92d20; --red-soft:#fdecea; --violet:#6d4bd8; --violet-soft:#eee9fd;
+  --shadow:0 10px 30px rgba(16,24,40,.08); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0e1621;--card:#17212b;--card2:#1c2a38;--ink:#f2f6fb;--muted:#93a7bc;--line:#263646;
+    --accent:#2ea6ff;--accent-soft:#12314d;--green-soft:#0d2e21;--amber-soft:#382b0d;--red-soft:#3a1714;--violet-soft:#2a2145;
+    --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+body.tg-dark{--bg:#0e1621;--card:#17212b;--card2:#1c2a38;--ink:#f2f6fb;--muted:#93a7bc;--line:#263646;
+  --accent:#2ea6ff;--accent-soft:#12314d;--green-soft:#0d2e21;--amber-soft:#382b0d;--red-soft:#3a1714;--violet-soft:#2a2145;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 16px 48px}
+
+/* header */
+.suites{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.suites span{font-size:12.5px;font-weight:650;padding:7px 12px;border-radius:999px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.suites span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:850}
+h1 .kit{color:var(--accent)}
+.sub{color:var(--muted);margin:8px 0 0;font-size:15.5px;line-height:1.5;max-width:560px}
+.privacy{display:flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green);
+  font-weight:700;font-size:13px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+.privacy svg{flex:none}
+
+/* search + filters */
+.search{margin:20px 0 12px;position:relative}
+.search input{width:100%;min-height:50px;border:1px solid var(--line);background:var(--card);border-radius:14px;
+  padding:12px 16px 12px 44px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input[type=text]{padding-left:46px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font-weight:650;font-size:14px;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* tool grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tool{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;min-height:132px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+  transition:transform .12s ease,border-color .12s ease}
+.tool:hover{border-color:var(--accent)}
+.tool:active{transform:scale(.98)}
+.tool .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tool.c-green .ic{background:var(--green-soft);color:var(--green)}
+.tool.c-violet .ic{background:var(--violet-soft);color:var(--violet)}
+.tool.c-amber .ic{background:var(--amber-soft);color:var(--amber)}
+.tool b{font-size:15.5px;line-height:1.25}
+.tool small{color:var(--muted);font-size:13px;line-height:1.4}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 10px}
+
+/* recent */
+.recent{margin-top:26px;display:none}
+.recent.show{display:block}
+.recent h2{font-size:16px;margin:0 0 10px}
+.recent-list{display:flex;flex-direction:column;gap:8px}
+.recent-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;min-height:46px;text-align:left;width:100%}
+.recent-item code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.recent-item span{color:var(--accent);font-weight:700;font-size:13px;flex:none}
+
+/* workspace */
+.workspace{display:none}
+.workspace.show{display:block}
+.back{min-height:44px;display:inline-flex;align-items:center;gap:6px;background:none;border:none;
+  color:var(--accent);font-weight:750;font-size:15px;padding:8px 4px;margin-bottom:4px}
+.ws-head h2{font-size:clamp(24px,5vw,32px);margin:0;letter-spacing:-.015em}
+.ws-head p{color:var(--muted);margin:6px 0 18px;line-height:1.5;font-size:15px}
+.panel{display:none}
+.panel.show{display:block}
+.cols{display:grid;gap:16px}
+@media(min-width:820px){.cols{grid-template-columns:1fr 360px;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 14px;font-size:15px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=password],select,textarea{
+  width:100%;min-height:48px;border:1px solid var(--line);background:var(--card2);border-radius:12px;
+  padding:11px 13px;font-size:16px;outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.row-cc{display:grid;grid-template-columns:92px 1fr;gap:12px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--ink);margin:0}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.tabs{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:none;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.subform{display:none}.subform.show{display:block}
+
+/* preview */
+.preview-card{text-align:center}
+.qr-stage{background:repeating-conic-gradient(var(--card2) 0% 25%,var(--card) 0% 50%) 0 0/22px 22px;
+  border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;place-items:center;min-height:300px}
+.qr-stage canvas{width:min(264px,72vw);height:auto;border-radius:8px;box-shadow:0 6px 22px rgba(16,24,40,.14)}
+.qr-placeholder{color:var(--muted);font-size:14px;line-height:1.55;padding:20px 6px}
+.payload{margin:14px 0 0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;
+  word-break:break-all;text-align:left;max-height:110px;overflow:auto}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{min-height:50px;border-radius:13px;border:1px solid var(--line);background:var(--card);
+  font-weight:750;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.wide{grid-column:1/-1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{display:none;margin-top:12px;background:var(--red-soft);color:var(--red);border-radius:12px;
+  padding:11px 13px;font-size:13.5px;font-weight:650;text-align:left;line-height:1.45}
+.err.show{display:block}
+.warn{display:none;margin-top:12px;background:var(--amber-soft);color:var(--amber);border-radius:12px;
+  padding:11px 13px;font-size:13.5px;font-weight:650;text-align:left;line-height:1.45}
+.warn.show{display:block}
+
+/* designer */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);padding:0;position:relative}
+.swatch.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=color]{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:4px;cursor:pointer}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.range-val{font-weight:800;color:var(--ink)}
+
+/* scanner */
+.scan-stage{position:relative;background:#000;border-radius:14px;overflow:hidden;min-height:280px;display:grid;place-items:center}
+.scan-stage video{width:100%;max-height:420px;display:block;object-fit:cover}
+.scan-frame{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.9);border-radius:18px;pointer-events:none;
+  box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.scan-idle{color:#cfe0f2;text-align:center;padding:44px 22px;line-height:1.6;font-size:14.5px}
+.result{display:none;margin-top:16px;background:var(--green-soft);border:1px solid var(--green);border-radius:14px;padding:16px}
+.result.show{display:block}
+.result h3{margin:0 0 8px;color:var(--green);font-size:14px}
+.result code{display:block;word-break:break-all;font-size:14px;line-height:1.6;margin-bottom:12px}
+.upload-btn{position:relative;overflow:hidden}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* barcode + bulk */
+.barcode-stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 12px;display:grid;place-items:center;min-height:190px;overflow:hidden}
+.barcode-stage svg{max-width:100%;height:auto}
+.bulk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
+.bulk-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.bulk-item canvas{width:100%;height:auto;border-radius:6px}
+.bulk-item p{font-size:12px;color:var(--muted);word-break:break-all;margin:8px 0;line-height:1.4;max-height:34px;overflow:hidden}
+.bulk-item button{min-height:40px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:13px}
+
+.foot{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;
+  padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HOME ===== -->
+  <div id="home">
+    <nav class="suites" aria-label="Tool suites">
+      <span>PDF</span><span>Image</span><span>Video</span><span>Audio</span><span>Text</span><span class="on">QR</span>
+    </nav>
+    <div class="head">
+      <div>
+        <h1>QR <span class="kit">Kit</span></h1>
+        <p class="sub">Create, design and scan QR codes &amp; barcodes — WiFi, WhatsApp, UPI payments, contacts and more. Free, instant, right inside Telegram.</p>
+      </div>
+      <div class="privacy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        100% on-device · no uploads
+      </div>
+    </div>
+
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="Search tools… try “wifi” or “upi”" aria-label="Search tools">
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-cat="all">All tools</button>
+      <button class="chip" data-cat="create">Create</button>
+      <button class="chip" data-cat="pay">Pay &amp; chat</button>
+      <button class="chip" data-cat="scan">Scan</button>
+      <button class="chip" data-cat="design">Design &amp; bulk</button>
+    </div>
+
+    <div class="grid" id="toolGrid"></div>
+
+    <section class="recent" id="recentBox">
+      <h2>Recent codes</h2>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+
+    <p class="foot">Everything runs on your phone — codes are generated and scanned locally, nothing is sent to a server.<br>
+    Tip: print a UPI or WiFi code for your shop counter, or send the PNG straight to a customer.</p>
+  </div>
+
+  <!-- ===== WORKSPACE ===== -->
+  <div class="workspace" id="workspace">
+    <button class="back" id="backBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+      All tools
+    </button>
+    <div class="ws-head"><h2 id="wsTitle"></h2><p id="wsDesc"></p></div>
+
+    <!-- QR GENERATOR -->
+    <section class="panel" data-panel="generator">
+      <div class="cols">
+        <div class="card">
+          <h3>Your text or link</h3>
+          <div class="field">
+            <label for="genText">Text / URL</label>
+            <textarea id="genText" placeholder="https://your-shop.example/menu&#10;or any text you want in the code"></textarea>
+            <p class="hint">Links open in the browser when scanned. Plain text just shows as text.</p>
+          </div>
+          <div class="field">
+            <label for="genEc">Error correction (damage resistance)</label>
+            <select id="genEc">
+              <option value="L">L — smallest code</option>
+              <option value="M" selected>M — balanced (recommended)</option>
+              <option value="Q">Q — stronger</option>
+              <option value="H">H — strongest, densest</option>
+            </select>
+          </div>
+        </div>
+        <div class="card preview-card" data-preview="generator"></div>
+      </div>
+    </section>
+
+    <!-- WIFI -->
+    <section class="panel" data-panel="wifi">
+      <div class="cols">
+        <div class="card">
+          <h3>WiFi network</h3>
+          <div class="field"><label for="wifiSsid">Network name (SSID)</label>
+            <input id="wifiSsid" type="text" placeholder="e.g. Sharma Home WiFi" autocomplete="off"></div>
+          <div class="field"><label for="wifiPass">Password</label>
+            <input id="wifiPass" type="text" placeholder="WiFi password" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="wifiSec">Security</label>
+              <select id="wifiSec"><option value="WPA" selected>WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div>
+            <div class="field"><label>&nbsp;</label>
+              <label class="check"><input type="checkbox" id="wifiHidden"> Hidden network</label></div>
+          </div>
+          <p class="hint">Guests scan once and join instantly — no typing the password. Print it for your home, café or shop.</p>
+        </div>
+        <div class="card preview-card" data-preview="wifi"></div>
+      </div>
+    </section>
+
+    <!-- VCARD -->
+    <section class="panel" data-panel="vcard">
+      <div class="cols">
+        <div class="card">
+          <h3>Contact card</h3>
+          <div class="field"><label for="vcName">Full name *</label><input id="vcName" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="row2">
+            <div class="field"><label for="vcPhone">Phone</label><input id="vcPhone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></div>
+            <div class="field"><label for="vcEmail">Email</label><input id="vcEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="vcOrg">Business / company</label><input id="vcOrg" type="text" placeholder="Shop or company name"></div>
+            <div class="field"><label for="vcTitle">Role</label><input id="vcTitle" type="text" placeholder="Owner, Manager…"></div>
+          </div>
+          <div class="field"><label for="vcWeb">Website</label><input id="vcWeb" type="text" placeholder="https://…"></div>
+          <div class="field"><label for="vcAddr">Address</label><input id="vcAddr" type="text" placeholder="Street, City, PIN"></div>
+          <p class="hint">Scanning saves you straight into the phone’s contacts — a digital visiting card.</p>
+        </div>
+        <div class="card preview-card" data-preview="vcard"></div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP -->
+    <section class="panel" data-panel="whatsapp">
+      <div class="cols">
+        <div class="card">
+          <h3>WhatsApp chat link</h3>
+          <div class="field"><label>WhatsApp number</label>
+            <div class="row-cc">
+              <input id="waCc" type="tel" value="+91" aria-label="Country code">
+              <input id="waNum" type="tel" placeholder="98765 43210" aria-label="Phone number">
+            </div></div>
+          <div class="field"><label for="waMsg">Pre-filled message (optional)</label>
+            <textarea id="waMsg" placeholder="Hi! I want to order…" style="min-height:76px"></textarea>
+            <p class="hint">The customer scans, WhatsApp opens with this message ready to send. Great for orders &amp; enquiries.</p></div>
+        </div>
+        <div class="card preview-card" data-preview="whatsapp"></div>
+      </div>
+    </section>
+
+    <!-- UPI -->
+    <section class="panel" data-panel="upi">
+      <div class="cols">
+        <div class="card">
+          <h3>UPI payment code</h3>
+          <div class="field"><label for="upiId">UPI ID (VPA) *</label>
+            <input id="upiId" type="text" placeholder="yourname@okhdfcbank" autocomplete="off">
+            <p class="hint">Find it in PhonePe / GPay / Paytm under your profile. Double-check every character — payments go to this ID.</p></div>
+          <div class="field"><label for="upiName">Payee name</label><input id="upiName" type="text" placeholder="Name shown to the payer"></div>
+          <div class="row2">
+            <div class="field"><label for="upiAmt">Amount ₹ (optional)</label><input id="upiAmt" type="number" min="0" step="0.01" placeholder="Leave blank = any amount"></div>
+            <div class="field"><label for="upiNote">Note (optional)</label><input id="upiNote" type="text" placeholder="e.g. Table 4 bill"></div>
+          </div>
+          <p class="hint">Works with every UPI app. Leave the amount blank for a counter code customers fill in themselves.</p>
+        </div>
+        <div class="card preview-card" data-preview="upi"></div>
+      </div>
+    </section>
+
+    <!-- EMAIL / SMS / CALL -->
+    <section class="panel" data-panel="contact">
+      <div class="cols">
+        <div class="card">
+          <div class="tabs" id="contactTabs">
+            <button class="on" data-tab="email">Email</button>
+            <button data-tab="sms">SMS</button>
+            <button data-tab="call">Call</button>
+          </div>
+          <div class="subform show" data-sub="email">
+            <div class="field"><label for="emTo">Email address</label><input id="emTo" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="emSub">Subject (optional)</label><input id="emSub" type="text" placeholder="Enquiry"></div>
+            <div class="field"><label for="emBody">Message (optional)</label><textarea id="emBody" style="min-height:76px" placeholder="Hello…"></textarea></div>
+          </div>
+          <div class="subform" data-sub="sms">
+            <div class="field"><label for="smsNum">Phone number</label><input id="smsNum" type="tel" placeholder="+91 98765 43210"></div>
+            <div class="field"><label for="smsBody">Message (optional)</label><textarea id="smsBody" style="min-height:76px" placeholder="Text that will be pre-typed…"></textarea></div>
+          </div>
+          <div class="subform" data-sub="call">
+            <div class="field"><label for="callNum">Phone number</label><input id="callNum" type="tel" placeholder="+91 98765 43210"></div>
+            <p class="hint">Scanning opens the dialer with this number ready — perfect for posters, visiting cards and shop boards.</p>
+          </div>
+        </div>
+        <div class="card preview-card" data-preview="contact"></div>
+      </div>
+    </section>
+
+    <!-- DESIGNER -->
+    <section class="panel" data-panel="designer">
+      <div class="cols">
+        <div class="card">
+          <h3>Design your code</h3>
+          <div class="field"><label for="dzText">Text / URL</label>
+            <textarea id="dzText" style="min-height:72px" placeholder="https://your-link.example"></textarea></div>
+          <div class="field"><label>Colour presets</label>
+            <div class="swatches" id="dzPresets"></div></div>
+          <div class="color-row">
+            <div class="field"><label for="dzFg">Code colour</label><input type="color" id="dzFg" value="#101828"></div>
+            <div class="field"><label for="dzBg">Background</label><input type="color" id="dzBg" value="#ffffff"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="dzStyle">Dot style</label>
+              <select id="dzStyle"><option value="square">Square (classic)</option><option value="rounded">Rounded</option><option value="dots">Dots</option></select></div>
+            <div class="field"><label for="dzEc">Error correction</label>
+              <select id="dzEc"><option value="L">L</option><option value="M" selected>M</option><option value="Q">Q</option><option value="H">H (best with logo)</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="dzLogo">Centre letter / logo (1–2 chars)</label>
+              <input id="dzLogo" type="text" maxlength="2" placeholder="e.g. S"></div>
+            <div class="field"><label for="dzLabel">Caption under code</label>
+              <input id="dzLabel" type="text" maxlength="40" placeholder="e.g. Scan to order"></div>
+          </div>
+          <div class="field"><label for="dzSize">Export size — <span class="range-val" id="dzSizeVal">1024 px</span></label>
+            <input type="range" id="dzSize" min="256" max="2048" step="128" value="1024"></div>
+          <p class="hint">Keep strong contrast between code and background or scanners will struggle. A centre letter works best with error correction H.</p>
+        </div>
+        <div class="card preview-card" data-preview="designer"></div>
+      </div>
+    </section>
+
+    <!-- SCANNER -->
+    <section class="panel" data-panel="scanner">
+      <div class="cols">
+        <div class="card">
+          <h3>Scan a QR code</h3>
+          <div class="scan-stage" id="scanStage">
+            <div class="scan-idle" id="scanIdle">Point your camera at any QR code<br>and it will be read instantly, on-device.</div>
+            <video id="scanVideo" playsinline muted style="display:none"></video>
+            <div class="scan-frame" id="scanFrame" style="display:none"></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="camBtn">Start camera</button>
+            <label class="btn upload-btn">Scan from image
+              <input type="file" id="scanFile" accept="image/*" aria-label="Upload image to scan">
+            </label>
+          </div>
+          <div class="err" id="scanErr"></div>
+          <p class="hint" style="margin-top:12px">Camera needs permission and works in Telegram &amp; secure (HTTPS) pages. No image ever leaves your phone.</p>
+        </div>
+        <div class="card">
+          <h3>Decoded result</h3>
+          <div id="scanEmpty" class="qr-placeholder" style="padding:8px 0">Nothing scanned yet. Your result will appear here with copy &amp; open actions.</div>
+          <div class="result" id="scanResult">
+            <h3>✓ Code read successfully</h3>
+            <code id="scanText"></code>
+            <div class="actions" style="margin-top:0">
+              <button class="btn primary" id="scanCopy">Copy text</button>
+              <button class="btn" id="scanOpen">Open link</button>
+              <button class="btn wide" id="scanRemake">Make a QR from this</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARCODE -->
+    <section class="panel" data-panel="barcode">
+      <div class="cols">
+        <div class="card">
+          <h3>Barcode details</h3>
+          <div class="field"><label for="bcFormat">Format</label>
+            <select id="bcFormat">
+              <option value="CODE128" selected>Code 128 — any text / SKU</option>
+              <option value="EAN13">EAN-13 — retail products (13 digits)</option>
+              <option value="EAN8">EAN-8 — small products (8 digits)</option>
+              <option value="UPC">UPC-A — US retail (12 digits)</option>
+              <option value="CODE39">Code 39 — labels &amp; inventory</option>
+            </select></div>
+          <div class="field"><label for="bcValue">Value</label>
+            <input id="bcValue" type="text" placeholder="e.g. SKU-1001 or 5901234123457" autocomplete="off">
+            <p class="hint" id="bcHint">Code 128 accepts letters, numbers and symbols — ideal for SKUs and shelf labels.</p></div>
+          <label class="check"><input type="checkbox" id="bcShowText" checked> Show value under barcode</label>
+        </div>
+        <div class="card preview-card">
+          <div class="barcode-stage"><svg id="barcodeSvg" role="img" aria-label="Barcode preview"></svg>
+            <div class="qr-placeholder" id="bcPlaceholder">Type a value and your barcode appears here.</div></div>
+          <div class="err" id="bcErr"></div>
+          <div class="actions">
+            <button class="btn primary" id="bcPng" disabled>Download PNG</button>
+            <button class="btn" id="bcSvgBtn" disabled>Download SVG</button>
+            <button class="btn wide" id="bcCopy" disabled>Copy value</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULK -->
+    <section class="panel" data-panel="bulk">
+      <div class="card">
+        <h3>One code per line</h3>
+        <div class="field">
+          <label for="bulkText">Links or texts (max 50 lines)</label>
+          <textarea id="bulkText" style="min-height:150px" placeholder="https://example.com/table-1&#10;https://example.com/table-2&#10;https://example.com/table-3"></textarea>
+          <p class="hint">Perfect for table cards, product labels or event badges. Download one sheet image with all codes, or save them one by one.</p>
+        </div>
+        <div class="actions" style="grid-template-columns:1fr 1fr">
+          <button class="btn primary" id="bulkMake">Generate codes</button>
+          <button class="btn" id="bulkSheet" disabled>Download sheet PNG</button>
+        </div>
+        <div class="err" id="bulkErr"></div>
+        <div class="bulk-grid" id="bulkGrid"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Telegram bridge (with web fallback) ---------- */
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+function haptic(kind){
+  try{ if(!tg||!tg.HapticFeedback) return;
+    if(kind==="success") tg.HapticFeedback.notificationOccurred("success");
+    else if(kind==="error") tg.HapticFeedback.notificationOccurred("error");
+    else tg.HapticFeedback.impactOccurred("light");
+  }catch(e){}
+}
+function applyTgTheme(){
+  if(!tg) return;
+  document.body.classList.toggle("tg-dark", tg.colorScheme==="dark");
+  var p = tg.themeParams||{};
+  if(p.button_color) document.documentElement.style.setProperty("--accent", p.button_color);
+  if(p.button_text_color) document.documentElement.style.setProperty("--accent-ink", p.button_text_color);
+}
+if(tg){
+  try{ tg.ready(); tg.expand(); }catch(e){}
+  applyTgTheme();
+  try{ tg.onEvent("themeChanged", applyTgTheme); }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function copyText(text,msg){
+  function done(){ toast(msg||"Copied"); haptic("success"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy failed — long-press to copy manually"); }
+    document.body.removeChild(ta);
+  }
+}
+function downloadBlob(blob,name){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function digits(s){ return String(s||"").replace(/\D/g,""); }
+
+/* ---------- QR core (qrcode-generator) ---------- */
+function qrMatrix(payload, ec){
+  if(typeof qrcode==="undefined") throw new Error("QR library still loading — check your connection and try again.");
+  if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs["UTF-8"])
+    qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+  var q=qrcode(0, ec||"M"); q.addData(payload); q.make();
+  return q;
+}
+function drawQR(ctx,payload,x,y,size,opts){
+  opts=opts||{};
+  var fg=opts.fg||"#101828", bg=opts.bg||"#ffffff", style=opts.style||"square";
+  var q=qrMatrix(payload, opts.ec||"M");
+  var n=q.getModuleCount(), quiet=2, cell=size/(n+quiet*2);
+  ctx.fillStyle=bg; ctx.fillRect(x,y,size,size);
+  ctx.fillStyle=fg;
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+    if(!q.isDark(r,c)) continue;
+    var px=x+(c+quiet)*cell, py=y+(r+quiet)*cell;
+    if(style==="dots"){
+      ctx.beginPath(); ctx.arc(px+cell/2,py+cell/2,cell*0.42,0,Math.PI*2); ctx.fill();
+    } else if(style==="rounded"){
+      var rad=cell*0.32, s=cell+0.6;
+      ctx.beginPath();
+      ctx.moveTo(px+rad,py); ctx.lineTo(px+s-rad,py); ctx.quadraticCurveTo(px+s,py,px+s,py+rad);
+      ctx.lineTo(px+s,py+s-rad); ctx.quadraticCurveTo(px+s,py+s,px+s-rad,py+s);
+      ctx.lineTo(px+rad,py+s); ctx.quadraticCurveTo(px,py+s,px,py+s-rad);
+      ctx.lineTo(px,py+rad); ctx.quadraticCurveTo(px,py,px+rad,py); ctx.fill();
+    } else ctx.fillRect(px,py,cell+0.6,cell+0.6);
+  }
+  if(opts.logo){
+    var ls=size*0.24, lx=x+(size-ls)/2, ly=y+(size-ls)/2;
+    ctx.fillStyle=bg;
+    ctx.beginPath(); ctx.arc(x+size/2,y+size/2,ls/2+size*0.012,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=fg;
+    ctx.beginPath(); ctx.arc(x+size/2,y+size/2,ls/2,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=bg; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="800 "+(ls*0.52)+"px -apple-system,'Segoe UI',Roboto,sans-serif";
+    ctx.fillText(opts.logo, x+size/2, y+size/2+ls*0.02);
+  }
+}
+function qrSVG(payload,opts){
+  opts=opts||{};
+  var fg=opts.fg||"#101828", bg=opts.bg||"#ffffff", style=opts.style||"square", size=opts.size||1024;
+  var q=qrMatrix(payload, opts.ec||"M");
+  var n=q.getModuleCount(), quiet=2, cell=size/(n+quiet*2), parts=[];
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">');
+  parts.push('<rect width="'+size+'" height="'+size+'" fill="'+bg+'"/>');
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+    if(!q.isDark(r,c)) continue;
+    var px=((c+quiet)*cell).toFixed(2), py=((r+quiet)*cell).toFixed(2);
+    if(style==="dots")
+      parts.push('<circle cx="'+((c+quiet+0.5)*cell).toFixed(2)+'" cy="'+((r+quiet+0.5)*cell).toFixed(2)+'" r="'+(cell*0.42).toFixed(2)+'" fill="'+fg+'"/>');
+    else if(style==="rounded")
+      parts.push('<rect x="'+px+'" y="'+py+'" width="'+(cell+0.6).toFixed(2)+'" height="'+(cell+0.6).toFixed(2)+'" rx="'+(cell*0.32).toFixed(2)+'" fill="'+fg+'"/>');
+    else
+      parts.push('<rect x="'+px+'" y="'+py+'" width="'+(cell+0.6).toFixed(2)+'" height="'+(cell+0.6).toFixed(2)+'" fill="'+fg+'"/>');
+  }
+  if(opts.logo){
+    var ls=size*0.24;
+    parts.push('<circle cx="'+size/2+'" cy="'+size/2+'" r="'+(ls/2+size*0.012)+'" fill="'+bg+'"/>');
+    parts.push('<circle cx="'+size/2+'" cy="'+size/2+'" r="'+ls/2+'" fill="'+fg+'"/>');
+    parts.push('<text x="'+size/2+'" y="'+(size/2+ls*0.19)+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="'+(ls*0.52)+'" fill="'+bg+'">'+esc(opts.logo)+'</text>');
+  }
+  parts.push("</svg>");
+  return parts.join("");
+}
+function luminance(hex){
+  var m=/^#?([0-9a-f]{6})$/i.exec(hex||""); if(!m) return 0;
+  var v=parseInt(m[1],16), r=(v>>16)&255, g=(v>>8)&255, b=v&255;
+  return (0.299*r+0.587*g+0.114*b)/255;
+}
+
+/* ---------- tool catalogue ---------- */
+var ICONS={
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+  wifi:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 9.5H18M14.5 13H18"/>',
+  chat:'<path d="M21 12a9 9 0 1 1-4.4-7.6L21 3l-1.2 4.2A8.96 8.96 0 0 1 21 12Z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1.2c-.3 1.6-1.4 2.3-3 2.3-4.7 0-8.5-3.8-8.5-8.5 0-1.6.7-2.7 2.3-3l1.2 3-1.5 1.5Z"/>',
+  rupee:'<path d="M6 3h12M6 8h12M6 13c6.7 0 6.7-10 0-10M6 13l8.5 8"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="10" r="1.2" fill="currentColor"/><path d="M12 21c4 0 2-4.5 5-4.5H19a2 2 0 0 0 2-2"/>',
+  scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+  barcode:'<path d="M4 5v14M7.5 5v14M10 5v14M13.5 5v14M16 5v14M20 5v14"/>',
+  grid:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'
+};
+function icon(name){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>'; }
+var TOOLS=[
+ {id:"generator",cat:"create",color:"",icon:"qr",name:"QR Generator",desc:"Any text or link into a QR code",keys:"text url link website"},
+ {id:"wifi",cat:"create",color:"c-green",icon:"wifi",name:"WiFi QR",desc:"Guests join your WiFi with one scan",keys:"wifi internet password network ssid"},
+ {id:"vcard",cat:"create",color:"c-violet",icon:"card",name:"vCard QR",desc:"Digital visiting card — saves to contacts",keys:"contact visiting card phone name"},
+ {id:"whatsapp",cat:"pay",color:"c-green",icon:"chat",name:"WhatsApp QR",desc:"Open a chat with a ready message",keys:"whatsapp chat order message wa.me"},
+ {id:"upi",cat:"pay",color:"c-amber",icon:"rupee",name:"UPI Payment QR",desc:"Accept PhonePe, GPay & Paytm payments",keys:"upi payment pay money phonepe gpay paytm qr"},
+ {id:"contact",cat:"pay",color:"",icon:"mail",name:"Email · SMS · Call",desc:"Pre-filled email, text or phone call",keys:"email sms call phone mail message"},
+ {id:"designer",cat:"design",color:"c-violet",icon:"palette",name:"QR Designer",desc:"Colours, dots, logo letter & caption",keys:"design color colour logo style brand"},
+ {id:"scanner",cat:"scan",color:"c-green",icon:"scan",name:"QR Scanner",desc:"Camera or image — decode any code",keys:"scan camera decode read"},
+ {id:"barcode",cat:"create",color:"c-amber",icon:"barcode",name:"Barcode Generator",desc:"Code 128, EAN-13, UPC & more",keys:"barcode ean upc sku label product"},
+ {id:"bulk",cat:"design",color:"",icon:"grid",name:"Bulk QR",desc:"A whole list of codes in one sheet",keys:"bulk many list batch sheet labels"}
+];
+var TITLES={};
+TOOLS.forEach(function(t){ TITLES[t.id]=t; });
+var DESCS={
+ generator:"Type anything — a link, a menu, a message — and download a crisp PNG or SVG.",
+ wifi:"Print it and stick it near the router or counter. One scan connects the phone.",
+ vcard:"Your name, number and business in one scan. No paper cards needed.",
+ whatsapp:"Customers scan and land in your WhatsApp with the first message already typed.",
+ upi:"Your own payment standee. Add a fixed amount for bills, or leave it open.",
+ contact:"One scan opens a ready-to-send email, SMS, or the dialer with your number.",
+ designer:"Make the code match your brand — colours, dot styles, a centre letter and caption.",
+ scanner:"Decode any QR code with your camera or from a saved image. Fully on-device.",
+ barcode:"Retail and inventory barcodes, ready to print on labels.",
+ bulk:"Paste a list — table numbers, product links, badge IDs — and get every code at once."
+};
+
+/* ---------- home grid ---------- */
+var activeCat="all";
+function renderGrid(){
+  var q=($("#searchInput").value||"").toLowerCase().trim();
+  var list=TOOLS.filter(function(t){
+    if(activeCat!=="all"&&t.cat!==activeCat) return false;
+    if(q && (t.name+" "+t.desc+" "+t.keys).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  $("#toolGrid").innerHTML = list.length ? list.map(function(t){
+    return '<button class="tool '+t.color+'" data-tool="'+t.id+'"><span class="ic">'+icon(t.icon)+'</span><b>'+t.name+'</b><small>'+t.desc+'</small></button>';
+  }).join("") : '<div class="empty-note">No tool matches “'+esc(q)+'”. Try “wifi”, “upi” or “scan”.</div>';
+  $$("#toolGrid .tool").forEach(function(b){ b.addEventListener("click",function(){ openTool(b.getAttribute("data-tool")); }); });
+}
+$("#searchInput").addEventListener("input",renderGrid);
+$$("#chips .chip").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    $$("#chips .chip").forEach(function(c){c.classList.remove("on");});
+    ch.classList.add("on"); activeCat=ch.getAttribute("data-cat"); renderGrid(); haptic();
+  });
+});
+
+/* ---------- preview cards (shared) ---------- */
+var state={}; /* toolId -> {payload, opts, label} */
+var recent=[];
+$$("[data-preview]").forEach(function(card){
+  var id=card.getAttribute("data-preview");
+  card.innerHTML=
+    '<div class="qr-stage"><canvas width="560" height="560" style="display:none" aria-label="QR code preview"></canvas>'+
+    '<div class="qr-placeholder">Your QR code will appear here as you type.</div></div>'+
+    '<div class="payload" style="display:none"></div>'+
+    '<div class="warn"></div><div class="err"></div>'+
+    '<div class="actions">'+
+      '<button class="btn primary" data-act="png" disabled>Download PNG</button>'+
+      '<button class="btn" data-act="svg" disabled>Download SVG</button>'+
+      '<button class="btn" data-act="copy" disabled>Copy content</button>'+
+      '<button class="btn" data-act="send" disabled>Send to bot</button>'+
+    '</div>';
+  $$("button[data-act]",card).forEach(function(b){
+    b.addEventListener("click",function(){ previewAction(id,b.getAttribute("data-act")); });
+  });
+});
+function setPreview(id,payload,opts){
+  var card=$('[data-preview="'+id+'"]'); if(!card) return;
+  var canvas=$("canvas",card), ph=$(".qr-placeholder",card), pay=$(".payload",card),
+      err=$(".err",card), warn=$(".warn",card);
+  err.classList.remove("show"); warn.classList.remove("show");
+  opts=opts||{};
+  if(!payload){
+    delete state[id];
+    canvas.style.display="none"; ph.style.display="block"; pay.style.display="none";
+    $$("button[data-act]",card).forEach(function(b){b.disabled=true;});
+    syncMainButton(); return;
+  }
+  try{
+    var ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,560,560);
+    var label=opts.label||"", qrSize=label?452:560;
+    drawQR(ctx,payload,0,0,qrSize,opts);
+    if(label){
+      ctx.fillStyle=opts.bg||"#ffffff"; ctx.fillRect(0,qrSize,560,560-qrSize);
+      ctx.fillStyle=opts.fg||"#101828"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font="800 44px -apple-system,'Segoe UI',Roboto,sans-serif";
+      ctx.fillText(label,280,qrSize+(560-qrSize)/2,520);
+    }
+    canvas.style.display="block"; ph.style.display="none";
+    pay.style.display="block"; pay.textContent=payload;
+    state[id]={payload:payload,opts:opts};
+    $$("button[data-act]",card).forEach(function(b){b.disabled=false;});
+    if(opts.fg&&opts.bg&&Math.abs(luminance(opts.fg)-luminance(opts.bg))<0.35){
+      warn.textContent="Low contrast between code and background — many scanners may fail to read this. Darken the code or lighten the background.";
+      warn.classList.add("show");
+    }
+    if(opts.logo&&(opts.ec==="L"||opts.ec==="M")){
+      warn.textContent="Tip: with a centre letter, error correction Q or H scans much more reliably.";
+      warn.classList.add("show");
+    }
+  }catch(e){
+    delete state[id];
+    canvas.style.display="none"; ph.style.display="block"; pay.style.display="none";
+    $$("button[data-act]",card).forEach(function(b){b.disabled=true;});
+    err.textContent=/overflow|length/i.test(e.message||"")
+      ? "That content is too long for one QR code. Shorten it, or raise error correction only if needed — shorter links scan best."
+      : (e.message||"Could not generate this code.");
+    err.classList.add("show");
+  }
+  syncMainButton();
+}
+function exportPNG(id){
+  var s=state[id]; if(!s) return;
+  var size=(s.opts&&s.opts.size)||1024, label=(s.opts&&s.opts.label)||"";
+  var c=document.createElement("canvas");
+  var qrH=label?Math.round(size*0.82):size;
+  c.width=size; c.height=label?Math.round(size*1.02):size;
+  var ctx=c.getContext("2d");
+  drawQR(ctx,s.payload,0,0,qrH,s.opts);
+  if(label){
+    ctx.fillStyle=s.opts.bg||"#ffffff"; ctx.fillRect(0,qrH,size,c.height-qrH);
+    ctx.fillStyle=s.opts.fg||"#101828"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="800 "+Math.round(size*0.062)+"px -apple-system,'Segoe UI',Roboto,sans-serif";
+    ctx.fillText(label,size/2,qrH+(c.height-qrH)/2,size*0.94);
+  }
+  c.toBlob(function(blob){
+    if(blob){ downloadBlob(blob,"qr-"+id+".png"); toast("PNG downloaded"); haptic("success"); remember(s.payload); }
+  },"image/png");
+}
+function previewAction(id,act){
+  var s=state[id]; if(!s) return;
+  if(act==="png") exportPNG(id);
+  else if(act==="svg"){
+    var svg=qrSVG(s.payload,Object.assign({},s.opts,{size:(s.opts&&s.opts.size)||1024}));
+    downloadBlob(new Blob([svg],{type:"image/svg+xml"}),"qr-"+id+".svg");
+    toast("SVG downloaded — scales to any print size"); haptic("success"); remember(s.payload);
+  }
+  else if(act==="copy") copyText(s.payload,"Content copied");
+  else if(act==="send"){
+    if(tg&&tg.sendData){
+      try{
+        tg.sendData(JSON.stringify({tool:id,payload:s.payload}));
+        toast("Sent to the bot");
+      }catch(e){ toast("Open this from the bot’s keyboard button to send results back"); }
+    } else toast("Send-to-bot works when opened inside Telegram from the bot");
+  }
+}
+function remember(payload){
+  recent=recent.filter(function(p){return p!==payload;});
+  recent.unshift(payload); recent=recent.slice(0,6);
+  $("#recentBox").classList.add("show");
+  $("#recentList").innerHTML=recent.map(function(p,i){
+    return '<button class="recent-item" data-i="'+i+'"><code>'+esc(p)+'</code><span>Reuse</span></button>';
+  }).join("");
+  $$("#recentList .recent-item").forEach(function(b){
+    b.addEventListener("click",function(){
+      openTool("generator");
+      $("#genText").value=recent[+b.getAttribute("data-i")];
+      updateGenerator();
+    });
+  });
+}
+
+/* ---------- navigation + Telegram MainButton ---------- */
+var currentTool=null;
+function openTool(id){
+  currentTool=id;
+  $("#home").style.display="none";
+  $("#workspace").classList.add("show");
+  $$(".panel").forEach(function(p){ p.classList.toggle("show",p.getAttribute("data-panel")===id); });
+  $("#wsTitle").textContent=TITLES[id].name;
+  $("#wsDesc").textContent=DESCS[id];
+  window.scrollTo(0,0); haptic();
+  if(id!=="scanner") stopCamera();
+  syncMainButton();
+}
+function goHome(){
+  currentTool=null; stopCamera();
+  $("#workspace").classList.remove("show");
+  $("#home").style.display="block";
+  window.scrollTo(0,0); haptic(); syncMainButton();
+}
+$("#backBtn").addEventListener("click",goHome);
+function syncMainButton(){
+  if(!tg||!tg.MainButton) return;
+  try{
+    if(currentTool&&state[currentTool]){
+      tg.MainButton.setText("Download PNG");
+      tg.MainButton.show();
+    } else tg.MainButton.hide();
+  }catch(e){}
+}
+if(tg&&tg.MainButton){
+  try{ tg.MainButton.onClick(function(){ if(currentTool&&state[currentTool]) exportPNG(currentTool); }); }catch(e){}
+  try{ if(tg.BackButton){ tg.BackButton.show(); tg.BackButton.onClick(function(){ if(currentTool) goHome(); }); } }catch(e){}
+}
+
+/* ---------- payload builders ---------- */
+function wifiEsc(s){ return String(s).replace(/([\\;,:"])/g,"\\$1"); }
+function updateGenerator(){
+  var v=$("#genText").value.trim();
+  setPreview("generator", v||null, {ec:$("#genEc").value});
+}
+function updateWifi(){
+  var ssid=$("#wifiSsid").value.trim(), sec=$("#wifiSec").value, pass=$("#wifiPass").value;
+  if(!ssid){ setPreview("wifi",null); return; }
+  var p="WIFI:T:"+sec+";S:"+wifiEsc(ssid)+";";
+  if(sec!=="nopass") p+="P:"+wifiEsc(pass)+";";
+  if($("#wifiHidden").checked) p+="H:true;";
+  p+=";";
+  setPreview("wifi",p,{ec:"M"});
+}
+function updateVcard(){
+  var name=$("#vcName").value.trim();
+  if(!name){ setPreview("vcard",null); return; }
+  var lines=["BEGIN:VCARD","VERSION:3.0","FN:"+name,"N:"+name+";;;;"];
+  var phone=$("#vcPhone").value.trim(), email=$("#vcEmail").value.trim(),
+      org=$("#vcOrg").value.trim(), title=$("#vcTitle").value.trim(),
+      web=$("#vcWeb").value.trim(), addr=$("#vcAddr").value.trim();
+  if(phone) lines.push("TEL;TYPE=CELL:"+phone);
+  if(email) lines.push("EMAIL:"+email);
+  if(org) lines.push("ORG:"+org);
+  if(title) lines.push("TITLE:"+title);
+  if(web) lines.push("URL:"+web);
+  if(addr) lines.push("ADR:;;"+addr+";;;;");
+  lines.push("END:VCARD");
+  setPreview("vcard",lines.join("\n"),{ec:"M"});
+}
+function updateWhatsapp(){
+  var num=digits($("#waCc").value)+digits($("#waNum").value);
+  if(digits($("#waNum").value).length<6){ setPreview("whatsapp",null); return; }
+  var msg=$("#waMsg").value.trim();
+  setPreview("whatsapp","https://wa.me/"+num+(msg?"?text="+encodeURIComponent(msg):""),{ec:"M"});
+}
+function updateUpi(){
+  var id=$("#upiId").value.trim();
+  if(!id||id.indexOf("@")<1){ setPreview("upi",null); return; }
+  var q=["pa="+encodeURIComponent(id)];
+  var name=$("#upiName").value.trim(), amt=$("#upiAmt").value, note=$("#upiNote").value.trim();
+  if(name) q.push("pn="+encodeURIComponent(name));
+  if(amt&&+amt>0) q.push("am="+Number(amt).toFixed(2));
+  q.push("cu=INR");
+  if(note) q.push("tn="+encodeURIComponent(note));
+  setPreview("upi","upi://pay?"+q.join("&"),{ec:"M"});
+}
+var contactTab="email";
+function updateContact(){
+  var p=null;
+  if(contactTab==="email"){
+    var to=$("#emTo").value.trim();
+    if(to){ var q=[]; if($("#emSub").value.trim())q.push("subject="+encodeURIComponent($("#emSub").value.trim()));
+      if($("#emBody").value.trim())q.push("body="+encodeURIComponent($("#emBody").value.trim()));
+      p="mailto:"+to+(q.length?"?"+q.join("&"):""); }
+  } else if(contactTab==="sms"){
+    var n=$("#smsNum").value.trim();
+    if(n) p="sms:"+n.replace(/\s/g,"")+($("#smsBody").value.trim()?"?&body="+encodeURIComponent($("#smsBody").value.trim()):"");
+  } else {
+    var c=$("#callNum").value.trim();
+    if(c) p="tel:"+c.replace(/\s/g,"");
+  }
+  setPreview("contact",p,{ec:"M"});
+}
+$$("#contactTabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#contactTabs button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); contactTab=b.getAttribute("data-tab");
+    $$(".subform").forEach(function(f){ f.classList.toggle("show",f.getAttribute("data-sub")===contactTab); });
+    updateContact(); haptic();
+  });
+});
+
+/* designer */
+var PRESETS=[
+ {fg:"#101828",bg:"#ffffff",name:"Classic"},
+ {fg:"#0f7bff",bg:"#ffffff",name:"Telegram blue"},
+ {fg:"#0a7a4b",bg:"#eafff3",name:"WhatsApp green"},
+ {fg:"#5b2ee5",bg:"#f3efff",name:"Violet"},
+ {fg:"#b42318",bg:"#fff4f2",name:"Red"},
+ {fg:"#ffffff",bg:"#101828",name:"Inverted"},
+ {fg:"#7a4a00",bg:"#fff6e0",name:"Gold"},
+ {fg:"#0b5563",bg:"#e6fbff",name:"Teal"}
+];
+$("#dzPresets").innerHTML=PRESETS.map(function(p,i){
+  return '<button class="swatch'+(i===0?" on":"")+'" data-i="'+i+'" title="'+p.name+'" aria-label="'+p.name+' preset" style="background:linear-gradient(135deg,'+p.fg+' 55%,'+p.bg+' 55%)"></button>';
+}).join("");
+$$("#dzPresets .swatch").forEach(function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[+b.getAttribute("data-i")];
+    $("#dzFg").value=p.fg; $("#dzBg").value=p.bg;
+    $$("#dzPresets .swatch").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); updateDesigner(); haptic();
+  });
+});
+function updateDesigner(){
+  $("#dzSizeVal").textContent=$("#dzSize").value+" px";
+  var v=$("#dzText").value.trim();
+  setPreview("designer", v||null, {
+    fg:$("#dzFg").value, bg:$("#dzBg").value, style:$("#dzStyle").value,
+    ec:$("#dzEc").value, logo:$("#dzLogo").value.trim().toUpperCase().slice(0,2),
+    label:$("#dzLabel").value.trim(), size:+$("#dzSize").value
+  });
+}
+
+/* wire inputs */
+[["genText",updateGenerator],["genEc",updateGenerator],
+ ["wifiSsid",updateWifi],["wifiPass",updateWifi],["wifiSec",updateWifi],["wifiHidden",updateWifi],
+ ["vcName",updateVcard],["vcPhone",updateVcard],["vcEmail",updateVcard],["vcOrg",updateVcard],
+ ["vcTitle",updateVcard],["vcWeb",updateVcard],["vcAddr",updateVcard],
+ ["waCc",updateWhatsapp],["waNum",updateWhatsapp],["waMsg",updateWhatsapp],
+ ["upiId",updateUpi],["upiName",updateUpi],["upiAmt",updateUpi],["upiNote",updateUpi],
+ ["emTo",updateContact],["emSub",updateContact],["emBody",updateContact],
+ ["smsNum",updateContact],["smsBody",updateContact],["callNum",updateContact],
+ ["dzText",updateDesigner],["dzFg",updateDesigner],["dzBg",updateDesigner],["dzStyle",updateDesigner],
+ ["dzEc",updateDesigner],["dzLogo",updateDesigner],["dzLabel",updateDesigner],["dzSize",updateDesigner]
+].forEach(function(pair){
+  var el=document.getElementById(pair[0]);
+  el.addEventListener("input",pair[1]); el.addEventListener("change",pair[1]);
+});
+
+/* ---------- scanner ---------- */
+var camStream=null, camRaf=null, scannedText="";
+function scanError(msg){
+  var e=$("#scanErr"); e.textContent=msg||""; e.classList.toggle("show",!!msg);
+}
+function showScanResult(text){
+  scannedText=text;
+  $("#scanEmpty").style.display="none";
+  $("#scanResult").classList.add("show");
+  $("#scanText").textContent=text;
+  var openable=/^(https?:\/\/|tel:|mailto:|sms:|upi:\/\/|whatsapp:)/i.test(text);
+  $("#scanOpen").disabled=!openable;
+  $("#scanOpen").textContent=openable?"Open link":"Not a link";
+  toast("QR code read"); haptic("success");
+}
+function decodeCanvas(canvas){
+  if(typeof jsQR==="undefined"){ scanError("Scanner library still loading — check your connection and retry."); return null; }
+  var ctx=canvas.getContext("2d",{willReadFrequently:true});
+  var img=ctx.getImageData(0,0,canvas.width,canvas.height);
+  var res=jsQR(img.data,img.width,img.height,{inversionAttempts:"attemptBoth"});
+  return res?res.data:null;
+}
+function stopCamera(){
+  if(camRaf) cancelAnimationFrame(camRaf); camRaf=null;
+  if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; }
+  var v=$("#scanVideo"); if(v){ v.style.display="none"; v.srcObject=null; }
+  var f=$("#scanFrame"); if(f) f.style.display="none";
+  var idle=$("#scanIdle"); if(idle) idle.style.display="block";
+  var btn=$("#camBtn"); if(btn) btn.textContent="Start camera";
+}
+$("#camBtn").addEventListener("click",function(){
+  if(camStream){ stopCamera(); return; }
+  scanError("");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    scanError("Camera is not available here. Use “Scan from image” instead — take a photo of the code and pick it.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})
+  .then(function(stream){
+    camStream=stream;
+    var v=$("#scanVideo"); v.srcObject=stream; v.style.display="block";
+    $("#scanIdle").style.display="none"; $("#scanFrame").style.display="block";
+    $("#camBtn").textContent="Stop camera";
+    return v.play();
+  })
+  .then(function(){
+    var v=$("#scanVideo"), c=document.createElement("canvas");
+    (function loop(){
+      if(!camStream) return;
+      if(v.readyState===v.HAVE_ENOUGH_DATA&&v.videoWidth){
+        var scale=Math.min(1,720/v.videoWidth);
+        c.width=Math.round(v.videoWidth*scale); c.height=Math.round(v.videoHeight*scale);
+        c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+        var found=decodeCanvas(c);
+        if(found){ stopCamera(); showScanResult(found); return; }
+      }
+      camRaf=requestAnimationFrame(loop);
+    })();
+  })
+  .catch(function(err){
+    stopCamera();
+    scanError(err&&err.name==="NotAllowedError"
+      ? "Camera permission was denied. Allow camera access, or use “Scan from image”."
+      : "Could not start the camera on this device. Use “Scan from image” instead.");
+    haptic("error");
+  });
+});
+$("#scanFile").addEventListener("change",function(){
+  var file=this.files&&this.files[0]; this.value="";
+  if(!file) return;
+  scanError("");
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){
+    var scale=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+    var c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*scale); c.height=Math.round(img.naturalHeight*scale);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    var found=decodeCanvas(c);
+    if(found) showScanResult(found);
+    else { scanError("No QR code found in that image. Try a sharper, closer photo with the whole code visible."); haptic("error"); }
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); scanError("That file could not be read as an image."); };
+  img.src=url;
+});
+$("#scanCopy").addEventListener("click",function(){ if(scannedText) copyText(scannedText,"Scanned text copied"); });
+$("#scanOpen").addEventListener("click",function(){
+  if(!scannedText) return;
+  if(tg&&/^https?:\/\//i.test(scannedText)&&tg.openLink){ try{ tg.openLink(scannedText); return; }catch(e){} }
+  window.open(scannedText,"_blank","noopener");
+});
+$("#scanRemake").addEventListener("click",function(){
+  if(!scannedText) return;
+  openTool("generator"); $("#genText").value=scannedText; updateGenerator();
+});
+
+/* ---------- barcode ---------- */
+var BC_HINTS={
+ CODE128:"Code 128 accepts letters, numbers and symbols — ideal for SKUs and shelf labels.",
+ EAN13:"EAN-13 needs 12 or 13 digits. The last digit is a check digit — it is verified for you. Example: 5901234123457",
+ EAN8:"EAN-8 needs 7 or 8 digits. Example: 96385074",
+ UPC:"UPC-A needs 11 or 12 digits. Example: 012345678905",
+ CODE39:"Code 39 accepts A–Z, 0–9 and - . $ / + % space. Letters are converted to uppercase."
+};
+var barcodeOK=false;
+function updateBarcode(){
+  var fmt=$("#bcFormat").value, val=$("#bcValue").value.trim();
+  $("#bcHint").textContent=BC_HINTS[fmt];
+  var err=$("#bcErr"); err.classList.remove("show");
+  barcodeOK=false;
+  ["bcPng","bcSvgBtn","bcCopy"].forEach(function(id){ document.getElementById(id).disabled=true; });
+  var svg=$("#barcodeSvg");
+  if(!val){ svg.innerHTML=""; svg.style.display="none"; $("#bcPlaceholder").style.display="block"; return; }
+  if(typeof JsBarcode==="undefined"){
+    err.textContent="Barcode library still loading — check your connection and retry."; err.classList.add("show"); return;
+  }
+  try{
+    JsBarcode(svg,val,{format:fmt,displayValue:$("#bcShowText").checked,
+      width:2.2,height:96,margin:12,fontSize:18,background:"#ffffff",lineColor:"#101828"});
+    svg.style.display="block"; $("#bcPlaceholder").style.display="none";
+    barcodeOK=true;
+    ["bcPng","bcSvgBtn","bcCopy"].forEach(function(id){ document.getElementById(id).disabled=false; });
+  }catch(e){
+    svg.innerHTML=""; svg.style.display="none"; $("#bcPlaceholder").style.display="block";
+    err.textContent="That value is not valid for "+fmt.replace("CODE","Code ")+". "+BC_HINTS[fmt];
+    err.classList.add("show");
+  }
+}
+["bcFormat","bcValue","bcShowText"].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener("input",updateBarcode); el.addEventListener("change",updateBarcode);
+});
+function barcodeSVGString(){
+  var svg=$("#barcodeSvg").cloneNode(true);
+  svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  return new XMLSerializer().serializeToString(svg);
+}
+$("#bcSvgBtn").addEventListener("click",function(){
+  if(!barcodeOK) return;
+  downloadBlob(new Blob([barcodeSVGString()],{type:"image/svg+xml"}),"barcode.svg");
+  toast("Barcode SVG downloaded"); haptic("success");
+});
+$("#bcPng").addEventListener("click",function(){
+  if(!barcodeOK) return;
+  var img=new Image();
+  img.onload=function(){
+    var scale=3, c=document.createElement("canvas");
+    c.width=img.naturalWidth*scale; c.height=img.naturalHeight*scale;
+    var ctx=c.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){ if(b){ downloadBlob(b,"barcode.png"); toast("Barcode PNG downloaded"); haptic("success"); } },"image/png");
+  };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(barcodeSVGString());
+});
+$("#bcCopy").addEventListener("click",function(){ copyText($("#bcValue").value.trim(),"Barcode value copied"); });
+
+/* ---------- bulk ---------- */
+var bulkItems=[];
+$("#bulkMake").addEventListener("click",function(){
+  var err=$("#bulkErr"); err.classList.remove("show");
+  var lines=$("#bulkText").value.split("\n").map(function(s){return s.trim();}).filter(Boolean).slice(0,50);
+  bulkItems=lines;
+  var grid=$("#bulkGrid"); grid.innerHTML="";
+  if(!lines.length){
+    err.textContent="Paste at least one link or text — one per line.";
+    err.classList.add("show"); $("#bulkSheet").disabled=true; return;
+  }
+  var failed=0;
+  lines.forEach(function(text,i){
+    var item=document.createElement("div"); item.className="bulk-item";
+    var c=document.createElement("canvas"); c.width=360; c.height=360;
+    try{ drawQR(c.getContext("2d"),text,0,0,360,{ec:"M"}); }
+    catch(e){ failed++; c.getContext("2d").fillStyle="#fdecea"; c.getContext("2d").fillRect(0,0,360,360); }
+    var p=document.createElement("p"); p.textContent=text;
+    var b=document.createElement("button"); b.textContent="Download PNG";
+    b.addEventListener("click",function(){
+      var big=document.createElement("canvas"); big.width=1024; big.height=1024;
+      try{ drawQR(big.getContext("2d"),text,0,0,1024,{ec:"M"}); }catch(e){ toast("That line is too long for one code"); return; }
+      big.toBlob(function(blob){ if(blob) downloadBlob(blob,"qr-bulk-"+(i+1)+".png"); },"image/png");
+    });
+    item.appendChild(c); item.appendChild(p); item.appendChild(b);
+    grid.appendChild(item);
+  });
+  $("#bulkSheet").disabled=false;
+  toast(lines.length+" code"+(lines.length>1?"s":"")+" generated"); haptic("success");
+  if(failed){ err.textContent=failed+" line(s) were too long for a single QR code and are shown blank. Shorten those lines."; err.classList.add("show"); }
+});
+$("#bulkSheet").addEventListener("click",function(){
+  if(!bulkItems.length) return;
+  var cols=Math.min(5,Math.ceil(Math.sqrt(bulkItems.length)));
+  var rows=Math.ceil(bulkItems.length/cols);
+  var cell=420, labelH=64, pad=28;
+  var c=document.createElement("canvas");
+  c.width=cols*cell+pad*(cols+1); c.height=rows*(cell+labelH)+pad*(rows+1);
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  bulkItems.forEach(function(text,i){
+    var col=i%cols, row=Math.floor(i/cols);
+    var x=pad+col*(cell+pad), y=pad+row*(cell+labelH+pad);
+    try{ drawQR(ctx,text,x,y,cell,{ec:"M"}); }catch(e){}
+    ctx.fillStyle="#101828"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="600 25px -apple-system,'Segoe UI',Roboto,sans-serif";
+    var label=text.length>42?text.slice(0,42)+"…":text;
+    ctx.fillText(label,x+cell/2,y+cell+labelH/2,cell-8);
+  });
+  c.toBlob(function(blob){
+    if(blob){ downloadBlob(blob,"qr-sheet.png"); toast("Sheet downloaded — ready to print & cut"); haptic("success"); }
+  },"image/png");
+});
+
+/* ---------- init ---------- */
+renderGrid();
+updateBarcode();
+</script>
+</body>
+</html>

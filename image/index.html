@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Image Kit Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#141a2e;--mut:#64708c;--line:#e3e8f2;--acc:#6c4cf1;--acc2:#00b8a9;--btn:#6c4cf1;--btnink:#fff;--chip:#eef0fa;--r:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#171b30;--ink:#eef1ff;--mut:#9aa5c4;--line:#262c49;--chip:#1f2440}}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}button{min-height:42px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:26px;color:#fff;flex:none}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:2px 0 0;font-size:14px}
+.pill{margin-left:auto;background:var(--chip);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:4px 2px 12px}
+.tab{flex:1 1 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}.pill{margin-left:0}}
+.tool{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 14px;color:var(--ink);transition:.15s}
+.tool:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tool.on{border-color:var(--acc);box-shadow:0 8px 24px rgba(108,76,241,.18)}
+.tool .ic{font-size:26px;display:block;margin-bottom:8px}
+.tool b{display:block;font-size:15px}.tool small{color:var(--mut);line-height:1.35;display:block;margin-top:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.card h2{margin:0 0 4px;font-size:20px}.hint{color:var(--mut);font-size:13.5px;margin:0 0 14px;line-height:1.5}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--acc);color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+label.f{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=number],input[type=url],input[type=password],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px;resize:vertical;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:36px}
+input[type=color]{width:56px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:4px}
+.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:12px;padding:12px 18px;font-weight:800;flex:none}
+.btn.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--acc2)}
+.btn:disabled{opacity:.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prevwrap{position:relative;border-radius:16px;overflow:hidden;background:repeating-conic-gradient(#d9deeb 0 25%,#eef1f8 0 50%) 0 0/22px 22px;border:1px solid var(--line);text-align:center}
+.prevwrap img,.prevwrap canvas{max-width:100%;max-height:460px;display:block;margin:0 auto}
+#cropBox{position:absolute;border:2.5px solid var(--acc);background:rgba(108,76,241,.15);display:none;touch-action:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.meta span{background:var(--chip);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.out{margin-top:14px;display:none}.out.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:20px;display:block}.stat small{color:var(--mut);font-weight:700}
+video,audio{width:100%;border-radius:14px;background:#000}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#141a2e;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+#toast.show{transform:translateX(-50%)}
+.suite{display:none}.suite.on{display:block}
+.favgrid{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.fav{text-align:center}.fav img{border:1px solid var(--line);border-radius:8px;background:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:10px;border:1px solid var(--line)}
+footer{color:var(--mut);font-size:12.5px;text-align:center;margin-top:28px;line-height:1.6}
+.mono{font-family:"JetBrains Mono",monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🖼️</div>
+  <div><h1>Image<span>Kit</span> <span style="color:var(--mut);font-size:16px">+ 5 suites</span></h1>
+  <p class="sub">PDF · Image · Video · Audio · Text · QR — free tools, right on your phone.</p></div>
+  <div class="pill">🔒 Files never upload</div>
+</header>
+
+<nav class="tabs" id="suiteTabs"></nav>
+
+<!-- IMAGE SUITE -->
+<section class="suite" id="suite-image">
+  <div class="grid" id="imgTools"></div>
+  <div class="card">
+    <h2 id="imgToolTitle">Resize image</h2><p class="hint" id="imgToolHint"></p>
+    <div class="drop" id="imgDrop">📁 Tap to choose an image, or drop it here<br><small>PNG · JPG · WebP · GIF — processed on this device</small></div>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+    <div class="row" style="margin-top:10px">
+      <button class="btn alt" id="sampleBtn" style="flex:none">🎨 Use sample image</button>
+      <span class="hint" id="imgName" style="margin:0">No image yet — try the sample to test every tool.</span>
+    </div>
+    <div class="meta" id="imgMeta"></div>
+    <div class="prevwrap" id="prevWrap" style="display:none"><img id="imgPreview" alt="Your image preview"><div id="cropBox"></div></div>
+    <div id="imgControls"></div>
+    <div class="out" id="imgOut">
+      <label class="f">Result</label>
+      <div class="prevwrap"><canvas id="resultCanvas"></canvas></div>
+      <div class="meta" id="resultMeta"></div>
+      <div class="row">
+        <button class="btn teal" id="imgDownload">⬇ Download result</button>
+        <button class="btn alt" id="useResultBtn">↩ Use result as new image</button>
+        <button class="btn alt" id="sendBotBtn" style="display:none">✈ Send info to bot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PDF SUITE -->
+<section class="suite" id="suite-pdf">
+  <div class="grid" id="pdfTools"></div>
+  <div class="card"><h2 id="pdfTitle"></h2><p class="hint" id="pdfHint"></p><div id="pdfBody"></div></div>
+</section>
+
+<!-- VIDEO SUITE -->
+<section class="suite" id="suite-video">
+  <div class="grid" id="vidTools"></div>
+  <div class="card"><h2>Video tools</h2><p class="hint">Load a video, grab frames, or trim a clip and export it as WebM — all on-device.</p>
+    <div class="drop" id="vidDrop">🎬 Tap to choose a video</div><input type="file" id="vidFile" accept="video/*" hidden>
+    <div class="meta" id="vidMeta"></div>
+    <video id="vidEl" controls playsinline style="display:none"></video>
+    <div id="vidControls" style="display:none">
+      <div class="row"><div><label class="f">Trim start (sec)</label><input type="number" id="vidStart" value="0" min="0" step="0.1"></div>
+      <div><label class="f">Trim end (sec)</label><input type="number" id="vidEnd" value="5" min="0" step="0.1"></div>
+      <div><label class="f">Sound</label><select id="vidMute"><option value="keep">Keep sound</option><option value="mute">Mute clip</option></select></div></div>
+      <div class="chips">
+        <button class="chip" id="frameBtn">📸 Capture current frame (PNG)</button>
+        <button class="chip" id="thumbBtn">🖼 Auto thumbnail (1s mark)</button>
+        <button class="chip" id="trimBtn">✂ Trim &amp; export WebM</button>
+      </div>
+      <p class="hint" id="vidStatus">Trim export records in real time — a 5-second clip takes 5 seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIO SUITE -->
+<section class="suite" id="suite-audio">
+  <div class="grid" id="audTools"></div>
+  <div class="card"><h2>Audio tools</h2><p class="hint">Trim, speed up, change volume and export a clean WAV file.</p>
+    <div class="drop" id="audDrop">🎵 Tap to choose an audio file</div><input type="file" id="audFile" accept="audio/*" hidden>
+    <div class="meta" id="audMeta"></div>
+    <canvas id="wave" width="900" height="140" style="width:100%;display:none;border:1px solid var(--line);border-radius:14px;background:var(--bg)"></canvas>
+    <audio id="audEl" controls style="display:none;margin-top:10px"></audio>
+    <div id="audControls" style="display:none">
+      <div class="row"><div><label class="f">Start (sec)</label><input type="number" id="audStart" value="0" min="0" step="0.1"></div>
+      <div><label class="f">End (sec)</label><input type="number" id="audEnd" value="10" min="0" step="0.1"></div>
+      <div><label class="f">Speed</label><select id="audSpeed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div>
+      <div><label class="f">Volume %</label><input type="number" id="audGain" value="100" min="0" max="300"></div></div>
+      <div class="chips"><button class="chip" id="audExport">⬇ Export edited WAV</button>
+      <button class="chip" id="audRing">🔔 First 30s as ringtone WAV</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEXT SUITE -->
+<section class="suite" id="suite-text">
+  <div class="grid" id="txtTools"></div>
+  <div class="card"><h2>Text tools</h2><p class="hint">Type or paste — counts update live, transforms apply instantly.</p>
+    <textarea id="txtIn" placeholder="Type or paste your text here…">Hello Hubballi! ImageKit makes quick tools simple.</textarea>
+    <div class="stats" id="txtStats"></div>
+    <div class="chips" id="txtBtns"></div>
+    <label class="f">Output</label><textarea id="txtOut" readonly placeholder="Result appears here"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="txtCopy" style="flex:none">📋 Copy output</button>
+    <button class="btn alt" id="txtDownload" style="flex:none">⬇ Download .txt</button></div>
+    <label class="f">Password generator</label>
+    <div class="row"><div><input type="number" id="pwLen" value="16" min="6" max="64"></div>
+    <button class="btn alt" id="pwBtn" style="flex:none">🔑 Generate strong password</button></div>
+    <div class="meta" id="pwOut"></div>
+  </div>
+</section>
+
+<!-- QR SUITE -->
+<section class="suite" id="suite-qr">
+  <div class="grid" id="qrTools"></div>
+  <div class="card"><h2 id="qrTitle">QR generator</h2><p class="hint" id="qrHint"></p><div id="qrBody"></div></div>
+</section>
+
+<footer>Everything runs locally in your browser / Telegram — no uploads, no sign-up.<br>Part of the Kit family: PDF · Image · Video · Audio · Text · QR</footer>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+var inTG=!!(tg&&tg.initData);
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600);
+  if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}}
+function fmtB(b){if(!b&&b!==0)return"—";if(b<1024)return b+" B";if(b<1048576)return(b/1024).toFixed(1)+" KB";return(b/1048576).toFixed(2)+" MB"}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast("Downloading "+name)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+if(tg){try{tg.ready();tg.expand();
+  var tp=tg.themeParams||{};
+  if(tp.bg_color)document.documentElement.style.setProperty("--bg",tp.bg_color);
+  if(tp.secondary_bg_color)document.documentElement.style.setProperty("--card",tp.secondary_bg_color);
+  if(tp.text_color)document.documentElement.style.setProperty("--ink",tp.text_color);
+  if(tp.hint_color)document.documentElement.style.setProperty("--mut",tp.hint_color);
+  if(tp.button_color)document.documentElement.style.setProperty("--btn",tp.button_color);
+  if(tp.button_text_color)document.documentElement.style.setProperty("--btnink",tp.button_text_color);
+}catch(e){}}
+
+/* ---------- suite tabs ---------- */
+var SUITES=[["image","🖼️ Image"],["pdf","📄 PDF"],["video","🎬 Video"],["audio","🎵 Audio"],["text","✍️ Text"],["qr","🔳 QR"]];
+SUITES.forEach(function(s){var b=document.createElement("button");b.className="tab"+(s[0]==="image"?" on":"");b.textContent=s[1];b.dataset.suite=s[0];
+  b.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===b)});
+    document.querySelectorAll(".suite").forEach(function(x){x.classList.remove("on")});
+    $("suite-"+s[0]).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})};
+  $("suiteTabs").appendChild(b)});
+$("suite-image").classList.add("on");
+function toolGrid(el,tools,onPick){tools.forEach(function(t,i){var b=document.createElement("button");b.className="tool"+(i===0?" on":"");
+  b.innerHTML='<span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small>';
+  b.onclick=function(){el.querySelectorAll(".tool").forEach(function(x){x.classList.toggle("on",x===b)});onPick(t[0])};
+  el.appendChild(b)})}
+</script>
+<script>
+/* ================= IMAGE SUITE ================= */
+var IMG={img:null,name:"image",size:0,type:"",tool:"resize",result:null,resultType:"image/png",crop:null};
+var IMG_TOOLS=[
+ ["resize","↔️","Resize","Pixels, % and presets"],
+ ["compress","🗜️","Compress","Shrink file size, see before/after"],
+ ["convert","🔄","Convert","PNG · JPG · WebP"],
+ ["crop","✂️","Crop","Drag a box or pick an aspect"],
+ ["rotate","🔃","Rotate / Flip","Turn and mirror"],
+ ["filters","🎚️","Filters","Sliders + one-tap presets"],
+ ["watermark","💧","Watermark","Add your name or logo text"],
+ ["corners","⬜","Corners + Border","Rounded corners, frames"],
+ ["favicon","⭐","Favicon maker","16 · 32 · 180 · 512 px"],
+ ["meme","😂","Meme text","Top & bottom captions"],
+ ["info","ℹ️","Image info","Size, dimensions, colours"],
+ ["blurframe","📱","Blur frame","Fit posts into 1:1 / 4:5 / 9:16"]];
+var IMG_HINTS={resize:"Set exact pixels or scale by percent. Presets cover common social sizes.",
+ compress:"Lower quality = smaller file. Watch the size update live, then download.",
+ convert:"Switch format instantly. JPG is smallest for photos, PNG keeps transparency, WebP balances both.",
+ crop:"Drag on the image to draw your crop box, or tap an aspect preset for a centred crop.",
+ rotate:"Rotate in 90° steps or any angle, and flip horizontally or vertically.",
+ filters:"Tune brightness, contrast, colour and blur — or start from a preset look.",
+ watermark:"Stamp your name across the image so reposts still credit you.",
+ corners:"Round the corners (transparent PNG) and add a coloured border.",
+ favicon:"Turn any image into website / app icons at every standard size.",
+ meme:"Classic top-and-bottom meme captions with bold outlined text.",
+ info:"Everything about this image, plus its main colours.",
+ blurframe:"No more awkward crops: your full photo sits over a blurred copy of itself, sized for social posts."};
+toolGrid($("imgTools"),IMG_TOOLS,function(id){IMG.tool=id;renderImgTool()});
+
+function makeSample(){var c=document.createElement("canvas");c.width=1200;c.height=800;var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,"#2b6cb0");g.addColorStop(.55,"#90cdf4");g.addColorStop(.56,"#68d391");g.addColorStop(1,"#276749");
+ x.fillStyle=g;x.fillRect(0,0,1200,800);
+ x.fillStyle="#fbd38d";x.beginPath();x.arc(980,150,80,0,7);x.fill();
+ x.fillStyle="rgba(255,255,255,.9)";[[220,130,90],[330,120,65],[700,90,70]].forEach(function(cl){x.beginPath();x.arc(cl[0],cl[1],cl[2]*.55,0,7);x.arc(cl[0]+cl[2]*.6,cl[1]+8,cl[2]*.42,0,7);x.fill()});
+ x.fillStyle="#4a5568";x.beginPath();x.moveTo(0,450);x.lineTo(300,240);x.lineTo(560,450);x.closePath();x.fill();
+ x.fillStyle="#718096";x.beginPath();x.moveTo(380,450);x.lineTo(680,210);x.lineTo(980,450);x.closePath();x.fill();
+ x.fillStyle="#fff";x.beginPath();x.moveTo(612,272);x.lineTo(680,210);x.lineTo(748,272);x.lineTo(700,258);x.lineTo(680,278);x.lineTo(655,256);x.closePath();x.fill();
+ x.fillStyle="#22543d";for(var i=0;i<14;i++){var tx=40+i*85,th=90+((i*37)%70);x.beginPath();x.moveTo(tx,800);x.lineTo(tx+26,800-th);x.lineTo(tx+52,800);x.closePath();x.fill()}
+ x.fillStyle="#e53e3e";x.fillRect(520,600,170,110);x.fillStyle="#742a2a";x.beginPath();x.moveTo(500,600);x.lineTo(605,535);x.lineTo(710,600);x.closePath();x.fill();
+ x.fillStyle="#fff";x.fillRect(585,645,42,65);x.fillStyle="#fefcbf";x.fillRect(540,625,34,34);x.fillRect(640,625,34,34);
+ c.toBlob(function(b){loadImageBlob(b,"sample-landscape.png")},"image/png")}
+function loadImageBlob(blob,name){var url=URL.createObjectURL(blob);var im=new Image();
+ im.onload=function(){IMG.img=im;IMG.name=name.replace(/\.[^.]+$/,"");IMG.size=blob.size;IMG.type=blob.type||"image/png";
+   $("imgPreview").src=url;$("prevWrap").style.display="block";$("imgName").textContent=name;
+   $("imgMeta").innerHTML="<span>"+im.naturalWidth+" × "+im.naturalHeight+" px</span><span>"+fmtB(blob.size)+"</span><span>"+esc(IMG.type)+"</span><span>Aspect "+(im.naturalWidth/im.naturalHeight).toFixed(2)+":1</span>";
+   IMG.crop=null;$("cropBox").style.display="none";hideResult();renderImgTool();toast("Image loaded ✓")};
+ im.onerror=function(){toast("Could not read that image")};im.src=url}
+$("sampleBtn").onclick=makeSample;
+$("imgDrop").onclick=function(){$("imgFile").click()};
+$("imgFile").onchange=function(e){if(e.target.files[0])loadImageBlob(e.target.files[0],e.target.files[0].name)};
+["dragover","dragleave","drop"].forEach(function(ev){$("imgDrop").addEventListener(ev,function(e){e.preventDefault();
+  $("imgDrop").classList.toggle("over",ev==="dragover");
+  if(ev==="drop"&&e.dataTransfer.files[0])loadImageBlob(e.dataTransfer.files[0],e.dataTransfer.files[0].name)})});
+function needImg(){if(!IMG.img){toast("Load an image first — or tap “Use sample image”");return false}return true}
+function baseCanvas(w,h){var c=document.createElement("canvas");c.width=w||IMG.img.naturalWidth;c.height=h||IMG.img.naturalHeight;return c}
+function hideResult(){$("imgOut").classList.remove("show");IMG.result=null;
+  if(tg&&tg.MainButton)try{tg.MainButton.hide()}catch(e){}}
+function showResult(canvas,type,suffix){IMG.result=canvas;IMG.resultType=type||"image/png";IMG.suffix=suffix||"edited";
+ var rc=$("resultCanvas");rc.width=canvas.width;rc.height=canvas.height;rc.getContext("2d").drawImage(canvas,0,0);
+ $("imgOut").classList.add("show");
+ canvas.toBlob(function(b){$("resultMeta").innerHTML="<span>"+canvas.width+" × "+canvas.height+" px</span><span>"+fmtB(b?b.size:0)+"</span><span>"+IMG.resultType+"</span>"+
+   (IMG.size?"<span>"+(b&&b.size<IMG.size?"▼ "+Math.round((1-b.size/IMG.size)*100)+"% smaller":"original "+fmtB(IMG.size))+"</span>":"")},IMG.resultType,.92);
+ if(inTG&&tg.MainButton){try{tg.MainButton.setText("⬇ Download result");tg.MainButton.show();
+   tg.MainButton.onClick(downloadResult)}catch(e){}}
+ $("sendBotBtn").style.display=inTG?"":"none";
+ $("imgOut").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function ext(t){return t==="image/jpeg"?"jpg":t==="image/webp"?"webp":"png"}
+function downloadResult(){if(!IMG.result)return;IMG.result.toBlob(function(b){dl(b,IMG.name+"-"+IMG.suffix+"."+ext(IMG.resultType))},IMG.resultType,.92)}
+$("imgDownload").onclick=downloadResult;
+$("useResultBtn").onclick=function(){if(!IMG.result)return;IMG.result.toBlob(function(b){loadImageBlob(b,IMG.name+"-"+IMG.suffix+"."+ext(IMG.resultType))},IMG.resultType,.95)};
+$("sendBotBtn").onclick=function(){if(tg&&tg.sendData){tg.sendData(JSON.stringify({tool:IMG.tool,file:IMG.name+"-"+IMG.suffix+"."+ext(IMG.resultType),
+  width:IMG.result?IMG.result.width:0,height:IMG.result?IMG.result.height:0}));toast("Sent to bot ✓")}};
+
+function ctl(html){$("imgControls").innerHTML=html}
+function applyBtn(label){return '<div class="row" style="margin-top:14px"><button class="btn" id="applyBtn" style="flex:none">'+label+'</button></div>'}
+function renderImgTool(){var t=IMG.tool;
+ $("imgToolTitle").textContent=IMG_TOOLS.filter(function(x){return x[0]===t})[0][2];
+ $("imgToolHint").textContent=IMG_HINTS[t];$("cropBox").style.display="none";hideResult();
+ var W=IMG.img?IMG.img.naturalWidth:1200,H=IMG.img?IMG.img.naturalHeight:800;
+ if(t==="resize"){ctl('<div class="row"><div><label class="f">Width (px)</label><input type="number" id="rzW" value="'+W+'"></div>'+
+   '<div><label class="f">Height (px)</label><input type="number" id="rzH" value="'+H+'"></div>'+
+   '<div><label class="f">Keep aspect</label><select id="rzLock"><option value="1">Locked</option><option value="0">Free</option></select></div></div>'+
+   '<label class="f">Scale: <span id="rzPctV">100</span>%</label><input type="range" id="rzPct" min="5" max="200" value="100">'+
+   '<div class="chips">'+[25,50,75,100].map(function(p){return '<button class="chip" data-pct="'+p+'">'+p+'%</button>'}).join("")+
+   [1920,1080,720,480].map(function(w){return '<button class="chip" data-w="'+w+'">'+w+'px wide</button>'}).join("")+'</div>'+applyBtn("↔️ Resize image"));
+  var ratio=W/H;
+  $("rzW").oninput=function(){if($("rzLock").value==="1")$("rzH").value=Math.round($("rzW").value/ratio)};
+  $("rzH").oninput=function(){if($("rzLock").value==="1")$("rzW").value=Math.round($("rzH").value*ratio)};
+  $("rzPct").oninput=function(){$("rzPctV").textContent=this.value;$("rzW").value=Math.round(W*this.value/100);$("rzH").value=Math.round(H*this.value/100)};
+  document.querySelectorAll("[data-pct]").forEach(function(b){b.onclick=function(){$("rzPct").value=b.dataset.pct;$("rzPct").dispatchEvent(new Event("input"))}});
+  document.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){$("rzW").value=b.dataset.w;$("rzW").dispatchEvent(new Event("input"))}});
+  $("applyBtn").onclick=function(){if(!needImg())return;var w=Math.max(1,+$("rzW").value),h=Math.max(1,+$("rzH").value);
+    var c=baseCanvas(w,h);c.getContext("2d").drawImage(IMG.img,0,0,w,h);showResult(c,"image/png","resized-"+w+"x"+h)}}
+ else if(t==="compress"){ctl('<label class="f">Quality: <span id="cpQV">70</span>%</label><input type="range" id="cpQ" min="5" max="100" value="70">'+
+   '<label class="f">Format</label><select id="cpFmt"><option value="image/jpeg">JPG (smallest for photos)</option><option value="image/webp">WebP</option></select>'+
+   '<div class="stats"><div class="stat"><b>'+fmtB(IMG.size)+'</b><small>BEFORE</small></div><div class="stat"><b id="cpAfter">…</b><small>AFTER</small></div>'+
+   '<div class="stat"><b id="cpSave">…</b><small>SAVED</small></div><div class="stat"><b>'+W+'×'+H+'</b><small>PIXELS</small></div></div>'+applyBtn("🗜️ Compress & preview"));
+  function est(){if(!IMG.img)return;var c=baseCanvas();var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(IMG.img,0,0);
+    c.toBlob(function(b){$("cpAfter").textContent=fmtB(b.size);$("cpSave").textContent=IMG.size?Math.max(0,Math.round((1-b.size/IMG.size)*100))+"%":"—"},$("cpFmt").value,+$("cpQ").value/100)}
+  $("cpQ").oninput=function(){$("cpQV").textContent=this.value;est()};$("cpFmt").onchange=est;est();
+  $("applyBtn").onclick=function(){if(!needImg())return;var c=baseCanvas();var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+    x.drawImage(IMG.img,0,0);showResult(c,$("cpFmt").value,"compressed")}}
+ else if(t==="convert"){ctl('<div class="chips">'+[["image/png","PNG — transparency"],["image/jpeg","JPG — photos"],["image/webp","WebP — modern, small"]].map(function(f){
+   return '<button class="chip" data-fmt="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div><p class="hint">Tap a format to convert and preview. Download keeps full resolution.</p>');
+  document.querySelectorAll("[data-fmt]").forEach(function(b){b.onclick=function(){if(!needImg())return;var c=baseCanvas();var x=c.getContext("2d");
+    if(b.dataset.fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(IMG.img,0,0);
+    showResult(c,b.dataset.fmt,"converted") }})}
+ else if(t==="crop"){ctl('<div class="chips">'+[["1:1",1],["4:5",.8],["3:2",1.5],["16:9",16/9],["9:16",9/16],["Free",0]].map(function(a){
+   return '<button class="chip" data-asp="'+a[1]+'">'+a[0]+'</button>'}).join("")+'</div>'+
+   '<p class="hint" id="cropInfo">Drag on the image above to draw a crop box, or tap an aspect for a centred crop.</p>'+applyBtn("✂️ Crop image"));
+  document.querySelectorAll("[data-asp]").forEach(function(b){b.onclick=function(){if(!needImg())return;var asp=+b.dataset.asp;
+    if(!asp){IMG.crop=null;$("cropBox").style.display="none";$("cropInfo").textContent="Free crop: drag on the image.";return}
+    var w=W,h=W/asp;if(h>H){h=H;w=H*asp}IMG.crop={x:(W-w)/2,y:(H-h)/2,w:w,h:h};drawCropBox();
+    $("cropInfo").textContent="Centred "+b.textContent+" crop: "+Math.round(w)+" × "+Math.round(h)+" px"}});
+  $("applyBtn").onclick=function(){if(!needImg())return;if(!IMG.crop){toast("Draw a crop box or pick an aspect first");return}
+    var k=IMG.crop,c=baseCanvas(Math.round(k.w),Math.round(k.h));
+    c.getContext("2d").drawImage(IMG.img,k.x,k.y,k.w,k.h,0,0,c.width,c.height);showResult(c,"image/png","cropped")}}
+ else if(t==="rotate"){ctl('<div class="chips"><button class="chip" data-rot="-90">↩ 90° left</button><button class="chip" data-rot="90">↪ 90° right</button>'+
+   '<button class="chip" data-rot="180">180°</button><button class="chip" id="flipH">⇋ Flip horizontal</button><button class="chip" id="flipV">⇵ Flip vertical</button></div>'+
+   '<label class="f">Fine angle: <span id="angV">0</span>°</label><input type="range" id="ang" min="-45" max="45" value="0">'+applyBtn("🔃 Apply angle"));
+  function rot(deg,fh,fv){if(!needImg())return;var rad=deg*Math.PI/180;
+    var w=Math.abs(W*Math.cos(rad))+Math.abs(H*Math.sin(rad)),h=Math.abs(W*Math.sin(rad))+Math.abs(H*Math.cos(rad));
+    var c=baseCanvas(Math.round(w),Math.round(h)),x=c.getContext("2d");
+    x.translate(c.width/2,c.height/2);x.rotate(rad);x.scale(fh?-1:1,fv?-1:1);x.drawImage(IMG.img,-W/2,-H/2);
+    showResult(c,"image/png","rotated")}
+  document.querySelectorAll("[data-rot]").forEach(function(b){b.onclick=function(){rot(+b.dataset.rot)}});
+  $("flipH").onclick=function(){rot(0,true,false)};$("flipV").onclick=function(){rot(0,false,true)};
+  $("ang").oninput=function(){$("angV").textContent=this.value};
+  $("applyBtn").onclick=function(){rot(+$("ang").value)}}
+ else if(t==="filters"){var S=[["br","Brightness",50,150,100,"%"],["ct","Contrast",50,150,100,"%"],["sa","Saturation",0,200,100,"%"],
+    ["gr","Grayscale",0,100,0,"%"],["se","Sepia",0,100,0,"%"],["bl","Blur",0,10,0,"px"]];
+  ctl('<div class="chips">'+[["Original",[100,100,100,0,0,0]],["Vivid",[105,115,160,0,0,0]],["Mono",[100,110,0,100,0,0]],
+    ["Warm",[105,105,120,0,45,0]],["Vintage",[95,90,75,0,60,0]],["Soft",[108,92,110,0,10,2]]].map(function(p,i){
+    return '<button class="chip" data-preset="'+i+'">'+p[0]+'</button>'}).join("")+'</div>'+
+    S.map(function(s){return '<label class="f">'+s[1]+': <span id="fv-'+s[0]+'">'+s[4]+'</span>'+s[5]+'</label><input type="range" id="f-'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" value="'+s[4]+'">'}).join("")+
+    applyBtn("🎚️ Apply filters"));
+  var PRESETS=[[100,100,100,0,0,0],[105,115,160,0,0,0],[100,110,0,100,0,0],[105,105,120,0,45,0],[95,90,75,0,60,0],[108,92,110,0,10,2]];
+  function applyF(){if(!needImg())return;var v=S.map(function(s){return +$("f-"+s[0]).value});
+    var c=baseCanvas(),x=c.getContext("2d");
+    x.filter="brightness("+v[0]+"%) contrast("+v[1]+"%) saturate("+v[2]+"%) grayscale("+v[3]+"%) sepia("+v[4]+"%) blur("+v[5]+"px)";
+    x.drawImage(IMG.img,0,0);showResult(c,"image/png","filtered")}
+  S.forEach(function(s){$("f-"+s[0]).oninput=function(){$("fv-"+s[0]).textContent=this.value}});
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.onclick=function(){var p=PRESETS[+b.dataset.preset];
+    S.forEach(function(s,i){$("f-"+s[0]).value=p[i];$("fv-"+s[0]).textContent=p[i]});applyF()}});
+  $("applyBtn").onclick=applyF}
+ else if(t==="watermark"){ctl('<label class="f">Watermark text</label><input type="text" id="wmText" value="© MyBrand">'+
+   '<div class="row"><div><label class="f">Position</label><select id="wmPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option>'+
+   '<option value="tr">Top right</option><option value="tl">Top left</option><option value="center">Centre (diagonal)</option><option value="tile">Tiled everywhere</option></select></div>'+
+   '<div><label class="f">Colour</label><input type="color" id="wmColor" value="#ffffff"></div></div>'+
+   '<label class="f">Opacity: <span id="wmOV">60</span>%</label><input type="range" id="wmO" min="10" max="100" value="60">'+
+   '<label class="f">Size: <span id="wmSV">5</span>% of width</label><input type="range" id="wmS" min="2" max="15" value="5">'+applyBtn("💧 Add watermark"));
+  $("wmO").oninput=function(){$("wmOV").textContent=this.value};$("wmS").oninput=function(){$("wmSV").textContent=this.value};
+  $("applyBtn").onclick=function(){if(!needImg())return;var c=baseCanvas(),x=c.getContext("2d");x.drawImage(IMG.img,0,0);
+    var fs=Math.max(14,W*+$("wmS").value/100);x.font="800 "+fs+"px 'Plus Jakarta Sans',sans-serif";
+    x.fillStyle=$("wmColor").value;x.globalAlpha=+$("wmO").value/100;x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=fs*.12;
+    var txt=$("wmText").value||"©",tw=x.measureText(txt).width,pad=fs*.7,pos=$("wmPos").value;
+    if(pos==="tile"){x.save();x.translate(W/2,H/2);x.rotate(-.5);
+      for(var yy=-H;yy<H;yy+=fs*3.2)for(var xx=-W;xx<W;xx+=tw+fs*2.5)x.fillText(txt,xx,yy);x.restore()}
+    else if(pos==="center"){x.save();x.translate(W/2,H/2);x.rotate(-.5);x.textAlign="center";x.fillText(txt,0,0);x.restore()}
+    else{var px=pos.indexOf("r")>0?W-tw-pad:pad,py=pos.indexOf("b")===0?H-pad:pad+fs;x.fillText(txt,px,py)}
+    showResult(c,"image/png","watermarked")}}
+ else if(t==="corners"){ctl('<label class="f">Corner radius: <span id="crV">60</span>px</label><input type="range" id="cr" min="0" max="300" value="60">'+
+   '<div class="row"><div><label class="f">Border width (px)</label><input type="number" id="bdW" value="12" min="0" max="120"></div>'+
+   '<div><label class="f">Border colour</label><input type="color" id="bdC" value="#6c4cf1"></div></div>'+applyBtn("⬜ Apply corners + border"));
+  $("cr").oninput=function(){$("crV").textContent=this.value};
+  $("applyBtn").onclick=function(){if(!needImg())return;var r=+$("cr").value,bw=+$("bdW").value;
+    var c=baseCanvas(),x=c.getContext("2d");
+    function rr(inset,rad){x.beginPath();x.roundRect(inset,inset,W-inset*2,H-inset*2,Math.max(0,rad));}
+    rr(0,r);x.save();x.clip();x.drawImage(IMG.img,0,0);x.restore();
+    if(bw>0){rr(bw/2,r-bw/2);x.lineWidth=bw;x.strokeStyle=$("bdC").value;x.stroke()}
+    showResult(c,"image/png","rounded")}}
+ else if(t==="favicon"){ctl('<p class="hint">Square-crops the centre of your image, then exports every standard icon size.</p>'+
+   '<div class="favgrid" id="favGrid"></div>'+applyBtn("⭐ Generate favicons"));
+  $("applyBtn").onclick=function(){if(!needImg())return;var side=Math.min(W,H),sx=(W-side)/2,sy=(H-side)/2;
+    $("favGrid").innerHTML="";
+    [16,32,180,512].forEach(function(s){var c=baseCanvas(s,s);c.getContext("2d").drawImage(IMG.img,sx,sy,side,side,0,0,s,s);
+      var d=document.createElement("div");d.className="fav";
+      d.innerHTML='<img src="'+c.toDataURL("image/png")+'" width="'+Math.min(s,96)+'" height="'+Math.min(s,96)+'" alt="Favicon '+s+'px"><br><b>'+s+'×'+s+'</b><br>';
+      var b=document.createElement("button");b.className="chip";b.textContent="⬇ PNG";
+      b.onclick=function(){c.toBlob(function(bl){dl(bl,"favicon-"+s+".png")},"image/png")};
+      d.appendChild(b);$("favGrid").appendChild(d)});
+    var big=baseCanvas(512,512);big.getContext("2d").drawImage(IMG.img,sx,sy,side,side,0,0,512,512);
+    showResult(big,"image/png","favicon-512")}}
+ else if(t==="meme"){ctl('<label class="f">Top text</label><input type="text" id="memeTop" value="WHEN THE TOOL IS FREE">'+
+   '<label class="f">Bottom text</label><input type="text" id="memeBot" value="AND NEEDS NO SIGN-UP">'+
+   '<label class="f">Text size: <span id="memeSV">9</span>%</label><input type="range" id="memeS" min="4" max="16" value="9">'+applyBtn("😂 Make meme"));
+  $("memeS").oninput=function(){$("memeSV").textContent=this.value};
+  $("applyBtn").onclick=function(){if(!needImg())return;var c=baseCanvas(),x=c.getContext("2d");x.drawImage(IMG.img,0,0);
+    var fs=W*+$("memeS").value/100;x.font="900 "+fs+"px Impact,'Arial Black',sans-serif";x.textAlign="center";
+    x.lineWidth=fs/7;x.strokeStyle="#000";x.fillStyle="#fff";x.lineJoin="round";
+    function wrap(txt,y,dir){var words=txt.toUpperCase().split(" "),lines=[],line="";
+      words.forEach(function(w){if(x.measureText(line+" "+w).width>W*.94&&line){lines.push(line);line=w}else line=line?line+" "+w:w});
+      if(line)lines.push(line);
+      lines.forEach(function(l,i){var yy=dir>0?y+i*fs*1.12:y-(lines.length-1-i)*fs*1.12;
+        x.strokeText(l,W/2,yy);x.fillText(l,W/2,yy)})}
+    if($("memeTop").value)wrap($("memeTop").value,fs*1.05,1);
+    if($("memeBot").value)wrap($("memeBot").value,H-fs*.35,-1);
+    showResult(c,"image/jpeg","meme")}}
+ else if(t==="info"){ctl('<div id="infoBody"><p class="hint">Load an image to see its details.</p></div>');
+  if(IMG.img){var c=baseCanvas(),x=c.getContext("2d");x.drawImage(IMG.img,0,0);
+    var d;try{d=x.getImageData(0,0,W,H).data}catch(e){}
+    var counts={};
+    if(d){for(var i=0;i<d.length;i+=40){var key=[d[i]>>5,d[i+1]>>5,d[i+2]>>5].join(",");
+      counts[key]=(counts[key]||0)+1}}
+    var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,6).map(function(k){
+      var p=k.split(",").map(function(v){return (+v*32+16).toString(16).padStart(2,"0")});return "#"+p.join("")});
+    $("infoBody").innerHTML='<div class="stats"><div class="stat"><b>'+W+'×'+H+'</b><small>DIMENSIONS</small></div>'+
+     '<div class="stat"><b>'+fmtB(IMG.size)+'</b><small>FILE SIZE</small></div>'+
+     '<div class="stat"><b>'+(W*H/1e6).toFixed(2)+'</b><small>MEGAPIXELS</small></div>'+
+     '<div class="stat"><b>'+(W/H).toFixed(2)+':1</b><small>ASPECT</small></div></div>'+
+     '<p class="hint">Type: <b>'+esc(IMG.type||"unknown")+'</b> · Name: <b>'+esc(IMG.name)+'</b><br>'+
+     'Fits: '+(W>=1080?"✓ Instagram post (1080) ":"")+(H>=1920?"✓ Story/Reel height ":"")+(W>=1200?"✓ Web hero":"")+'</p>'+
+     '<label class="f">Main colours (tap to copy)</label><div class="swatches">'+
+     top.map(function(hex){return '<button class="sw" data-hex="'+hex+'" style="background:'+hex+'" title="'+hex+'"></button>'}).join("")+
+     '</div><div class="meta">'+top.map(function(hex){return "<span class='mono'>"+hex+"</span>"}).join("")+'</div>';
+    document.querySelectorAll("[data-hex]").forEach(function(b){b.onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.hex);toast("Copied "+b.dataset.hex)}})}}
+ else if(t==="blurframe"){ctl('<label class="f">Post size</label><div class="chips">'+
+   [["1:1 Square",1080,1080],["4:5 Portrait",1080,1350],["9:16 Story/Reel",1080,1920],["16:9 Wide",1920,1080]].map(function(r,i){
+     return '<button class="chip'+(i===1?" on":"")+'" data-ratio="'+r[1]+"x"+r[2]+'">'+r[0]+'</button>'}).join("")+'</div>'+
+   '<label class="f">Background blur: <span id="bfV">40</span>px</label><input type="range" id="bf" min="5" max="90" value="40">'+
+   '<label class="f">Background dim: <span id="bdV">15</span>%</label><input type="range" id="bdim" min="0" max="60" value="15">'+applyBtn("📱 Make blur-frame post"));
+  var ratio=[1080,1350];
+  document.querySelectorAll("[data-ratio]").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll("[data-ratio]").forEach(function(x){x.classList.toggle("on",x===b)});
+    ratio=b.dataset.ratio.split("x").map(Number)}});
+  $("bf").oninput=function(){$("bfV").textContent=this.value};$("bdim").oninput=function(){$("bdV").textContent=this.value};
+  $("applyBtn").onclick=function(){if(!needImg())return;var ow=ratio[0],oh=ratio[1],c=baseCanvas(ow,oh),x=c.getContext("2d");
+    var cover=Math.max(ow/W,oh/H)*1.15;x.filter="blur("+$("bf").value+"px)";
+    x.drawImage(IMG.img,(ow-W*cover)/2,(oh-H*cover)/2,W*cover,H*cover);x.filter="none";
+    x.fillStyle="rgba(0,0,0,"+(+$("bdim").value/100)+")";x.fillRect(0,0,ow,oh);
+    var fit=Math.min(ow/W,oh/H);x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=40;
+    x.drawImage(IMG.img,(ow-W*fit)/2,(oh-H*fit)/2,W*fit,H*fit);
+    showResult(c,"image/jpeg","post-"+ow+"x"+oh)}}
+}
+/* crop drag */
+function drawCropBox(){var img=$("imgPreview"),box=$("cropBox");if(!IMG.crop||!IMG.img)return;
+ var r=img.getBoundingClientRect(),wr=$("prevWrap").getBoundingClientRect();
+ var sx=r.width/IMG.img.naturalWidth,sy=r.height/IMG.img.naturalHeight;
+ box.style.display="block";
+ box.style.left=(r.left-wr.left+IMG.crop.x*sx)+"px";box.style.top=(r.top-wr.top+IMG.crop.y*sy)+"px";
+ box.style.width=(IMG.crop.w*sx)+"px";box.style.height=(IMG.crop.h*sy)+"px"}
+(function(){var start=null;
+ $("prevWrap").addEventListener("pointerdown",function(e){if(IMG.tool!=="crop"||!IMG.img)return;
+   var r=$("imgPreview").getBoundingClientRect();
+   start={x:(e.clientX-r.left)/r.width*IMG.img.naturalWidth,y:(e.clientY-r.top)/r.height*IMG.img.naturalHeight};
+   IMG.crop={x:start.x,y:start.y,w:1,h:1};drawCropBox()});
+ $("prevWrap").addEventListener("pointermove",function(e){if(!start)return;
+   var r=$("imgPreview").getBoundingClientRect();
+   var cx=(e.clientX-r.left)/r.width*IMG.img.naturalWidth,cy=(e.clientY-r.top)/r.height*IMG.img.naturalHeight;
+   IMG.crop={x:Math.max(0,Math.min(start.x,cx)),y:Math.max(0,Math.min(start.y,cy)),
+     w:Math.abs(cx-start.x),h:Math.abs(cy-start.y)};drawCropBox();
+   var ci=$("cropInfo");if(ci)ci.textContent="Crop box: "+Math.round(IMG.crop.w)+" × "+Math.round(IMG.crop.h)+" px"});
+ window.addEventListener("pointerup",function(){start=null});
+ window.addEventListener("resize",drawCropBox)})();
+renderImgTool();makeSample();
+</script>
+<script>
+/* ================= PDF SUITE ================= */
+var PDF_TOOLS=[["merge","🧩","Merge PDFs","Join files into one"],["img2pdf","🖼️","Images → PDF","Photos into a document"],
+ ["split","✂️","Extract pages","Keep only pages you pick"],["rotate","🔃","Rotate pages","Fix sideways scans"],
+ ["stamp","🔢","Page numbers + stamp","Numbers & watermark text"],["info","ℹ️","PDF info","Pages, size, metadata"]];
+var pdfMode="merge";
+toolGrid($("pdfTools"),PDF_TOOLS,function(id){pdfMode=id;renderPdf()});
+function filePick(accept,multiple,cb){var i=document.createElement("input");i.type="file";i.accept=accept;i.multiple=!!multiple;
+ i.onchange=function(){if(i.files.length)cb(Array.prototype.slice.call(i.files))};i.click()}
+function parsePages(str,total){var out=[];(str||"").split(",").forEach(function(p){p=p.trim();if(!p)return;
+  if(p.indexOf("-")>0){var a=p.split("-"),s=+a[0],e=+a[1];for(var i=s;i<=e;i++)if(i>=1&&i<=total)out.push(i-1)}
+  else if(+p>=1&&+p<=total)out.push(+p-1)});return out}
+function renderPdf(){var t=PDF_TOOLS.filter(function(x){return x[0]===pdfMode})[0];
+ $("pdfTitle").textContent=t[2];var B=$("pdfBody");
+ var drop='<div class="drop" id="pdfDrop">📄 Tap to choose '+(pdfMode==="img2pdf"?"images":"PDF file(s)")+'</div><div class="meta" id="pdfMeta"></div>';
+ if(pdfMode==="merge"){$("pdfHint").textContent="Pick 2 or more PDFs — they join in the order you select them.";
+   B.innerHTML=drop+'<button class="btn" id="pdfGo" disabled>🧩 Merge & download</button>';var files=[];
+   $("pdfDrop").onclick=function(){filePick("application/pdf",true,function(f){files=f;
+     $("pdfMeta").innerHTML=f.map(function(x){return "<span>"+esc(x.name)+" · "+fmtB(x.size)+"</span>"}).join("");
+     $("pdfGo").disabled=f.length<2;if(f.length<2)toast("Pick at least 2 PDFs")})};
+   $("pdfGo").onclick=function(){(async function(){try{var out=await PDFLib.PDFDocument.create();
+     for(var i=0;i<files.length;i++){var src=await PDFLib.PDFDocument.load(await files[i].arrayBuffer());
+       var pages=await out.copyPages(src,src.getPageIndices());pages.forEach(function(p){out.addPage(p)})}
+     dl(new Blob([await out.save()],{type:"application/pdf"}),"merged.pdf")}catch(e){toast("Merge failed: "+e.message)}})()}}
+ else if(pdfMode==="img2pdf"){$("pdfHint").textContent="Each photo becomes one A4 page, fitted with margins.";
+   B.innerHTML=drop+'<button class="btn" id="pdfGo" disabled>🖼️ Build PDF & download</button>';var imgs=[];
+   $("pdfDrop").onclick=function(){filePick("image/*",true,function(f){imgs=f;
+     $("pdfMeta").innerHTML=f.map(function(x){return "<span>"+esc(x.name)+"</span>"}).join("");$("pdfGo").disabled=!f.length})};
+   $("pdfGo").onclick=function(){(async function(){try{var doc=await PDFLib.PDFDocument.create();
+     for(var i=0;i<imgs.length;i++){var bmp=await createImageBitmap(imgs[i]);
+       var c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;c.getContext("2d").drawImage(bmp,0,0);
+       var jpg=await new Promise(function(r){c.toBlob(function(b){b.arrayBuffer().then(r)},"image/jpeg",.9)});
+       var emb=await doc.embedJpg(jpg),page=doc.addPage([595,842]);
+       var s=Math.min(535/bmp.width,782/bmp.height);
+       page.drawImage(emb,{x:(595-bmp.width*s)/2,y:(842-bmp.height*s)/2,width:bmp.width*s,height:bmp.height*s})}
+     dl(new Blob([await doc.save()],{type:"application/pdf"}),"images.pdf")}catch(e){toast("Failed: "+e.message)}})()}}
+ else{$("pdfHint").textContent={split:"Type pages like 1-3,5 — a new PDF with only those pages downloads.",
+   rotate:"Rotates every page by the angle you pick.",stamp:"Adds page numbers, and optional stamp text on each page.",
+   info:"See page count, size and document metadata."}[pdfMode];
+   var extra=pdfMode==="split"?'<label class="f">Pages to keep</label><input type="text" id="pdfPages" value="1">':
+     pdfMode==="rotate"?'<label class="f">Angle</label><select id="pdfAngle"><option>90</option><option>180</option><option>270</option></select>':
+     pdfMode==="stamp"?'<label class="f">Stamp text (optional)</label><input type="text" id="pdfStamp" placeholder="e.g. DRAFT">':'';
+   B.innerHTML=drop+extra+(pdfMode!=="info"?'<div class="row" style="margin-top:14px"><button class="btn" id="pdfGo" disabled style="flex:none">⬇ Process & download</button></div>':'<div id="pdfInfoOut"></div>');
+   var file=null;
+   $("pdfDrop").onclick=function(){filePick("application/pdf",false,function(f){file=f[0];
+     $("pdfMeta").innerHTML="<span>"+esc(file.name)+" · "+fmtB(file.size)+"</span>";
+     if($("pdfGo"))$("pdfGo").disabled=false;
+     if(pdfMode==="info"){(async function(){var d=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+       $("pdfInfoOut").innerHTML='<div class="stats"><div class="stat"><b>'+d.getPageCount()+'</b><small>PAGES</small></div>'+
+       '<div class="stat"><b>'+fmtB(file.size)+'</b><small>SIZE</small></div>'+
+       '<div class="stat"><b>'+esc(d.getTitle()||"—")+'</b><small>TITLE</small></div>'+
+       '<div class="stat"><b>'+esc(d.getAuthor()||"—")+'</b><small>AUTHOR</small></div></div>'})()}})};
+   if($("pdfGo"))$("pdfGo").onclick=function(){(async function(){try{
+     var src=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+     if(pdfMode==="split"){var idx=parsePages($("pdfPages").value,src.getPageCount());
+       if(!idx.length){toast("No valid pages in that range");return}
+       var out=await PDFLib.PDFDocument.create();var cp=await out.copyPages(src,idx);
+       cp.forEach(function(p){out.addPage(p)});
+       dl(new Blob([await out.save()],{type:"application/pdf"}),"extracted-pages.pdf")}
+     else if(pdfMode==="rotate"){src.getPages().forEach(function(p){
+       p.setRotation(PDFLib.degrees((p.getRotation().angle+ +$("pdfAngle").value)%360))});
+       dl(new Blob([await src.save()],{type:"application/pdf"}),"rotated.pdf")}
+     else if(pdfMode==="stamp"){var font=await src.embedFont(PDFLib.StandardFonts.HelveticaBold);
+       var stamp=$("pdfStamp").value.trim();
+       src.getPages().forEach(function(p,i){var s=p.getSize();
+         p.drawText((i+1)+" / "+src.getPageCount(),{x:s.width/2-18,y:24,size:11,font:font,color:PDFLib.rgb(.35,.35,.45)});
+         if(stamp)p.drawText(stamp,{x:s.width/2-font.widthOfTextAtSize(stamp,42)/2,y:s.height/2,size:42,font:font,
+           color:PDFLib.rgb(.85,.2,.2),opacity:.22,rotate:PDFLib.degrees(30)})});
+       dl(new Blob([await src.save()],{type:"application/pdf"}),"stamped.pdf")}
+   }catch(e){toast("Failed: "+e.message)}})()}}}
+renderPdf();
+
+/* ================= VIDEO SUITE ================= */
+toolGrid($("vidTools"),[["t","📸","Frame capture","Save any moment as PNG"],["t2","🖼️","Thumbnail","Auto-grab a cover frame"],
+ ["t3","✂️","Trim clip","Cut & export WebM"],["t4","🔇","Mute clip","Export without sound"]],function(){});
+var vidFileObj=null;
+$("vidDrop").onclick=function(){$("vidFile").click()};
+$("vidFile").onchange=function(e){var f=e.target.files[0];if(!f)return;vidFileObj=f;
+ var v=$("vidEl");v.src=URL.createObjectURL(f);v.style.display="block";$("vidControls").style.display="block";
+ v.onloadedmetadata=function(){$("vidMeta").innerHTML="<span>"+esc(f.name)+"</span><span>"+v.videoWidth+"×"+v.videoHeight+"</span>"+
+   "<span>"+v.duration.toFixed(1)+" sec</span><span>"+fmtB(f.size)+"</span>";$("vidEnd").value=Math.min(5,v.duration).toFixed(1)}};
+function grabFrame(name){var v=$("vidEl");if(!v.videoWidth){toast("Load a video first");return}
+ var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext("2d").drawImage(v,0,0);c.toBlob(function(b){dl(b,name)},"image/png")}
+$("frameBtn").onclick=function(){grabFrame("frame.png")};
+$("thumbBtn").onclick=function(){var v=$("vidEl");if(!v.videoWidth){toast("Load a video first");return}
+ v.currentTime=Math.min(1,v.duration/2);v.onseeked=function(){grabFrame("thumbnail.png");v.onseeked=null}};
+$("trimBtn").onclick=function(){var v=$("vidEl");if(!v.videoWidth){toast("Load a video first");return}
+ var start=Math.max(0,+$("vidStart").value),end=Math.min(v.duration,+$("vidEnd").value);
+ if(end<=start){toast("End must be after start");return}
+ if(!v.captureStream){toast("Trim export needs Chrome/Edge/Android browser");return}
+ var stream=v.captureStream();
+ if($("vidMute").value==="mute")stream.getAudioTracks().forEach(function(t){stream.removeTrack(t)});
+ var rec;try{rec=new MediaRecorder(stream,{mimeType:"video/webm"})}catch(e){rec=new MediaRecorder(stream)}
+ var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+ rec.onstop=function(){dl(new Blob(chunks,{type:"video/webm"}),"trimmed-clip.webm");
+   $("vidStatus").textContent="Done ✓ Clip exported.";v.pause()};
+ v.currentTime=start;v.muted=true;
+ v.onseeked=function(){v.onseeked=null;rec.start();v.play();
+   $("vidStatus").textContent="Recording clip… "+(end-start).toFixed(1)+"s (real time)";
+   setTimeout(function(){if(rec.state!=="inactive")rec.stop();v.muted=false},(end-start)*1000)}};
+
+/* ================= AUDIO SUITE ================= */
+toolGrid($("audTools"),[["a","✂️","Trim audio","Cut start & end"],["b","⏩","Speed change","0.5× to 2×"],
+ ["c","🔊","Volume boost","Up to 300%"],["d","🔔","Ringtone maker","First 30 seconds WAV"]],function(){});
+var audBuf=null,audName="audio";
+$("audDrop").onclick=function(){$("audFile").click()};
+$("audFile").onchange=function(e){var f=e.target.files[0];if(!f)return;audName=f.name.replace(/\.[^.]+$/,"");
+ $("audEl").src=URL.createObjectURL(f);$("audEl").style.display="block";
+ f.arrayBuffer().then(function(ab){return new (window.AudioContext||window.webkitAudioContext)().decodeAudioData(ab)})
+ .then(function(buf){audBuf=buf;$("audControls").style.display="block";$("audEnd").value=buf.duration.toFixed(1);
+   $("audMeta").innerHTML="<span>"+esc(f.name)+"</span><span>"+buf.duration.toFixed(1)+" sec</span><span>"+
+   buf.numberOfChannels+" ch</span><span>"+buf.sampleRate+" Hz</span><span>"+fmtB(f.size)+"</span>";
+   drawWave(buf)}).catch(function(){toast("Could not decode that audio file")})};
+function drawWave(buf){var c=$("wave");c.style.display="block";var x=c.getContext("2d");
+ x.clearRect(0,0,c.width,c.height);var d=buf.getChannelData(0),step=Math.floor(d.length/c.width);
+ x.fillStyle="#6c4cf1";for(var i=0;i<c.width;i++){var mn=1,mx=-1;
+   for(var j=0;j<step;j+=Math.max(1,step>>4)){var v=d[i*step+j];if(v<mn)mn=v;if(v>mx)mx=v}
+   x.fillRect(i,(1-mx)*c.height/2,1,Math.max(1,(mx-mn)*c.height/2))}}
+function wavBlob(buf){var nCh=buf.numberOfChannels,len=buf.length*nCh*2+44,ab=new ArrayBuffer(len),v=new DataView(ab);
+ function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+ ws(0,"RIFF");v.setUint32(4,len-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);
+ v.setUint16(22,nCh,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*nCh*2,true);
+ v.setUint16(32,nCh*2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,len-44,true);
+ var chans=[];for(var c=0;c<nCh;c++)chans.push(buf.getChannelData(c));
+ var off=44;for(var i=0;i<buf.length;i++)for(var c2=0;c2<nCh;c2++){
+   var s=Math.max(-1,Math.min(1,chans[c2][i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2}
+ return new Blob([ab],{type:"audio/wav"})}
+function exportAudio(start,end,speed,gain,name){if(!audBuf){toast("Load audio first");return}
+ start=Math.max(0,start);end=Math.min(audBuf.duration,end);
+ if(end<=start){toast("End must be after start");return}
+ var dur=(end-start)/speed,ctx=new OfflineAudioContext(audBuf.numberOfChannels,
+   Math.ceil(dur*audBuf.sampleRate),audBuf.sampleRate);
+ var src=ctx.createBufferSource();src.buffer=audBuf;src.playbackRate.value=speed;
+ var g=ctx.createGain();g.gain.value=gain;src.connect(g);g.connect(ctx.destination);
+ src.start(0,start,end-start);
+ ctx.startRendering().then(function(rendered){dl(wavBlob(rendered),name)})}
+$("audExport").onclick=function(){exportAudio(+$("audStart").value,+$("audEnd").value,
+ +$("audSpeed").value,+$("audGain").value/100,audName+"-edited.wav")};
+$("audRing").onclick=function(){exportAudio(0,Math.min(30,audBuf?audBuf.duration:30),1,1,audName+"-ringtone.wav")};
+
+/* ================= TEXT SUITE ================= */
+toolGrid($("txtTools"),[["a","🔢","Word counter","Words, chars, reading time"],["b","Aa","Case converter","UPPER, lower, Title"],
+ ["c","{ }","JSON formatter","Format & validate JSON"],["d","🔑","Password maker","Strong random passwords"]],function(){});
+function txtStats(){var s=$("txtIn").value,words=s.trim()?s.trim().split(/\s+/).length:0;
+ $("txtStats").innerHTML=[["WORDS",words],["CHARACTERS",s.length],["SENTENCES",(s.match(/[.!?]+/g)||[]).length],
+  ["READING",Math.max(1,Math.round(words/200*60))+" sec"]].map(function(x){
+  return '<div class="stat"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join("")}
+$("txtIn").oninput=txtStats;txtStats();
+var TXT_OPS=[["UPPERCASE",function(s){return s.toUpperCase()}],["lowercase",function(s){return s.toLowerCase()}],
+ ["Title Case",function(s){return s.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()})}],
+ ["Sentence case",function(s){return s.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,function(c){return c.toUpperCase()})}],
+ ["slug-url",function(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}],
+ ["Remove extra spaces",function(s){return s.replace(/\s+/g," ").trim()}],
+ ["Sort lines A–Z",function(s){return s.split("\n").sort().join("\n")}],
+ ["Remove duplicate lines",function(s){return Array.from(new Set(s.split("\n"))).join("\n")}],
+ ["Reverse text",function(s){return s.split("").reverse().join("")}],
+ ["{ } Format JSON",function(s){return JSON.stringify(JSON.parse(s),null,2)}],
+ ["Base64 encode",function(s){return btoa(unescape(encodeURIComponent(s)))}],
+ ["Base64 decode",function(s){return decodeURIComponent(escape(atob(s.trim())))}],
+ ["Lorem ipsum",function(){return "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."}]];
+TXT_OPS.forEach(function(op){var b=document.createElement("button");b.className="chip";b.textContent=op[0];
+ b.onclick=function(){try{$("txtOut").value=op[1]($("txtIn").value);toast(op[0]+" done ✓")}
+   catch(e){toast("Could not apply: check the input format")}};
+ $("txtBtns").appendChild(b)});
+$("txtCopy").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("txtOut").value);toast("Copied ✓")};
+$("txtDownload").onclick=function(){dl(new Blob([$("txtOut").value||$("txtIn").value],{type:"text/plain"}),"text.txt")};
+$("pwBtn").onclick=function(){var len=Math.max(6,Math.min(64,+$("pwLen").value||16));
+ var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?";
+ var arr=new Uint32Array(len);crypto.getRandomValues(arr);
+ var pw=Array.prototype.map.call(arr,function(n){return chars[n%chars.length]}).join("");
+ $("pwOut").innerHTML="<span class='mono'>"+esc(pw)+"</span>";
+ if(navigator.clipboard)navigator.clipboard.writeText(pw);toast("Password generated & copied ✓")};
+
+/* ================= QR SUITE ================= */
+var QR_TOOLS=[["gen","🔳","QR generator","Link, text, anything"],["wifi","📶","WiFi QR","Guests join by scanning"],
+ ["vcard","👤","Contact QR","Name, phone, email"],["scan","📷","Scan QR image","Decode from a photo"]];
+var qrMode="gen";
+toolGrid($("qrTools"),QR_TOOLS,function(id){qrMode=id;renderQr()});
+function renderQr(){var t=QR_TOOLS.filter(function(x){return x[0]===qrMode})[0];
+ $("qrTitle").textContent=t[2];var B=$("qrBody");
+ if(qrMode==="scan"){$("qrHint").textContent="Pick a photo or screenshot containing a QR code — it decodes on your device.";
+   B.innerHTML='<div class="drop" id="qrDrop">📷 Tap to choose QR image</div><div id="qrScanOut" style="margin-top:12px"></div>';
+   $("qrDrop").onclick=function(){filePick("image/*",false,function(f){
+     var im=new Image();im.onload=function(){var c=document.createElement("canvas");
+       var s=Math.min(1,1200/im.width);c.width=im.width*s;c.height=im.height*s;
+       var x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);
+       var d=x.getImageData(0,0,c.width,c.height);
+       var code=window.jsQR?jsQR(d.data,c.width,c.height):null;
+       $("qrScanOut").innerHTML=code?'<label class="f">Decoded content</label><textarea readonly>'+esc(code.data)+'</textarea>'+
+         (/^https?:\/\//.test(code.data)?'<div class="row" style="margin-top:10px"><a class="btn" style="flex:none;text-decoration:none" href="'+esc(code.data)+'" target="_blank" rel="noopener">Open link ↗</a></div>':"")
+         :'<p class="hint">No QR code found in that image — try a sharper, straighter photo.</p>'};
+     im.src=URL.createObjectURL(f[0])})};return}
+ var fields=qrMode==="wifi"
+   ?'<label class="f">WiFi name (SSID)</label><input type="text" id="qSsid" placeholder="HomeWiFi">'+
+    '<label class="f">Password</label><input type="text" id="qPass" placeholder="WiFi password">'+
+    '<label class="f">Security</label><select id="qSec"><option>WPA</option><option>WEP</option><option value="nopass">Open (no password)</option></select>'
+   :qrMode==="vcard"
+   ?'<label class="f">Full name</label><input type="text" id="qName" placeholder="Your name">'+
+    '<label class="f">Phone</label><input type="text" id="qPhone" placeholder="+91 …">'+
+    '<label class="f">Email</label><input type="text" id="qEmail" placeholder="you@example.com">'
+   :'<label class="f">Link or text</label><input type="text" id="qText" value="https://t.me/">';
+ $("qrHint").textContent={gen:"Turn any link or text into a scannable QR code.",
+   wifi:"Print it or show it — guests connect without typing the password.",
+   vcard:"One scan saves your contact card on their phone."}[qrMode];
+ B.innerHTML=fields+'<div class="row"><div><label class="f">Colour</label><input type="color" id="qColor" value="#141a2e"></div>'+
+   '<div><label class="f">Size</label><select id="qSize"><option>512</option><option>1024</option><option>256</option></select></div></div>'+
+   '<div class="row" style="margin-top:14px"><button class="btn" id="qGo" style="flex:none">🔳 Generate QR</button>'+
+   '<button class="btn teal" id="qDl" style="flex:none" disabled>⬇ Download PNG</button></div>'+
+   '<div class="prevwrap" id="qPrev" style="display:none;margin-top:14px;background:#fff"><canvas id="qCanvas"></canvas></div>';
+ function payload(){if(qrMode==="wifi")return "WIFI:T:"+$("qSec").value+";S:"+$("qSsid").value+";P:"+$("qPass").value+";;";
+   if(qrMode==="vcard")return "BEGIN:VCARD\nVERSION:3.0\nFN:"+$("qName").value+"\nTEL:"+$("qPhone").value+
+     "\nEMAIL:"+$("qEmail").value+"\nEND:VCARD";
+   return $("qText").value}
+ $("qGo").onclick=function(){var p=payload().trim();if(!p||p==="WIFI:T:WPA;S:;P:;;"){toast("Fill in the details first");return}
+   if(!window.QRCode){toast("QR library still loading — try again in a second");return}
+   QRCode.toCanvas($("qCanvas"),p,{width:+$("qSize").value,margin:2,
+     color:{dark:$("qColor").value,light:"#ffffff"}},function(err){
+     if(err){toast("Could not generate: "+err.message);return}
+     $("qPrev").style.display="block";$("qDl").disabled=false;toast("QR ready ✓")})};
+ $("qDl").onclick=function(){$("qCanvas").toBlob(function(b){dl(b,"qr-code.png")},"image/png")}}
+renderQr();
+</script>
+</body>
+</html>
