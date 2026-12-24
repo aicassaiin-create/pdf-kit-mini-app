@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utilities Kit — 25 free calculators & tools, no uploads</title>
+<meta name="description" content="25 free on-device calculators and utilities: EMI, GST, SIP, BMI, unit converter, color tools and more. Nothing is uploaded.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#070812;--card:rgba(255,255,255,.05);--ink:#f2f3ff;--muted:#a7aad0;--line:rgba(160,170,255,.18);--accent:#7047EB;--accent2:#00d4ff;--ok:#2ee6a8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:radial-gradient(900px 520px at 85% -10%,rgba(112,71,235,.4),transparent 60%),radial-gradient(760px 480px at -10% 22%,rgba(0,212,255,.2),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 56px}
+.hero{border-radius:26px;padding:28px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(112,71,235,.35),rgba(0,212,255,.13));margin-bottom:16px}
+.hero h1{margin:6px 0;font-size:clamp(26px,5vw,40px)} .hero p{color:var(--muted);margin:0;line-height:1.6}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.04em;color:#d6d9ff}
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--ink);cursor:pointer;width:100%}
+.card:hover{border-color:var(--accent2)} .card .ic{font-size:24px}.card h3{margin:8px 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.panel.on{display:block}.panel h2{margin:0 0 4px}.panel .desc{color:var(--muted);margin:0 0 16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:16px}
+textarea{min-height:90px} select option{color:#111}
+.result{margin-top:16px;padding:16px;border-radius:14px;background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.35);white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:15px}
+.btn{margin-top:12px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),#5B35CF);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.swatch{height:64px;border-radius:14px;margin-top:12px;border:1px solid var(--line)}
+a{color:var(--accent2)} .back{display:inline-block;margin-bottom:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.hero{padding:20px}}
+</style></head><body><div class="wrap">
+<a class="back" href="../">← Digital Tool Kit</a>
+<header class="hero"><div class="kicker">🧮 UTILITIES KIT · NEW</div>
+<h1>25 Calculators &amp; Utilities</h1>
+<p>Free, fast and 100% on-device. No uploads, no sign-up, no API key.</p></header>
+<input class="search" id="search" type="search" placeholder="Search utilities… try EMI, GST, color" aria-label="Search utilities">
+<div class="grid" id="grid"></div>
+<section class="panel" id="panel"><h2 id="pTitle"></h2><p class="desc" id="pDesc"></p>
+<div class="fields" id="fields"></div><div id="extra"></div>
+<div class="result" id="result">Enter values to see the result.</div>
+<button class="btn" id="copyBtn" type="button">Copy result</button>
+<button class="btn ghost" id="closeBtn" type="button">Close</button></section>
+</div>
+<script id="pure">
+"use strict";
+const fmt=(n,d=2)=>isFinite(n)?Number(n.toFixed(d)).toLocaleString("en-IN",{maximumFractionDigits:d}):"—";
+const P={
+percent:(v,p)=>({of:v*p/100,change:p===0?0:0}),
+emi:(principal,annualRate,years)=>{const r=annualRate/1200,n=years*12;if(r===0)return{emi:principal/n,total:principal,interest:0};const e=principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);return{emi:e,total:e*n,interest:e*n-principal};},
+gst:(amount,rate,inclusive)=>inclusive?{base:amount/(1+rate/100),tax:amount-amount/(1+rate/100),total:amount}:{base:amount,tax:amount*rate/100,total:amount*(1+rate/100)},
+discount:(price,pct)=>({save:price*pct/100,final:price*(1-pct/100)}),
+age:(birth,now)=>{let y=now.getFullYear()-birth.getFullYear(),m=now.getMonth()-birth.getMonth(),d=now.getDate()-birth.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}return{years:y,months:m,days:d,totalDays:Math.floor((now-birth)/864e5)};},
+dateDiff:(a,b)=>{const days=Math.round((b-a)/864e5);return{days,weeks:Math.floor(Math.abs(days)/7),rem:Math.abs(days)%7};},
+units:{km:1000,m:1,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254,kg:1,g:.001,lb:.45359237},
+convert:(v,from,to)=>v*P.units[from]/P.units[to],
+numWords:n=>{const a=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],b=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];if(n<0)return"Minus "+P.numWords(-n);if(n<20)return a[n];if(n<100)return b[Math.floor(n/10)]+(n%10?" "+a[n%10]:"");if(n<1000)return a[Math.floor(n/100)]+" Hundred"+(n%100?" "+P.numWords(n%100):"");const scales=[[1e7,"Crore"],[1e5,"Lakh"],[1e3,"Thousand"]];for(const[s,w]of scales)if(n>=s)return P.numWords(Math.floor(n/s))+" "+w+(n%s?" "+P.numWords(n%s):"");return String(n);},
+bmi:(kg,cm)=>{const m=cm/100,v=kg/(m*m);return{value:v,cat:v<18.5?"Underweight":v<25?"Healthy":v<30?"Overweight":"Obese"};},
+tip:(bill,pct,people)=>{const t=bill*pct/100;return{tip:t,total:bill+t,per:(bill+t)/people};},
+compound:(p,rate,years,perYear)=>{const a=p*Math.pow(1+rate/100/perYear,perYear*years);return{amount:a,interest:a-p};},
+sip:(monthly,annualRate,years)=>{const i=annualRate/1200,n=years*12;const fv=i===0?monthly*n:monthly*((Math.pow(1+i,n)-1)/i)*(1+i);return{invested:monthly*n,value:fv,gain:fv-monthly*n};},
+uuid:()=>crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);}),
+hexToRgb:h=>{h=h.replace("#","");if(h.length===3)h=[...h].map(c=>c+c).join("");const n=parseInt(h,16);return{r:n>>16&255,g:n>>8&255,b:n&255};},
+rgbToHsl:(r,g,b)=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;}return{h:Math.round(h),s:Math.round(s*100),l:Math.round(l*100)};},
+morse:s=>{const M={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"," ":"/"};const R=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));return/[.-]/.test(s)&&!/^[A-Za-z0-9 ]+$/.test(s)?s.trim().split(/\s+/).map(c=>R[c]||"?").join("").replace(/\//g," "):s.toUpperCase().split("").map(c=>M[c]||"").join(" ");},
+baseConvert:(s,from,to)=>parseInt(s,from).toString(to).toUpperCase(),
+roman:n=>{const t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];let o="";for(const[v,r]of t)while(n>=v){o+=r;n-=v;}return o;},
+romanToNum:s=>{const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let o=0;for(let i=0;i<s.length;i++){const c=v[s[i]],n=v[s[i+1]]||0;o+=c<n?-c:c;}return o;},
+csvToJson:s=>{const rows=s.trim().split(/\r?\n/).map(r=>r.split(",").map(c=>c.trim()));const h=rows[0];return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])));},
+jsonToCsv:s=>{const a=JSON.parse(s);const h=[...new Set(a.flatMap(o=>Object.keys(o)))];return[h.join(","),...a.map(o=>h.map(k=>JSON.stringify(o[k]??"")).join(","))].join("\n");},
+aspect:(w,h)=>{const g=(a,b)=>b?g(b,a%b):a,d=g(w,h);return{ratio:(w/d)+":"+(h/d),decimal:w/h};},
+};
+if(typeof module!=="undefined")module.exports=P;
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const N=(id,label,val)=>({id,label,type:"number",val});
+const T=(id,label,val)=>({id,label,type:"text",val});
+const D=(id,label)=>({id,label,type:"date"});
+const S=(id,label,opts)=>({id,label,type:"select",opts});
+const TOOLS=[
+{id:"calc-percent",ic:"%",name:"Percentage Calculator",desc:"Percent of a number and change",fields:[N("v","Number",1000),N("p","Percent %",18),N("v2","New number (change)",1200)],run:f=>`${f.p}% of ${f.v} = ${fmt(P.percent(+f.v,+f.p).of)}\nChange ${f.v} → ${f.v2}: ${fmt((f.v2-f.v)/f.v*100)}%`},
+{id:"calc-emi",ic:"🏦",name:"EMI / Loan Calculator",desc:"Monthly EMI, interest and total",fields:[N("p","Loan amount ₹",500000),N("r","Interest % / year",9),N("y","Years",5)],run:f=>{const x=P.emi(+f.p,+f.r,+f.y);return`Monthly EMI: ₹${fmt(x.emi)}\nTotal interest: ₹${fmt(x.interest)}\nTotal payable: ₹${fmt(x.total)}`;}},
+{id:"calc-gst",ic:"🧾",name:"GST Calculator",desc:"Add or remove GST (India)",fields:[N("a","Amount ₹",1000),N("r","GST %",18),S("m","Mode",["Add GST","Remove GST (inclusive)"])],run:f=>{const x=P.gst(+f.a,+f.r,f.m.startsWith("Remove"));return`Base: ₹${fmt(x.base)}\nGST: ₹${fmt(x.tax)} (CGST ₹${fmt(x.tax/2)} + SGST ₹${fmt(x.tax/2)})\nTotal: ₹${fmt(x.total)}`;}},
+{id:"calc-discount",ic:"🏷️",name:"Discount Calculator",desc:"Sale price and savings",fields:[N("p","Price ₹",1999),N("d","Discount %",40)],run:f=>{const x=P.discount(+f.p,+f.d);return`You save: ₹${fmt(x.save)}\nFinal price: ₹${fmt(x.final)}`;}},
+{id:"calc-age",ic:"🎂",name:"Age Calculator",desc:"Exact age from birth date",fields:[D("b","Date of birth")],run:f=>{if(!f.b)return"Pick your birth date.";const x=P.age(new Date(f.b),new Date());return`Age: ${x.years} years, ${x.months} months, ${x.days} days\nTotal days lived: ${fmt(x.totalDays,0)}`;}},
+{id:"calc-datediff",ic:"📅",name:"Date Difference",desc:"Days between two dates",fields:[D("a","From"),D("b","To")],run:f=>{if(!f.a||!f.b)return"Pick both dates.";const x=P.dateDiff(new Date(f.a),new Date(f.b));return`Difference: ${x.days} days\n= ${x.weeks} weeks, ${x.rem} days`;}},
+{id:"calc-unit",ic:"📏",name:"Unit Converter",desc:"Length and weight units",fields:[N("v","Value",1),S("from","From",["km","m","cm","mm","mi","ft","in","kg","g","lb"]),S("to","To",["m","km","cm","mm","mi","ft","in","g","kg","lb"])],run:f=>`${f.v} ${f.from} = ${fmt(P.convert(+f.v,f.from,f.to),6)} ${f.to}`},
+{id:"calc-words",ic:"🔤",name:"Number to Words",desc:"Indian system: lakh, crore",fields:[N("n","Number",123456)],run:f=>P.numWords(Math.floor(Math.abs(+f.n)))+" Rupees only"},
+{id:"calc-bmi",ic:"⚖️",name:"BMI Calculator",desc:"Body mass index and category",fields:[N("w","Weight kg",70),N("h","Height cm",170)],run:f=>{const x=P.bmi(+f.w,+f.h);return`BMI: ${fmt(x.value,1)}\nCategory: ${x.cat}`;}},
+{id:"calc-tip",ic:"🍽️",name:"Tip & Split Bill",desc:"Split with tip per person",fields:[N("b","Bill ₹",1200),N("t","Tip %",10),N("p","People",4)],run:f=>{const x=P.tip(+f.b,+f.t,Math.max(1,+f.p));return`Tip: ₹${fmt(x.tip)}\nTotal: ₹${fmt(x.total)}\nPer person: ₹${fmt(x.per)}`;}},
+{id:"calc-compound",ic:"📈",name:"Compound Interest",desc:"Growth with compounding",fields:[N("p","Principal ₹",100000),N("r","Rate % / year",8),N("y","Years",10),S("n","Compounds",["1","2","4","12"])],run:f=>{const x=P.compound(+f.p,+f.r,+f.y,+f.n);return`Final amount: ₹${fmt(x.amount)}\nInterest earned: ₹${fmt(x.interest)}`;}},
+{id:"calc-sip",ic:"🌱",name:"SIP Calculator",desc:"Monthly investment growth",fields:[N("m","Monthly ₹",5000),N("r","Expected return %",12),N("y","Years",15)],run:f=>{const x=P.sip(+f.m,+f.r,+f.y);return`Invested: ₹${fmt(x.invested,0)}\nEstimated value: ₹${fmt(x.value,0)}\nEstimated gain: ₹${fmt(x.gain,0)}`;}},
+{id:"calc-timer",ic:"⏱️",name:"Stopwatch & Timer",desc:"Start, pause, lap and countdown",fields:[N("min","Timer minutes",5)],timer:true,run:()=>"Use the buttons below."},
+{id:"calc-random",ic:"🎲",name:"Random Picker",desc:"Random number, dice and coin",fields:[N("min","Min",1),N("max","Max",100)],run:f=>{const lo=Math.ceil(+f.min),hi=Math.floor(+f.max);const n=lo+Math.floor(Math.random()*(hi-lo+1));return`Random number: ${n}\nDice: ${1+Math.floor(Math.random()*6)}\nCoin: ${Math.random()<.5?"Heads":"Tails"}\n(Tap a field or reopen for a new draw)`;}},
+{id:"calc-uuid",ic:"🆔",name:"UUID Generator",desc:"Generate secure random UUIDs",fields:[N("c","How many (1-20)",5)],run:f=>Array.from({length:Math.min(20,Math.max(1,+f.c||1))},()=>P.uuid()).join("\n")},
+{id:"calc-color",ic:"🎨",name:"Color Converter",desc:"HEX, RGB and HSL values",fields:[{id:"c",label:"Pick a color",type:"color",val:"#7047eb"}],color:true,run:f=>{const{r,g,b}=P.hexToRgb(f.c),h=P.rgbToHsl(r,g,b);return`HEX: ${f.c.toUpperCase()}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${h.h}, ${h.s}%, ${h.l}%)`;}},
+{id:"calc-gradient",ic:"🌈",name:"Gradient Generator",desc:"CSS gradient with copy code",fields:[{id:"a",label:"Color 1",type:"color",val:"#7047eb"},{id:"b",label:"Color 2",type:"color",val:"#00d4ff"},N("deg","Angle degrees",135)],gradient:true,run:f=>`background: linear-gradient(${f.deg}deg, ${f.a}, ${f.b});`},
+{id:"calc-morse",ic:"📡",name:"Morse Code",desc:"Text to Morse and back",fields:[T("t","Text or Morse","HELLO")],run:f=>P.morse(f.t||"")},
+{id:"calc-base",ic:"💻",name:"Binary / Hex Converter",desc:"Decimal, binary, octal, hex",fields:[T("v","Value","255"),S("from","From base",["10","2","8","16"])],run:f=>{try{return[2,8,10,16].map(b=>`Base ${b}: ${P.baseConvert(f.v.trim(),+f.from,b)}`).join("\n");}catch(e){return"Invalid value for that base.";}}},
+{id:"calc-roman",ic:"🏛️",name:"Roman Numerals",desc:"Number ↔ Roman (1–3999)",fields:[T("v","Number or Roman","2026")],run:f=>{const s=(f.v||"").trim().toUpperCase();return/^\d+$/.test(s)?P.roman(Math.min(3999,Math.max(1,+s))):String(P.romanToNum(s));}},
+{id:"calc-csvjson",ic:"🧩",name:"CSV to JSON",desc:"Convert CSV rows to JSON",fields:[{id:"t",label:"CSV (first row = headers)",type:"textarea",val:"name,city\nAsha,Hubballi\nRavi,Pune"}],run:f=>{try{return JSON.stringify(P.csvToJson(f.t),null,2);}catch(e){return"Could not parse CSV.";}}},
+{id:"calc-jsoncsv",ic:"📊",name:"JSON to CSV",desc:"Convert JSON array to CSV",fields:[{id:"t",label:"JSON array",type:"textarea",val:'[{"name":"Asha","city":"Hubballi"}]'}],run:f=>{try{return P.jsonToCsv(f.t);}catch(e){return"Invalid JSON array.";}}},
+{id:"calc-timestamp",ic:"🕐",name:"Timestamp Converter",desc:"Unix time ↔ date and time",fields:[T("v","Unix seconds or date","1735689600")],run:f=>{const s=(f.v||"").trim();const d=/^\d+$/.test(s)?new Date(+s*(s.length>10?1:1000)):new Date(s);return isNaN(d)?"Invalid date/timestamp.":`Local: ${d.toLocaleString()}\nUTC: ${d.toUTCString()}\nUnix: ${Math.floor(d/1000)}`;}},
+{id:"calc-timezone",ic:"🌍",name:"Time Zone Converter",desc:"Same moment in world cities",fields:[{id:"t",label:"Date & time (your zone)",type:"datetime-local"}],run:f=>{const d=f.t?new Date(f.t):new Date();return["Asia/Kolkata","UTC","America/New_York","Europe/London","Asia/Dubai","Asia/Singapore","Australia/Sydney"].map(z=>`${z}: ${d.toLocaleString("en-GB",{timeZone:z})}`).join("\n");}},
+{id:"calc-aspect",ic:"🖼️",name:"Aspect Ratio Calculator",desc:"Ratio and resize keeping shape",fields:[N("w","Width",1920),N("h","Height",1080),N("nw","New width",1280)],run:f=>{const x=P.aspect(+f.w,+f.h);return`Ratio: ${x.ratio} (${fmt(x.decimal,3)}:1)\nNew size: ${f.nw} × ${Math.round(f.nw/x.decimal)}`;}},
+];
+let cur=null,timerInt=null,t0=0,elapsed=0,running=false;
+function renderGrid(q=""){$("#grid").innerHTML=TOOLS.filter(t=>(t.name+t.desc).toLowerCase().includes(q.toLowerCase())).map(t=>`<button class="card" data-id="${t.id}"><div class="ic">${t.ic}</div><h3>${t.name}</h3><p>${t.desc}</p></button>`).join("")||"<p>No utility found.</p>";
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>open(b.dataset.id));}
+function vals(){const o={};document.querySelectorAll("#fields [data-f]").forEach(el=>o[el.dataset.f]=el.value);return o;}
+function compute(){if(!cur)return;try{$("#result").textContent=cur.run(vals());}catch(e){$("#result").textContent="Check the values and try again.";}
+const ex=$("#extra");ex.innerHTML="";
+if(cur.color){const d=document.createElement("div");d.className="swatch";d.style.background=vals().c;ex.appendChild(d);}
+if(cur.gradient){const f=vals(),d=document.createElement("div");d.className="swatch";d.style.background=`linear-gradient(${f.deg}deg,${f.a},${f.b})`;ex.appendChild(d);}
+if(cur.timer){ex.innerHTML=`<div class="result" id="clock">00:00.0</div><button class="btn" id="swBtn">Start / Pause</button> <button class="btn ghost" id="swReset">Reset</button> <button class="btn ghost" id="cdBtn">Start countdown</button>`;
+const clock=ex.querySelector("#clock");const show=ms=>{const s=ms/1000;clock.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(Math.floor(s%60)).padStart(2,"0")}.${Math.floor(s%1*10)}`;};
+ex.querySelector("#swBtn").onclick=()=>{if(running){elapsed+=Date.now()-t0;clearInterval(timerInt);running=false;}else{t0=Date.now();running=true;timerInt=setInterval(()=>show(elapsed+Date.now()-t0),100);}};
+ex.querySelector("#swReset").onclick=()=>{clearInterval(timerInt);running=false;elapsed=0;show(0);};
+ex.querySelector("#cdBtn").onclick=()=>{clearInterval(timerInt);let end=Date.now()+ (+vals().min||1)*60000;timerInt=setInterval(()=>{const left=end-Date.now();if(left<=0){clearInterval(timerInt);show(0);clock.textContent="⏰ Time up!";}else show(left);},100);};}
+}
+function open(id){cur=TOOLS.find(t=>t.id===id);if(!cur)return;clearInterval(timerInt);running=false;elapsed=0;
+$("#pTitle").textContent=cur.ic+" "+cur.name;$("#pDesc").textContent=cur.desc;
+$("#fields").innerHTML=cur.fields.map(f=>`<div><label>${f.label}</label>${f.type==="select"?`<select data-f="${f.id}">${f.opts.map(o=>`<option>${o}</option>`).join("")}</select>`:f.type==="textarea"?`<textarea data-f="${f.id}">${f.val||""}</textarea>`:`<input data-f="${f.id}" type="${f.type}" value="${f.val??""}">`}</div>`).join("");
+document.querySelectorAll("#fields [data-f]").forEach(el=>el.oninput=compute);
+$("#panel").classList.add("on");compute();$("#panel").scrollIntoView({behavior:"smooth"});
+history.replaceState(null,"","?tool="+id);}
+$("#search").oninput=e=>renderGrid(e.target.value);
+$("#closeBtn").onclick=()=>{$("#panel").classList.remove("on");clearInterval(timerInt);};
+$("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#result").textContent);$("#copyBtn").textContent="Copied ✓";setTimeout(()=>$("#copyBtn").textContent="Copy result",1500);}catch(e){}};
+renderGrid();
+const q=new URLSearchParams(location.search).get("tool");if(q)open(q);
+if(window.Telegram&&Telegram.WebApp)Telegram.WebApp.ready();
+</script></body></html>
