@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>PDF Kit — Free PDF tools, no uploads</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -180,6 +180,24 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:19px;color:v
 .spin{display:inline-block;width:17px;height:17px;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin,.hero:before,.pill-local i{animation:none}.card,.feat,.btn,.chip,.wrap{transition:none;animation:none}}
+
+/* Jelly-style: warm paper light theme */
+:root{--bg:#FAF8F4;--card:#fff;--ink:#171A2E;--muted:#6B6F82;--line:#E9E2D8;--hero:#FFF3E4;--tile:#FFE9E4;--tile-ink:#D93A3A;--accent:#E5484D;--btn:#E5484D;--chip:#fff;--input:#fff;--shadow:0 2px 8px rgba(30,25,15,.05);--neon:#D93A3A;--violet:#E5484D;--pink:#FF8A7A}
+body{background:#FAF8F4;color:var(--ink)}
+.hero{background:linear-gradient(135deg,#FFF3E4,#FFE9E4 60%,#fff);border-color:#F0DFD2;box-shadow:none;backdrop-filter:none}
+.hero:before{display:none}.hero h1{background:none;color:#171A2E;-webkit-text-fill-color:#171A2E;font-size:clamp(38px,7vw,60px)}
+.hero p{color:#555A70}.hero .kicker{color:#C92A2A}.hero .kicker .num{border-color:#F0B8B2;background:#fff}
+.pill-dark{background:#171A2E;box-shadow:none}.pill-local{background:#E4F6EC;border-color:#BFE6D2;color:#116B3F}.pill-local i{background:#16A36A;box-shadow:none}
+.toolbar{background:linear-gradient(180deg,rgba(250,248,244,.95),rgba(250,248,244,.75) 78%,transparent)}
+.search{background:#fff;border-color:#E9E2D8}.search:focus-within{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.14)}
+.chip{background:#fff;color:#2B2E42}.chip.on{background:#171A2E;color:#fff;box-shadow:none}
+h2.sec:after{background:#E9E2D8}.card{background:#fff;border-color:#EDE5DA;box-shadow:0 1px 3px rgba(30,25,15,.04);backdrop-filter:none;color:#171A2E}
+.card:hover{border-color:#F0B8B2;box-shadow:0 14px 30px rgba(229,72,77,.10)}
+.tile{background:#FFE9E4;color:#D93A3A;box-shadow:none}.card:nth-child(4n+2) .tile{background:#E7F0FF;color:#3563C9}.card:nth-child(4n+3) .tile{background:#E4F6EC;color:#16804D}.card:nth-child(4n) .tile{background:#FFF3D6;color:#9A6A00}
+.tag{background:#FFF6EC;border-color:#EDE5DA;color:#8A6D3B}.feat,.panel{background:#fff;backdrop-filter:none}.feat .fart{background:#FFF6EC}
+.tool-head h1{background:none;color:#171A2E;-webkit-text-fill-color:#171A2E}.drop{border-color:#F0B8B2;background:#FFF6EC}.drop:hover,.drop.over{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.12)}
+.backbtn{background:#fff;color:#171A2E}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px;min-height:128px}.card h3{font-size:15px}.card p{font-size:12.5px}}
 </style>
 </head>
 <body>

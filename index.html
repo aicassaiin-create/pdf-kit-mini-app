@@ -554,6 +554,22 @@ body.dark .secrow .ok{color:#5FD69E}
 .keymeter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 2px}
 .keymeter i{display:block;height:100%;width:0;background:var(--err);border-radius:99px;transition:width .2s ease,background .2s ease}
 @media(prefers-reduced-motion:reduce){.keymeter i{transition:none}}
+
+/* Jelly-style design language: warm paper, pastel tags, compact cards */
+:root{--bg:#FAF8F4;--bg2:#FFF6EC;--purple:#E5484D;--purple-d:#C92A2A;--purple2:#FFB3A7;--txt:#171A2E;--mut:#6B6F82;--line:#E9E2D8;--hover:#FFF1E8;--rad:18px;--shadow:0 2px 8px rgba(30,25,15,.05),0 14px 34px rgba(229,72,77,.07)}
+body{background:#FAF8F4;color:#2B2E42}
+header.top{background:rgba(250,248,244,.94)}
+.logo .mark{background:#E5484D;box-shadow:0 8px 18px rgba(229,72,77,.3);border-radius:12px}
+.hero{text-align:left;background:linear-gradient(135deg,#FFF3E4,#FFE9E4 55%,#FAF8F4);border:1px solid #F0DFD2;border-radius:28px;margin:22px -6px 0;padding:44px 34px 34px}
+.hero h1{margin-left:0;max-width:680px}.hero p{margin-left:0}.searchbar{margin-left:0;border-radius:999px}.chips,.trust{justify-content:flex-start}
+.pill{background:#fff;border-color:#F3C6C0;color:#C92A2A}
+.tab,.chip{background:#fff}.tab.on{background:#171A2E;border-color:#171A2E;box-shadow:none}.tab.on small{color:#FFB3A7}
+.grid{grid-template-columns:repeat(3,1fr);gap:13px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.hero{padding:30px 20px 26px}}
+.card{background:#fff;border-color:#EDE5DA;border-radius:18px;padding:17px;box-shadow:0 1px 3px rgba(30,25,15,.04)}
+.card:hover{border-color:#F0B8B2;box-shadow:0 14px 30px rgba(229,72,77,.10)}
+.card .ic{background:#FFE9E4;color:#D93A3A;border-radius:12px}
+.card:nth-child(4n+2) .ic{background:#E7F0FF;color:#3563C9}.card:nth-child(4n+3) .ic{background:#E4F6EC;color:#16804D}.card:nth-child(4n) .ic{background:#FFF3D6;color:#9A6A00}
+.card .go{color:#D93A3A}.about{background:#FFF6EC;border-color:#EDE5DA}.btn.primary,a.dl,.searchbar button,.getstarted{background:#E5484D;border-color:#E5484D;box-shadow:0 10px 22px rgba(229,72,77,.25)}
 </style>
 </head>
 <body>
