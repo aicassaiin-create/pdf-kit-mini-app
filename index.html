@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="design-version" content="20261224-2255">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src blob: data:; connect-src 'self' https: blob: data:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="data:,">
@@ -570,9 +573,17 @@ header.top{background:rgba(250,248,244,.94)}
 .card .ic{background:#FFE9E4;color:#D93A3A;border-radius:12px}
 .card:nth-child(4n+2) .ic{background:#E7F0FF;color:#3563C9}.card:nth-child(4n+3) .ic{background:#E4F6EC;color:#16804D}.card:nth-child(4n) .ic{background:#FFF3D6;color:#9A6A00}
 .card .go{color:#D93A3A}.about{background:#FFF6EC;border-color:#EDE5DA}.btn.primary,a.dl,.searchbar button,.getstarted{background:#E5484D;border-color:#E5484D;box-shadow:0 10px 22px rgba(229,72,77,.25)}
+
+/* DESIGN 20261224-2255: force warm Jelly design even if dark was saved */
+body,body.dark{background:#FAF8F4!important;color:#171A2E!important;--bg:#FAF8F4;--bg2:#FFF6EC;--txt:#171A2E;--mut:#6B6F82;--line:#E9E2D8;--hover:#FFF1E8}
+body.dark header.top{background:rgba(250,248,244,.96)!important}body.dark .logo,body.dark nav.main button{color:#171A2E!important}
+body.dark .hero{background:linear-gradient(135deg,#FFF3E4,#FFE9E4 55%,#FAF8F4)!important}
+body.dark .card,body.dark .tab,body.dark .chip,body.dark .searchbar,body.dark .panel,body.dark .about .col{background:#fff!important;color:#171A2E!important}
+.designbar{background:#E5484D;color:#fff;text-align:center;font-weight:800;font-size:13px;letter-spacing:.04em;padding:9px 12px}
 </style>
 </head>
 <body>
+<div class="designbar">✨ NEW DESIGN v20261224-2255 — warm paper · red accent · 250 tools</div>
 <header class="top">
  <div class="topin">
   <a class="logo" href="#" id="logoBtn"><span class="mark">▦</span>Digital Tool <span>Kit</span></a>
@@ -601,7 +612,7 @@ header.top{background:rgba(250,248,244,.94)}
   <span class="float-chip" style="right:5%;top:52px" aria-hidden="true">✂</span>
   <span class="float-chip" style="left:9%;bottom:88px" aria-hidden="true">▦</span>
   <span class="float-chip" style="right:10%;bottom:104px" aria-hidden="true">$</span>
-  <span class="pill"><i></i><span id="pillText">250 tools · 100% on-device</span></span>
+  <span class="pill"><i></i><span id="pillText">NEW DESIGN · 250 tools · 100% on-device</span></span>
   <h1>Everything You Need to Work With <em>PDF Files</em></h1>
   <p>Powerful online tools to convert, edit, compress and manage your documents effortlessly — plus image, video, audio, text and QR tools in the same app.</p>
   <div class="searchwrap"><div class="searchbar">
